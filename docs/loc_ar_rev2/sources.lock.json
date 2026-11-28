@@ -53,7 +53,8 @@
     "license": "AGPL-3",
     "repository": "ingadhoc/odoo-argentina-ce",
     "branch": "19.0",
-    "commit": "61ca14c536fc313435860bf9b759c00011cc02d8"
+    "commit": "61ca14c536fc313435860bf9b759c00011cc02d8",
+    "local_changes": "docs/loc_ar_rev2/local_changes.patch: loc_ar_fix1 exportaci\u00f3n POT y cat\u00e1logo es.po completo"
   },
   {
     "module": "report_xlsx",
