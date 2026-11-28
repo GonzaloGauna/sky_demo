@@ -25,5 +25,10 @@
   "date_range_account",
   "account_statement_import_file_reconcile_oca",
   "product_margin",
-  "sky_account_menu"
+  "sky_account_menu",
+  "account_fiscal_year",
+  "l10n_ar_payment_bundle",
+  "account_cashbox_bundle",
+  "l10n_latam_check_ux",
+  "sky_l10n_ar_ux"
 ]
