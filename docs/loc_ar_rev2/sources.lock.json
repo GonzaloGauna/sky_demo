@@ -209,5 +209,13 @@
     "repository": "ingadhoc/account-payment",
     "branch": "19.0",
     "commit": "0603a5fe7cdb8356560818312a366fb3b59dab61"
+  },
+  {
+    "module": "account_cashbox_bundle",
+    "version": "19.0.1.1.0",
+    "license": "AGPL-3",
+    "repository": "ingadhoc/account-payment",
+    "branch": "19.0",
+    "commit": "0603a5fe7cdb8356560818312a366fb3b59dab61"
   }
 ]
