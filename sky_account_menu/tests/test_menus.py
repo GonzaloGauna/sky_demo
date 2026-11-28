@@ -6,6 +6,11 @@ from ..models.ir_ui_menu import MENU_NAMES
 
 # (xml id del menú, xml id del padre esperado, nombre esperado)
 EXPECTED = [
+    ("l10n_ar_tax.menu_action_company_jurisdiction_padron", "l10n_ar.menu_afip_config",
+     "Padrón de alícuotas por compañía"),
+    ("l10n_ar_account_tax_settlement.inflation_adjustment_index_menu", "account.menu_finance",
+     "Índices de inflación"),
+    ("l10n_ar_account_tax_settlement.inflation_adjustment_menu", "account.menu_finance", "Ajuste por inflación"),
     ("account.menu_action_account_payments_receivable", "account.menu_finance_receivables", "Recibos de clientes"),
     ("account.menu_action_account_payments_payable", "account.menu_finance_payables", "Pagos a proveedores"),
     ("account_cashbox.menu_pop_dashboard", "account_internal_transfer.menu_finance_bank_and_cash", "Cajas"),
@@ -45,6 +50,16 @@ BANK_AND_CASH_ORDER = [
 
 @tagged("post_install", "-at_install")
 class TestSkyAccountMenu(TransactionCase):
+    def test_duplicate_reconciliation_menu_hidden(self):
+        duplicate = self.env.ref("account_reconcile_oca.menu_account_reconcile_model")
+        retained = self.env.ref("account_ux.menu_action_reconcile_model")
+        self.assertEqual(duplicate.action, retained.action)
+        self.assertFalse(duplicate.active)
+        self.assertTrue(retained.active)
+        duplicate.active = True
+        self.env["ir.ui.menu"]._sky_apply_menu_names()
+        self.assertFalse(duplicate.active)
+
     def test_menu_structure(self):
         """Cada menú pedido por el cliente cuelga del padre correcto y con el nombre acordado."""
         for menu_xmlid, parent_xmlid, name in EXPECTED:

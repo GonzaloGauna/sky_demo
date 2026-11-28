@@ -1,11 +1,13 @@
 {  # noqa: B018
     "name": "Sky - Menús de Contabilidad",
     "summary": "Reorganiza los menús de Facturación según la estructura pedida por el cliente",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "category": "Accounting/Localizations",
     "license": "LGPL-3",
     "author": "Avanx",
     "depends": [
+        "l10n_ar_tax",
+        "l10n_ar_account_tax_settlement",
         "account_internal_transfer",
         "account_cashbox",
         "account_payment_pro_receiptbook",
