@@ -163,3 +163,53 @@ class TestLocalizationUx(TestArCommon):
         self.assertEqual(lists[0].get("create"), "0")
         self.assertEqual(lists[0].get("delete"), "0")
         self.assertTrue(lists[0].xpath("button[@name='open_journal_entry'][@type='object']"))
+
+    def test_vat_line_company_rule(self):
+        from odoo.exceptions import AccessError
+        from odoo.tests.common import new_test_user
+
+        first = self._invoice()
+        company = self.company_mono
+        journal = self.env["account.journal"].with_company(company).create({
+            "name": "Sky VAT second company", "code": "SVAT", "type": "sale",
+            "company_id": company.id, "l10n_latam_use_documents": False,
+        })
+        tax = self.env["account.tax"].with_company(company).search([
+            ("company_id", "=", company.id), ("type_tax_use", "=", "sale"),
+            ("tax_group_id.l10n_ar_vat_afip_code", "=", "5"),
+        ], limit=1)
+        self.assertTrue(tax)
+        account = self.env["account.account"].with_company(company).search([
+            ("company_ids", "in", company.ids), ("account_type", "=", "income"),
+        ], limit=1)
+        second = self.env["account.move"].with_company(company).create({
+            "move_type": "out_invoice", "journal_id": journal.id,
+            "partner_id": self.res_partner_adhoc.id, "invoice_date": self.today,
+            "invoice_line_ids": [Command.create({
+                "name": "Sky VAT second company", "account_id": account.id,
+                "quantity": 1, "price_unit": 100, "tax_ids": [Command.set(tax.ids)],
+            })],
+        })
+        second.action_post()
+        user = new_test_user(
+            self.env, login="sky_vat_companies", groups="account.group_account_user",
+            company_id=self.company_ri.id,
+            company_ids=[Command.set((self.company_ri | company).ids)],
+        )
+        lines = self.env["account.ar.vat.line"].with_user(user)
+        domain = [("move_id", "in", (first | second).ids)]
+        one = lines.with_context(allowed_company_ids=self.company_ri.ids).search(domain)
+        self.assertEqual(one.move_id, first)
+        with self.assertRaises(AccessError):
+            lines.with_context(allowed_company_ids=self.company_ri.ids).browse(second.id).read(["company_id"])
+        both = lines.with_context(allowed_company_ids=(self.company_ri | company).ids).search(domain)
+        self.assertEqual(set(both.company_id.ids), {self.company_ri.id, company.id})
+        for line in both:
+            action = line.open_journal_entry()
+            move = self.env["account.move"].with_user(user).with_context(
+                allowed_company_ids=(self.company_ri | company).ids,
+            ).browse(action["res_id"])
+            self.assertTrue(move.read(["name"]))
+        rule = self.env.ref("sky_l10n_ar_ux.rule_account_ar_vat_line_company")
+        self.assertTrue(rule["global"])
+        self.assertTrue(all(rule[f"perm_{op}"] for op in ("read", "write", "create", "unlink")))
