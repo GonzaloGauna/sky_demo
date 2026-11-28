@@ -225,5 +225,13 @@
     "repository": "ingadhoc/account-payment",
     "branch": "19.0",
     "commit": "0603a5fe7cdb8356560818312a366fb3b59dab61"
+  },
+  {
+    "module": "account_fiscal_year",
+    "version": "19.0.1.0.1",
+    "license": "AGPL-3",
+    "repository": "OCA/account-financial-tools",
+    "branch": "19.0",
+    "commit": "4a1c88766c18637b682076d22febc69baf36a149"
   }
 ]
