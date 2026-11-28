@@ -3,6 +3,9 @@ from odoo import api, models
 # Única fuente de los nombres de menús de OTROS módulos que se renombran.
 # (La posición —padre y secuencia— se define en views/menus.xml; los menús propios llevan su nombre allí.)
 MENU_NAMES = {
+    "l10n_ar_tax.menu_action_company_jurisdiction_padron": "Padrón de alícuotas por compañía",
+    "l10n_ar_account_tax_settlement.inflation_adjustment_index_menu": "Índices de inflación",
+    "l10n_ar_account_tax_settlement.inflation_adjustment_menu": "Ajuste por inflación",
     "account.menu_action_account_payments_receivable": "Recibos de clientes",
     "account.menu_action_account_payments_payable": "Pagos a proveedores",
     "account_cashbox.menu_pop_dashboard": "Cajas",
@@ -33,6 +36,7 @@ class IrUiMenu(models.Model):
         es_AR), por eso se escribe cada idioma explícitamente. Nota: reemplaza cualquier renombrado manual
         de estos menús hecho desde la interfaz.
         """
+        self.env.ref("account_reconcile_oca.menu_account_reconcile_model").active = False
         langs = [code for code, _name in self.env["res.lang"].get_installed() if code != "en_US"]
         for xmlid, name in MENU_NAMES.items():
             menu = self.env.ref(xmlid).with_context(lang="en_US")
