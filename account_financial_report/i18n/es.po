@@ -2056,68 +2056,68 @@ msgstr "ancho: 8.11%;"
 #~ "necesite crear algunos grupos hijos de %s."
 
 #~ msgid ""
-#~ "Age ??? 120\n"
+#~ "Age ≤ 120\n"
 #~ "                        d."
 #~ msgstr ""
-#~ "Tiempo ??? 120\n"
-#~ "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??d."
+#~ "Tiempo ≤ 120\n"
+#~ "                        d."
 
 #, python-format
-#~ msgid "Age ??? 120 d."
-#~ msgstr "Tiempo ??? 120 d."
+#~ msgid "Age ≤ 120 d."
+#~ msgstr "Tiempo ≤ 120 d."
 
 #~ msgid ""
-#~ "Age ??? 30\n"
+#~ "Age ≤ 30\n"
 #~ "                        d."
 #~ msgstr ""
-#~ "Tiempo ??? 30\n"
-#~ "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??d."
+#~ "Tiempo ≤ 30\n"
+#~ "                        d."
 
 #, python-format
-#~ msgid "Age ??? 30 d."
-#~ msgstr "Tiempo ??? 30 d."
+#~ msgid "Age ≤ 30 d."
+#~ msgstr "Tiempo ≤ 30 d."
 
 #~ msgid ""
-#~ "Age ??? 60\n"
+#~ "Age ≤ 60\n"
 #~ "                        d."
 #~ msgstr ""
-#~ "Tiempo ??? 60\n"
-#~ "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??d."
+#~ "Tiempo ≤ 60\n"
+#~ "                        d."
 
 #, python-format
-#~ msgid "Age ??? 60 d."
-#~ msgstr "Tiempo ??? 60 d."
+#~ msgid "Age ≤ 60 d."
+#~ msgstr "Tiempo ≤ 60 d."
 
 #~ msgid ""
-#~ "Age ??? 90\n"
+#~ "Age ≤ 90\n"
 #~ "                        d."
 #~ msgstr ""
-#~ "Tiempo ??? 90\n"
-#~ "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??d."
+#~ "Tiempo ≤ 90\n"
+#~ "                        d."
 
 #, python-format
-#~ msgid "Age ??? 90 d."
-#~ msgstr "Tiempo ??? 90 d."
+#~ msgid "Age ≤ 90 d."
+#~ msgstr "Tiempo ≤ 90 d."
 
 #~ msgid "Last Modified on"
-#~ msgstr "??ltima modificaci??n en"
+#~ msgstr "Última modificación en"
 
 #~ msgid "Not Only One Unaffected Earnings Account"
 #~ msgstr "No solo una cuenta de ganancias no afectadas"
 
 #~ msgid "Filter analytic tags"
-#~ msgstr "Filtrar por etiquetas anal??ticas"
+#~ msgstr "Filtrar por etiquetas analíticas"
 
 #, python-format
 #~ msgid "Print"
 #~ msgstr "Imprimir"
 
 #~ msgid "Show Analytic Tags"
-#~ msgstr "Mostrar etiquetas anal??ticas"
+#~ msgstr "Mostrar etiquetas analíticas"
 
 #, python-format
 #~ msgid "Show analytic tags"
-#~ msgstr "Mostrar etiquetas anal??ticas"
+#~ msgstr "Mostrar etiquetas analíticas"
 
 #~ msgid "Child Accounts"
 #~ msgstr "Cuentas Hijas"
@@ -2135,18 +2135,18 @@ msgstr "ancho: 8.11%;"
 #~ "grouping.\n"
 #~ "        "
 #~ msgstr ""
-#~ "Cuentas Calculadas:  Usar cuando el grupo de cuentas tiene c??digos \n"
+#~ "Cuentas Calculadas:  Usar cuando el grupo de cuentas tiene códigos \n"
 #~ "        que representan prefijos de las cuentas reales.\n"
 #~ "\n"
-#~ "        Cuentas Hijas: Usar cuando los grupos de cuentas son jer??"
+#~ "        Cuentas Hijas: Usar cuando los grupos de cuentas son jerá"
 #~ "rquicos.\n"
 #~ "\n"
-#~ "        Sin jerarqu??a: Usar para mostrar s??lo las cuentas, sin ninguna "
-#~ "agrupaci??n.\n"
+#~ "        Sin jerarquía: Usar para mostrar solo las cuentas, sin ninguna "
+#~ "agrupación.\n"
 #~ "        "
 
 #~ msgid "Hierarchy On"
-#~ msgstr "Jerarqu??a en"
+#~ msgstr "Jerarquía en"
 
 #~ msgid "No hierarchy"
-#~ msgstr "Sin jerarqu??a"
+#~ msgstr "Sin jerarquía"

@@ -85,7 +85,8 @@
     "license": "AGPL-3",
     "repository": "OCA/account-financial-reporting",
     "branch": "19.0",
-    "commit": "94ad4583839c7a5e6d5cd0fd5f84f960cf37add8"
+    "commit": "94ad4583839c7a5e6d5cd0fd5f84f960cf37add8",
+    "local_changes": "docs/loc_ar_rev2/local_changes.patch: loc_ar_fix1 corrige caracteres corruptos en es.po y es_AR.po"
   },
   {
     "module": "account_tax_balance",
