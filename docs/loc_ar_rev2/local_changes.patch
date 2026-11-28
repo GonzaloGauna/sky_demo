@@ -415,3 +415,16 @@ diff -ruN -x __pycache__ upstream/l10n_ar_tax/wizard/account_payment_register.py
              payments.l10n_ar_fiscal_position_id = self.l10n_ar_fiscal_position_id
          return payments
  
+diff --git a/l10n_ar_fiscal_ws_reports/report/account_ar_vat_line_view.xml b/l10n_ar_fiscal_ws_reports/report/account_ar_vat_line_view.xml
+index 124b94b..806de83 100644
+--- a/l10n_ar_fiscal_ws_reports/report/account_ar_vat_line_view.xml
++++ b/l10n_ar_fiscal_ws_reports/report/account_ar_vat_line_view.xml
+@@ -89,7 +89,7 @@
+     <record id="action_account_ar_vat_line" model="ir.actions.act_window">
+         <field name="name">Análisis de IVA</field>
+         <field name="res_model">account.ar.vat.line</field>
+-        <field name="view_mode">pivot,tree</field>
++        <field name="view_mode">pivot,list</field>
+         <field name="context">{'search_default_posted': 1, 'time_ranges': {'field': 'date', 'range': 'last_month'}}</field>
+     </record>
+ 
