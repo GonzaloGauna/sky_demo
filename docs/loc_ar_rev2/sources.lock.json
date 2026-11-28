@@ -233,5 +233,13 @@
     "repository": "OCA/account-financial-tools",
     "branch": "19.0",
     "commit": "4a1c88766c18637b682076d22febc69baf36a149"
+  },
+  {
+    "module": "muk_web_chatter",
+    "version": "19.0.1.4.13",
+    "license": "LGPL-3",
+    "repository": "muk-it/odoo-modules",
+    "branch": "19.0",
+    "commit": "1b1d522b2b6bc3d1cc5c7c12f6efc5a162b83305"
   }
 ]

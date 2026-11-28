@@ -428,3 +428,134 @@ index 124b94b..806de83 100644
          <field name="context">{'search_default_posted': 1, 'time_ranges': {'field': 'date', 'range': 'last_month'}}</field>
      </record>
  
+
+# loc_ar_fix1: actualización exacta muk_web_chatter 19.0.1.4.10 → 19.0.1.4.13 (1b1d522).
+diff --git a/muk_web_chatter/__manifest__.py b/muk_web_chatter/__manifest__.py
+index 82d7ff6..a94820a 100644
+--- a/muk_web_chatter/__manifest__.py
++++ b/muk_web_chatter/__manifest__.py
+@@ -5,7 +5,7 @@
+         This module improves the design of the chatter and adds a user
+         preference to set the position of the chatter in the form view.
+     """,
+-    'version': '19.0.1.4.10',
++    'version': '19.0.1.4.13',
+     'category': 'Tools/UI',
+     'license': 'LGPL-3',
+     'author': 'MuK IT',
+diff --git a/muk_web_chatter/static/src/chatter/chatter.scss b/muk_web_chatter/static/src/chatter/chatter.scss
+index 627633b..684ab39 100644
+--- a/muk_web_chatter/static/src/chatter/chatter.scss
++++ b/muk_web_chatter/static/src/chatter/chatter.scss
+@@ -1,8 +1,13 @@
+ .o-mail-Chatter-top:has(.o-mail-Chatter-sendMessage.active) .o-mail-Composer-send {
+-    @extend .btn-danger
++    @extend .btn-danger;
+ }
+ 
+ .o-mail-Form-chatter.o-aside {
++    width: var(
++        --mk-Chatter-width,
++        calc(#{$o-mail-Chatter-minWidth} + var(--Chatter-asideExtraWidth))
++    );
++    max-width: var(--mk-Chatter-width, none);
+     .mk_chatter_resize {
+         top: 0;
+         bottom: 0;
+diff --git a/muk_web_chatter/static/src/chatter/chatter.xml b/muk_web_chatter/static/src/chatter/chatter.xml
+index b535c9c..0a8aaaf 100644
+--- a/muk_web_chatter/static/src/chatter/chatter.xml
++++ b/muk_web_chatter/static/src/chatter/chatter.xml
+@@ -77,8 +77,8 @@
+         <xpath expr="//button[hasclass('o-mail-Chatter-activity')]/span" position="attributes">
+             <attribute name="class" add="d-none d-sm-inline" separator=" " />
+         </xpath>
+-        <xpath expr="//button[@t-if='props.hasAttachmentPreview and state.thread.attachmentsInWebClientView.length']" position="attributes">
+-            <attribute name="t-if">props.isChatterAside and props.hasAttachmentPreview and state.thread.attachmentsInWebClientView.length</attribute>
++        <xpath expr="//button[@t-on-click='popoutAttachment']" position="attributes">
++            <attribute name="t-if" add="props.isChatterAside" separator=" and " />
+         </xpath>
+         <xpath expr="//button[@t-on-click='onClickSearch']" position="after">
+         	<button
+diff --git a/muk_web_chatter/static/src/views/form/form_compiler.js b/muk_web_chatter/static/src/views/form/form_compiler.js
+index fd968fd..0efacc7 100644
+--- a/muk_web_chatter/static/src/views/form/form_compiler.js
++++ b/muk_web_chatter/static/src/views/form/form_compiler.js
+@@ -60,7 +60,7 @@ patch(FormCompiler.prototype, {
+         } else {
+             setAttributes(chatterContainerHookXml, {
+                 't-att-style':
+-                    '__comp__.chatterState.width ? `width: ${__comp__.chatterState.width}px; max-width: ${__comp__.chatterState.width}px;` : ""',
++                    '__comp__.chatterState.width ? `--mk-Chatter-width: ${__comp__.chatterState.width}px` : ""',
+             });
+             const chatterContainerResizeHookXml = createElement('span');
+             chatterContainerResizeHookXml.classList.add('mk_chatter_resize');
+diff --git a/muk_web_chatter/static/tests/form_renderer.test.js b/muk_web_chatter/static/tests/form_renderer.test.js
+index 1de6473..d8cf6ce 100644
+--- a/muk_web_chatter/static/tests/form_renderer.test.js
++++ b/muk_web_chatter/static/tests/form_renderer.test.js
+@@ -6,8 +6,10 @@ import { browser } from '@web/core/browser/browser';
+ import { session } from '@web/session';
+ 
+ import {
++    SIZES,
+     defineMailModels,
+     openFormView,
++    patchUiSize,
+     start,
+     startServer,
+ } from '@mail/../tests/mail_test_helpers';
+@@ -30,6 +32,7 @@ const ARCH = `
+ 
+ async function openPartnerForm() {
+     patchWithCleanup(session, { chatter_position: 'side' });
++    await patchUiSize({ size: SIZES.XXL });
+     const pyEnv = await startServer();
+     const partnerId = pyEnv['res.partner'].create({ name: 'Chatter Partner' });
+     await start();
+@@ -48,6 +51,12 @@ function moveTo(toX) {
+     );
+ }
+ 
++function chatterWidth() {
++    return queryOne('.o_form_renderer > .o-mail-Form-chatter').style.getPropertyValue(
++        '--mk-Chatter-width',
++    );
++}
++
+ function stopDrag() {
+     document.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }));
+ }
+@@ -63,8 +72,7 @@ test('dragging the handle to the left widens the chatter and persists the width'
+     await animationFrame();
+     const storedWidth = Number(browser.localStorage.getItem('muk_web_chatter.width'));
+     expect(storedWidth).toBe(Math.min(initialWidth + 100, maxWidth));
+-    expect(chatter.style.width).toBe(`${storedWidth}px`);
+-    expect(chatter.style.maxWidth).toBe(`${storedWidth}px`);
++    expect(chatterWidth()).toBe(`${storedWidth}px`);
+     stopDrag();
+ });
+ 
+@@ -115,14 +123,17 @@ test('double clicking the handle clears the stored width', async () => {
+     );
+     await animationFrame();
+     expect(browser.localStorage.getItem('muk_web_chatter.width')).toBe(null);
+-    expect(queryOne('.o_form_renderer > .o-mail-Form-chatter').style.width).toBe('');
++    expect(chatterWidth()).toBe('');
+ });
+ 
+ test.tags('muk_web_chatter');
+-test('a stored width is restored on the next form render', async () => {
++test('a stored width sizes the aside chatter but not the chatter below the form', async () => {
+     browser.localStorage.setItem('muk_web_chatter.width', '321');
+     await openPartnerForm();
+-    expect(queryOne('.o_form_renderer > .o-mail-Form-chatter').style.width).toBe(
+-        '321px',
+-    );
++    const chatter = () => queryOne('.o_form_renderer > .o-mail-Form-chatter');
++    expect(chatter().offsetWidth).toBe(321);
++    await patchUiSize({ size: SIZES.XL });
++    await animationFrame();
++    expect(chatter()).not.toHaveClass('o-aside');
++    expect(chatter().offsetWidth).toBe(chatter().parentElement.offsetWidth);
+ });
