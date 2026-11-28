@@ -68,7 +68,7 @@ odoo_shell "$repo/scripts/loc_ar_rev2/uninstall_cash_control.py"
 
 echo 'Instalando los faltantes y actualizando los instalados.'
 run_odoo -c "$conf" -d "$database" -i "$modules" -u "$modules" \
-    --without-demo --stop-after-init --no-http --max-cron-threads=0
+    --i18n-overwrite --without-demo --stop-after-init --no-http --max-cron-threads=0
 
 echo 'Verificando la instalación y la configuración de homologación.'
 odoo_shell "$repo/scripts/loc_ar_rev2/verify_install.py"

@@ -53,7 +53,7 @@ diff -ruN -x __pycache__ upstream/account_payment_pro/models/account_payment.py 
 +        for company, payments in self.grouped("company_id").items():
 +            scoped = payments.with_company(company) if company else payments
 +            super(AccountPayment, scoped)._compute_available_journal_ids()
- 
+
      @api.depends("amount", "amount_exact", "counterpart_rate", "counterpart_currency_id", "currency_id")
      def _compute_counterpart_currency_amount(self):
 diff -ruN -x __pycache__ upstream/account_payment_pro/tests/test_account_paymet_pro_unit_test.py account_payment_pro/tests/test_account_paymet_pro_unit_test.py
@@ -61,13 +61,13 @@ diff -ruN -x __pycache__ upstream/account_payment_pro/tests/test_account_paymet_
 +++ account_payment_pro/tests/test_account_paymet_pro_unit_test.py	2026-11-20 19:10:00.298951916 +0000
 @@ -1,11 +1,12 @@
  from datetime import timedelta
- 
+
  from odoo import Command, fields
 -from odoo.tests import common, tagged
 +from odoo.tests import tagged
 +from odoo.addons.account.tests.common import AccountTestInvoicingCommon
- 
- 
+
+
  @tagged("post_install", "-at_install")
 -class TestAccountPaymentProUnitTest(common.TransactionCase):
 +class TestAccountPaymentProUnitTest(AccountTestInvoicingCommon):
@@ -126,7 +126,7 @@ diff -ruN -x __pycache__ upstream/account_payment_pro/tests/test_account_paymet_
 -        product = self.env.ref("product.product_product_16")
 +        product = self.product_a
          product.with_company(branch).write({"taxes_id": [Command.set(parent_tax.ids)]})
- 
+
          payment = self.env["account.payment"].create(
 diff -ruN -x __pycache__ upstream/account_ux/__init__.py account_ux/__init__.py
 --- upstream/account_ux/__init__.py	2026-11-20 17:37:59.186839479 +0000
@@ -139,13 +139,13 @@ diff -ruN -x __pycache__ upstream/account_ux/__init__.py account_ux/__init__.py
 -from odoo.fields import Domain
 -from odoo.addons.account.models.account_payment import AccountPayment
 -from odoo.addons.account.models.account_move import AccountMove
- 
- 
+
+
  def _change_receipt_name(env):
 @@ -17,43 +13,3 @@
          "(object.partner_type == 'supplier' and 'Orden de Pago' or 'Recibo') + ' ' + (object.name or 'Borrador')"
      )
- 
+
 -
 -def monkey_patches():
 -    def _compute_available_journal_ids_patch(self):
@@ -224,12 +224,12 @@ diff -ruN -x __pycache__ upstream/account_ux/models/account_payment.py account_u
  from odoo import _, api, models
  from odoo.exceptions import UserError
 +from odoo.fields import Domain
- 
- 
+
+
  class AccountPayment(models.Model):
 @@ -32,7 +33,14 @@
              raise UserError(_("You cannot delete this payment, you should set it back to draft first."))
- 
+
      def _compute_available_journal_ids(self):
 -        super()._compute_available_journal_ids()
 +        # Registry-local equivalent of the upstream post_load patch.
@@ -313,10 +313,10 @@ diff -ruN -x __pycache__ upstream/l10n_ar_tax/__init__.py l10n_ar_tax/__init__.p
  from . import demo
 -from odoo.addons.l10n_ar_withholding.models.account_payment import AccountPayment
  import logging
- 
+
  _logger = logging.getLogger(__name__)
- 
- 
+
+
 -def monkey_patch_synchronize_to_moves():
 -    def _synchronize_to_moves(self, changed_fields):
 -        # Neutralize l10n_ar_withholding's _synchronize_to_moves override, which manually unlinks
@@ -327,7 +327,7 @@ diff -ruN -x __pycache__ upstream/l10n_ar_tax/__init__.py l10n_ar_tax/__init__.p
 -
 -    AccountPayment._synchronize_to_moves = _synchronize_to_moves
 -
- 
+
  def _l10n_ar_update_taxes(env):
      """Al instalar este módulo, en caso de que existan compañías responsable inscripto argentinas y con plan de cuentas
 diff -ruN -x __pycache__ upstream/l10n_ar_tax/__manifest__.py l10n_ar_tax/__manifest__.py
@@ -352,11 +352,11 @@ diff -ruN -x __pycache__ upstream/l10n_ar_tax/models/account_payment.py l10n_ar_
 +from odoo.addons.l10n_ar_withholding.models.account_payment import AccountPayment as WithholdingAccountPayment
  from odoo.exceptions import UserError, ValidationError
  from odoo.tools.sql import column_exists, create_column
- 
+
 @@ -10,6 +11,12 @@
  class AccountPayment(models.Model):
      _inherit = "account.payment"
- 
+
 +    def _synchronize_to_moves(self, changed_fields):
 +        # This module manages withholding lines itself. Skip only the standard
 +        # withholding implementation, which removes them during synchronization.
@@ -395,7 +395,7 @@ diff -ruN -x __pycache__ upstream/l10n_ar_tax/wizard/account_payment_register.py
 +++ l10n_ar_tax/wizard/account_payment_register.py	2026-11-20 19:37:22.902300101 +0000
 @@ -162,6 +162,12 @@
          return payment_vals
- 
+
      def _init_payments(self, to_process, edit_mode=False):
 +        # Set a manual fiscal position while the payment is still being created.
 +        # Rewriting it after posting recomputes withholding lines on already
@@ -407,14 +407,14 @@ diff -ruN -x __pycache__ upstream/l10n_ar_tax/wizard/account_payment_register.py
              for vals in to_process:
                  for key in ("write_off_line_vals", "force_balance", "line_ids"):
 @@ -203,7 +209,7 @@
- 
+
      def _create_payments(self):
          payments = super(AccountPaymentRegister, self.with_context(skip_to_pay_compute=True))._create_payments()
 -        if self.fiscal_position_mode == "manual" and self.l10n_ar_fiscal_position_id:
 +        if not self.is_payment_pro and self.fiscal_position_mode == "manual" and self.l10n_ar_fiscal_position_id:
              payments.l10n_ar_fiscal_position_id = self.l10n_ar_fiscal_position_id
          return payments
- 
+
 diff --git a/l10n_ar_fiscal_ws_reports/report/account_ar_vat_line_view.xml b/l10n_ar_fiscal_ws_reports/report/account_ar_vat_line_view.xml
 index 124b94b..806de83 100644
 --- a/l10n_ar_fiscal_ws_reports/report/account_ar_vat_line_view.xml
@@ -427,7 +427,7 @@ index 124b94b..806de83 100644
 +        <field name="view_mode">pivot,list</field>
          <field name="context">{'search_default_posted': 1, 'time_ranges': {'field': 'date', 'range': 'last_month'}}</field>
      </record>
- 
+
 
 # loc_ar_fix1: actualización exacta muk_web_chatter 19.0.1.4.10 → 19.0.1.4.13 (1b1d522).
 diff --git a/muk_web_chatter/__manifest__.py b/muk_web_chatter/__manifest__.py
@@ -452,7 +452,7 @@ index 627633b..684ab39 100644
 -    @extend .btn-danger
 +    @extend .btn-danger;
  }
- 
+
  .o-mail-Form-chatter.o-aside {
 +    width: var(
 +        --mk-Chatter-width,
@@ -496,7 +496,7 @@ index 1de6473..d8cf6ce 100644
 +++ b/muk_web_chatter/static/tests/form_renderer.test.js
 @@ -6,8 +6,10 @@ import { browser } from '@web/core/browser/browser';
  import { session } from '@web/session';
- 
+
  import {
 +    SIZES,
      defineMailModels,
@@ -506,7 +506,7 @@ index 1de6473..d8cf6ce 100644
      startServer,
  } from '@mail/../tests/mail_test_helpers';
 @@ -30,6 +32,7 @@ const ARCH = `
- 
+
  async function openPartnerForm() {
      patchWithCleanup(session, { chatter_position: 'side' });
 +    await patchUiSize({ size: SIZES.XXL });
@@ -516,7 +516,7 @@ index 1de6473..d8cf6ce 100644
 @@ -48,6 +51,12 @@ function moveTo(toX) {
      );
  }
- 
+
 +function chatterWidth() {
 +    return queryOne('.o_form_renderer > .o-mail-Form-chatter').style.getPropertyValue(
 +        '--mk-Chatter-width',
@@ -535,7 +535,7 @@ index 1de6473..d8cf6ce 100644
 +    expect(chatterWidth()).toBe(`${storedWidth}px`);
      stopDrag();
  });
- 
+
 @@ -115,14 +123,17 @@ test('double clicking the handle clears the stored width', async () => {
      );
      await animationFrame();
@@ -543,7 +543,7 @@ index 1de6473..d8cf6ce 100644
 -    expect(queryOne('.o_form_renderer > .o-mail-Form-chatter').style.width).toBe('');
 +    expect(chatterWidth()).toBe('');
  });
- 
+
  test.tags('muk_web_chatter');
 -test('a stored width is restored on the next form render', async () => {
 +test('a stored width sizes the aside chatter but not the chatter below the form', async () => {
@@ -567,7 +567,7 @@ index a646ea4..179394f 100644
 +++ b/account_financial_report/i18n/es.po
 @@ -2056,68 +2056,68 @@ msgstr "ancho: 8.11%;"
  #~ "necesite crear algunos grupos hijos de %s."
- 
+
  #~ msgid ""
 -#~ "Age ??? 120\n"
 +#~ "Age ≤ 120\n"
@@ -577,13 +577,13 @@ index a646ea4..179394f 100644
 -#~ "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??d."
 +#~ "Tiempo ≤ 120\n"
 +#~ "                        d."
- 
+
  #, python-format
 -#~ msgid "Age ??? 120 d."
 -#~ msgstr "Tiempo ??? 120 d."
 +#~ msgid "Age ≤ 120 d."
 +#~ msgstr "Tiempo ≤ 120 d."
- 
+
  #~ msgid ""
 -#~ "Age ??? 30\n"
 +#~ "Age ≤ 30\n"
@@ -593,13 +593,13 @@ index a646ea4..179394f 100644
 -#~ "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??d."
 +#~ "Tiempo ≤ 30\n"
 +#~ "                        d."
- 
+
  #, python-format
 -#~ msgid "Age ??? 30 d."
 -#~ msgstr "Tiempo ??? 30 d."
 +#~ msgid "Age ≤ 30 d."
 +#~ msgstr "Tiempo ≤ 30 d."
- 
+
  #~ msgid ""
 -#~ "Age ??? 60\n"
 +#~ "Age ≤ 60\n"
@@ -609,13 +609,13 @@ index a646ea4..179394f 100644
 -#~ "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??d."
 +#~ "Tiempo ≤ 60\n"
 +#~ "                        d."
- 
+
  #, python-format
 -#~ msgid "Age ??? 60 d."
 -#~ msgstr "Tiempo ??? 60 d."
 +#~ msgid "Age ≤ 60 d."
 +#~ msgstr "Tiempo ≤ 60 d."
- 
+
  #~ msgid ""
 -#~ "Age ??? 90\n"
 +#~ "Age ≤ 90\n"
@@ -625,37 +625,37 @@ index a646ea4..179394f 100644
 -#~ "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??d."
 +#~ "Tiempo ≤ 90\n"
 +#~ "                        d."
- 
+
  #, python-format
 -#~ msgid "Age ??? 90 d."
 -#~ msgstr "Tiempo ??? 90 d."
 +#~ msgid "Age ≤ 90 d."
 +#~ msgstr "Tiempo ≤ 90 d."
- 
+
  #~ msgid "Last Modified on"
 -#~ msgstr "??ltima modificaci??n en"
 +#~ msgstr "Última modificación en"
- 
+
  #~ msgid "Not Only One Unaffected Earnings Account"
  #~ msgstr "No solo una cuenta de ganancias no afectadas"
- 
+
  #~ msgid "Filter analytic tags"
 -#~ msgstr "Filtrar por etiquetas anal??ticas"
 +#~ msgstr "Filtrar por etiquetas analíticas"
- 
+
  #, python-format
  #~ msgid "Print"
  #~ msgstr "Imprimir"
- 
+
  #~ msgid "Show Analytic Tags"
 -#~ msgstr "Mostrar etiquetas anal??ticas"
 +#~ msgstr "Mostrar etiquetas analíticas"
- 
+
  #, python-format
  #~ msgid "Show analytic tags"
 -#~ msgstr "Mostrar etiquetas anal??ticas"
 +#~ msgstr "Mostrar etiquetas analíticas"
- 
+
  #~ msgid "Child Accounts"
  #~ msgstr "Cuentas Hijas"
 @@ -2135,18 +2135,18 @@ msgstr "ancho: 8.11%;"
@@ -675,11 +675,11 @@ index a646ea4..179394f 100644
 +#~ "        Sin jerarquía: Usar para mostrar solo las cuentas, sin ninguna "
 +#~ "agrupación.\n"
  #~ "        "
- 
+
  #~ msgid "Hierarchy On"
 -#~ msgstr "Jerarqu??a en"
 +#~ msgstr "Jerarquía en"
- 
+
  #~ msgid "No hierarchy"
 -#~ msgstr "Sin jerarqu??a"
 +#~ msgstr "Sin jerarquía"
@@ -693,7 +693,7 @@ index d7188ce..91d09e7 100644
  msgid "Account Code From"
 -msgstr "C??digo de Cuenta de"
 +msgstr "Código de Cuenta de"
- 
+
  #. module: account_financial_report
  #: model:ir.model.fields,field_description:account_financial_report.field_aged_partner_balance_report_wizard__account_code_to
 @@ -130,7 +130,7 @@ msgstr "C??digo de Cuenta de"
@@ -702,7 +702,7 @@ index d7188ce..91d09e7 100644
  msgid "Account Code To"
 -msgstr "C??digo de Cuenta Para"
 +msgstr "Código de Cuenta Para"
- 
+
  #. module: account_financial_report
  #: model:ir.model,name:account_financial_report.model_account_group
 @@ -167,7 +167,7 @@ msgstr "Cuentas"
@@ -711,7 +711,7 @@ index d7188ce..91d09e7 100644
  msgid "Activate centralization"
 -msgstr "Activar centralizaci??n"
 +msgstr "Activar centralización"
- 
+
  #. module: account_financial_report
  #: model_terms:ir.ui.view,arch_db:account_financial_report.general_ledger_wizard
 @@ -346,7 +346,7 @@ msgstr "Total Act."
@@ -720,7 +720,7 @@ index d7188ce..91d09e7 100644
  msgid "Analytic Account"
 -msgstr "Cuenta Anal??tica"
 +msgstr "Cuenta Analítica"
- 
+
  #. module: account_financial_report
  #. odoo-python
 @@ -431,7 +431,7 @@ msgstr "Grupos Hijos"
@@ -729,7 +729,7 @@ index d7188ce..91d09e7 100644
  msgid "Code"
 -msgstr "C??digo"
 +msgstr "Código"
- 
+
  #. module: account_financial_report
  #. odoo-python
 @@ -445,7 +445,7 @@ msgstr "C??digo"
@@ -738,7 +738,7 @@ index d7188ce..91d09e7 100644
  msgid "Company"
 -msgstr "Compa????a"
 +msgstr "Compañía"
- 
+
  #. module: account_financial_report
  #: model:ir.model.fields,field_description:account_financial_report.field_account_group__compute_account_ids
 @@ -497,7 +497,7 @@ msgstr "Creado en"
@@ -747,7 +747,7 @@ index d7188ce..91d09e7 100644
  msgid "Credit"
 -msgstr "Cr??dito"
 +msgstr "Crédito"
- 
+
  #. module: account_financial_report
  #. odoo-python
 @@ -634,7 +634,7 @@ msgstr "Hasta"
@@ -756,7 +756,7 @@ index d7188ce..91d09e7 100644
  msgid "Debit"
 -msgstr "D??bito"
 +msgstr "Débito"
- 
+
  #. module: account_financial_report
  #. odoo-python
 @@ -642,7 +642,7 @@ msgstr "D??bito"
@@ -765,7 +765,7 @@ index d7188ce..91d09e7 100644
  msgid "Description"
 -msgstr "Descripci??n"
 +msgstr "Descripción"
- 
+
  #. module: account_financial_report
  #: model:ir.model.fields,field_description:account_financial_report.field_vat_report_wizard__tax_detail
 @@ -690,9 +690,9 @@ msgid ""
@@ -778,7 +778,7 @@ index d7188ce..91d09e7 100644
 +"Mostrar moneda extranjera para líneas de movimiento contable, a menos que "
 +"la moneda de la cuenta no está configurada a través del plan de cuentas "
 +"mostrará el saldo inicial y final en esa moneda."
- 
+
  #. module: account_financial_report
  #: model:ir.model.fields,field_description:account_financial_report.field_trial_balance_report_wizard__hide_parent_hierarchy_level
 @@ -793,7 +793,7 @@ msgstr "Asiento"
@@ -787,7 +787,7 @@ index d7188ce..91d09e7 100644
  msgid "Entry number"
 -msgstr "N??mero de asiento"
 +msgstr "Número de asiento"
- 
+
  #. module: account_financial_report
  #. odoo-javascript
 @@ -833,7 +833,7 @@ msgstr "Filtro cuentas"
@@ -796,7 +796,7 @@ index d7188ce..91d09e7 100644
  msgid "Filter analytic accounts"
 -msgstr "Filtrar por cuentas anal??ticas"
 +msgstr "Filtrar por cuentas analíticas"
- 
+
  #. module: account_financial_report
  #: model:ir.model.fields,field_description:account_financial_report.field_general_ledger_report_wizard__cost_center_ids
 @@ -891,7 +891,7 @@ msgstr ""
@@ -805,7 +805,7 @@ index d7188ce..91d09e7 100644
  msgid "From Code"
 -msgstr "Desde C??digo"
 +msgstr "Desde Código"
- 
+
  #. module: account_financial_report
  #: model_terms:ir.ui.view,arch_db:account_financial_report.report_general_ledger_filters
 @@ -910,7 +910,7 @@ msgstr "Desde: %(date_from)s Hasta: %(date_to)s"
@@ -814,7 +814,7 @@ index d7188ce..91d09e7 100644
  msgid "Full Code"
 -msgstr "C??digo Completo"
 +msgstr "Código Completo"
- 
+
  #. module: account_financial_report
  #: model:ir.model.fields,field_description:account_financial_report.field_account_group__complete_name
 @@ -1011,7 +1011,7 @@ msgstr "Ocultar cuentas a 0"
@@ -823,7 +823,7 @@ index d7188ce..91d09e7 100644
  msgid "Hierarchy Levels to display"
 -msgstr "Niveles de Jerarqu??a a mostrar"
 +msgstr "Niveles de Jerarquía a mostrar"
- 
+
  #. module: account_financial_report
  #: model:ir.model.fields,field_description:account_financial_report.field_account_account__id
 @@ -1051,8 +1051,8 @@ msgid ""
@@ -834,7 +834,7 @@ index d7188ce..91d09e7 100644
 -"el webkit), solo importes centralizados por per??odo."
 +"Si se marca, no se mostrarán detalles en el informe del libro mayor (solo "
 +"el webkit), solo importes centralizados por período."
- 
+
  #. module: account_financial_report
  #: model:ir.model.fields,field_description:account_financial_report.field_account_age_report_configuration_line__inferior_limit
 @@ -1183,7 +1183,7 @@ msgstr ""
@@ -843,7 +843,7 @@ index d7188ce..91d09e7 100644
  msgid "Last Updated by"
 -msgstr "??ltima modificaci??n por"
 +msgstr "Última modificación por"
- 
+
  #. module: account_financial_report
  #: model:ir.model.fields,field_description:account_financial_report.field_account_age_report_configuration__write_date
 @@ -1195,7 +1195,7 @@ msgstr "??ltima modificaci??n por"
@@ -852,7 +852,7 @@ index d7188ce..91d09e7 100644
  msgid "Last Updated on"
 -msgstr "??ltima actualizaci??n en"
 +msgstr "Última actualización en"
- 
+
  #. module: account_financial_report
  #: model:ir.model.fields,field_description:account_financial_report.field_account_group__level
 @@ -1215,7 +1215,7 @@ msgstr ""
@@ -861,7 +861,7 @@ index d7188ce..91d09e7 100644
  msgid "Limit hierarchy levels"
 -msgstr "Limitar niveles de jerarqu??a"
 +msgstr "Limitar niveles de jerarquía"
- 
+
  #. module: account_financial_report
  #: model:ir.model.fields,field_description:account_financial_report.field_account_age_report_configuration__line_ids
 @@ -1302,7 +1302,7 @@ msgstr "Sin grupo"
@@ -870,7 +870,7 @@ index d7188ce..91d09e7 100644
  msgid "No limit"
 -msgstr "Sin l??mite"
 +msgstr "Sin límite"
- 
+
  #. module: account_financial_report
  #: model:ir.model.fields.selection,name:account_financial_report.selection__general_ledger_report_wizard__grouped_by__none
 @@ -1463,7 +1463,7 @@ msgstr "Contactos"
@@ -879,7 +879,7 @@ index d7188ce..91d09e7 100644
  msgid "Payable Accounts Only"
 -msgstr "S??lo cuentas a pagar"
 +msgstr "Solo cuentas a pagar"
- 
+
  #. module: account_financial_report
  #: model_terms:ir.ui.view,arch_db:account_financial_report.report_aged_partner_balance_account_ending_cumul
 @@ -1501,7 +1501,7 @@ msgstr "Num."
@@ -888,7 +888,7 @@ index d7188ce..91d09e7 100644
  msgid "Receivable Accounts Only"
 -msgstr "S??lo cuentas a cobrar"
 +msgstr "Solo cuentas a cobrar"
- 
+
  #. module: account_financial_report
  #: model_terms:ir.ui.view,arch_db:account_financial_report.report_aged_partner_balance_move_lines
 @@ -1535,7 +1535,7 @@ msgstr "Referencia"
@@ -897,7 +897,7 @@ index d7188ce..91d09e7 100644
  msgid "Report Action"
 -msgstr "Acci??n de Informe"
 +msgstr "Acción de Informe"
- 
+
  #. module: account_financial_report
  #. odoo-python
 @@ -1568,12 +1568,12 @@ msgstr "Mostrar"
@@ -906,13 +906,13 @@ index d7188ce..91d09e7 100644
  msgid "Show Analytic Account"
 -msgstr "Mostrar Cuenta Anal??tica"
 +msgstr "Mostrar Cuenta Analítica"
- 
+
  #. module: account_financial_report
  #: model:ir.model.fields,field_description:account_financial_report.field_journal_ledger_report_wizard__with_auto_sequence
  msgid "Show Auto Sequence"
 -msgstr "Mostrar Secuencia Autom??tica"
 +msgstr "Mostrar Secuencia Automática"
- 
+
  #. module: account_financial_report
  #: model:ir.model.fields,field_description:account_financial_report.field_aged_partner_balance_report_wizard__show_move_line_details
 @@ -1682,13 +1682,13 @@ msgstr "Saldo de Impuestos"
@@ -921,14 +921,14 @@ index d7188ce..91d09e7 100644
  msgid "Tax Credit"
 -msgstr "Impuesto Cr??dito"
 +msgstr "Impuesto Crédito"
- 
+
  #. module: account_financial_report
  #. odoo-python
  #: code:addons/account_financial_report/report/journal_ledger_xlsx.py:0
  msgid "Tax Debit"
 -msgstr "Impuesto D??bito"
 +msgstr "Impuesto Débito"
- 
+
  #. module: account_financial_report
  #. odoo-python
 @@ -1749,7 +1749,7 @@ msgid ""
@@ -938,7 +938,7 @@ index d7188ce..91d09e7 100644
 -"La empresa en el Asistente de informe de Balance de comprobaci??n y en rango "
 +"La empresa en el Asistente de informe de Balance de comprobación y en rango "
  "de fechas debe ser la misma."
- 
+
  #. module: account_financial_report
 @@ -1765,7 +1765,7 @@ msgstr ""
  #. odoo-python
@@ -946,7 +946,7 @@ index d7188ce..91d09e7 100644
  msgid "The hierarchy level to filter on must be greater than 0."
 -msgstr "El nivel de jerarqu??a a filtrar debe ser mayor que 0."
 +msgstr "El nivel de jerarquía a filtrar debe ser mayor que 0."
- 
+
  #. module: account_financial_report
  #. odoo-python
 @@ -1779,7 +1779,7 @@ msgstr ""
@@ -956,7 +956,7 @@ index d7188ce..91d09e7 100644
 -"Este dominio se utilizar?? para seleccionar un dominio espec??fico para los "
 +"Este dominio se utilizará para seleccionar un dominio específico para los "
  "Apuntes Contables"
- 
+
  #. module: account_financial_report
 @@ -1817,7 +1817,7 @@ msgstr "Balance de Sumas y Saldos -"
  #. module: account_financial_report
@@ -964,7 +964,7 @@ index d7188ce..91d09e7 100644
  msgid "Trial Balance Report"
 -msgstr "Informe de Balance de Comprobaci??n"
 +msgstr "Informe de Balance de Comprobación"
- 
+
  #. module: account_financial_report
  #: model:ir.model,name:account_financial_report.model_trial_balance_report_wizard
 @@ -1832,7 +1832,7 @@ msgstr "Balance de Sumas y Saldos XLSX"
@@ -973,7 +973,7 @@ index d7188ce..91d09e7 100644
  msgid "Trial Balance XLSX Report"
 -msgstr "Informe XLSX del Balance de Comprobaci??n"
 +msgstr "Informe XLSX del Balance de Comprobación"
- 
+
  #. module: account_financial_report
  #: model_terms:ir.ui.view,arch_db:account_financial_report.trial_balance_wizard
 @@ -1859,7 +1859,7 @@ msgid ""
@@ -983,7 +983,7 @@ index d7188ce..91d09e7 100644
 -"las empresas se filtran, los debe y haber totales no coincidir??n con el "
 +"las empresas se filtran, los debe y haber totales no coincidirán con el "
  "balance de sumas y saldos."
- 
+
  #. module: account_financial_report
 @@ -1927,8 +1927,8 @@ msgid ""
  "When this option is enabled, the trial balance will not display accounts "
@@ -993,12 +993,12 @@ index d7188ce..91d09e7 100644
 -"cuentas que tengan saldo inicial = d??bito = cr??dito = saldo final = 0"
 +"Cuando habilite esta opción el balance de sumas y saldos no va a mostrar "
 +"cuentas que tengan saldo inicial = débito = crédito = saldo final = 0"
- 
+
  #. module: account_financial_report
  #: model:ir.model.fields,field_description:account_financial_report.field_journal_ledger_report_wizard__with_account_name
 @@ -2036,68 +2036,68 @@ msgstr "ancho: 8.11%;"
  #~ msgstr "Nivel %s"
- 
+
  #~ msgid ""
 -#~ "Age ??? 120\n"
 +#~ "Age ≤ 120\n"
@@ -1007,13 +1007,13 @@ index d7188ce..91d09e7 100644
 -#~ "Antig??edad ??? 120\n"
 +#~ "Antigüedad ≤ 120\n"
  #~ "                        d."
- 
+
  #, python-format
 -#~ msgid "Age ??? 120 d."
 -#~ msgstr "Tiempo ??? 120 d."
 +#~ msgid "Age ≤ 120 d."
 +#~ msgstr "Tiempo ≤ 120 d."
- 
+
  #~ msgid ""
 -#~ "Age ??? 30\n"
 +#~ "Age ≤ 30\n"
@@ -1022,13 +1022,13 @@ index d7188ce..91d09e7 100644
 -#~ "Antig??edad ??? 30\n"
 +#~ "Antigüedad ≤ 30\n"
  #~ "                        d."
- 
+
  #, python-format
 -#~ msgid "Age ??? 30 d."
 -#~ msgstr "Tiempo ??? 30 d."
 +#~ msgid "Age ≤ 30 d."
 +#~ msgstr "Tiempo ≤ 30 d."
- 
+
  #~ msgid ""
 -#~ "Age ??? 60\n"
 +#~ "Age ≤ 60\n"
@@ -1037,13 +1037,13 @@ index d7188ce..91d09e7 100644
 -#~ "Antig??edad ??? 60\n"
 +#~ "Antigüedad ≤ 60\n"
  #~ "                        d."
- 
+
  #, python-format
 -#~ msgid "Age ??? 60 d."
 -#~ msgstr "Tiempo ??? 60 d."
 +#~ msgid "Age ≤ 60 d."
 +#~ msgstr "Tiempo ≤ 60 d."
- 
+
  #~ msgid ""
 -#~ "Age ??? 90\n"
 +#~ "Age ≤ 90\n"
@@ -1052,37 +1052,37 @@ index d7188ce..91d09e7 100644
 -#~ "Antig??edad ??? 90\n"
 +#~ "Antigüedad ≤ 90\n"
  #~ "                        d."
- 
+
  #, python-format
 -#~ msgid "Age ??? 90 d."
 -#~ msgstr "Tiempo ??? 90 d."
 +#~ msgid "Age ≤ 90 d."
 +#~ msgstr "Tiempo ≤ 90 d."
- 
+
  #~ msgid "Last Modified on"
 -#~ msgstr "??ltima modificaci??n en"
 +#~ msgstr "Última modificación en"
- 
+
  #~ msgid "Not Only One Unaffected Earnings Account"
  #~ msgstr "No Solo Una Cuenta de Ganancias No Afectada"
- 
+
  #~ msgid "Filter analytic tags"
 -#~ msgstr "Filtrar por etiquetas anal??ticas"
 +#~ msgstr "Filtrar por etiquetas analíticas"
- 
+
  #, python-format
  #~ msgid "Print"
  #~ msgstr "Imprimir"
- 
+
  #~ msgid "Show Analytic Tags"
 -#~ msgstr "Mostrar Etiquetas Anal??ticas"
 +#~ msgstr "Mostrar Etiquetas Analíticas"
- 
+
  #, python-format
  #~ msgid "Show analytic tags"
 -#~ msgstr "Mostrar etiquetas anal??ticas"
 +#~ msgstr "Mostrar etiquetas analíticas"
- 
+
  #~ msgid "Child Accounts"
  #~ msgstr "Cuentas Hijas"
 @@ -2115,21 +2115,21 @@ msgstr "ancho: 8.11%;"
@@ -1102,15 +1102,15 @@ index d7188ce..91d09e7 100644
 +#~ "        Sin jerarquía: Usar para mostrar solo las cuentas, sin ninguna "
 +#~ "agrupación.\n"
  #~ "        "
- 
+
  #~ msgid "Hierarchy On"
 -#~ msgstr "Jerarqu??a en"
 +#~ msgstr "Jerarquía en"
- 
+
  #~ msgid "No hierarchy"
 -#~ msgstr "Sin jerarqu??a"
 +#~ msgstr "Sin jerarquía"
- 
+
  #~ msgid "From: %s To: %s"
  #~ msgstr "Desde: %s A: %s"
 @@ -2175,7 +2175,7 @@ msgstr "ancho: 8.11%;"
@@ -1120,7 +1120,7 @@ index d7188ce..91d09e7 100644
 -#~ "El balance de sumas y saldos solo puede calcularse si la compa????a "
 +#~ "El balance de sumas y saldos solo puede calcularse si la compañía "
  #~ "seleccionada tiene una y solo una cuenta de ganancias."
- 
+
  #~ msgid ""
 
 # loc_ar_fix1 GEN-03: exportación POT y traducción completa de reportes IVA.
