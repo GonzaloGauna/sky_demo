@@ -182,7 +182,7 @@
     "repository": "ingadhoc/account-payment",
     "branch": "19.0",
     "commit": "0603a5fe7cdb8356560818312a366fb3b59dab61",
-    "local_changes": "docs/loc_ar_rev2/local_changes.patch: _compute_available_journal_ids por empresa (de argentina19), test con AccountTestInvoicingCommon, pre-migración 19.0.3.4.0 de la vista latam_check"
+    "local_changes": "docs/loc_ar_rev2/local_changes.patch: _compute_available_journal_ids por empresa (de argentina19), test con AccountTestInvoicingCommon, pre-migraci\u00f3n 19.0.3.4.0 de la vista latam_check"
   },
   {
     "module": "account_ux",
@@ -200,6 +200,14 @@
     "repository": "ingadhoc/odoo-argentina",
     "branch": "19.0",
     "commit": "ed607195bb4d6979cff69b58547b5376fbfcb95a",
-    "local_changes": "docs/loc_ar_rev2/local_changes.patch: _synchronize_to_moves por herencia, posición fiscal manual al crear el pago agrupado (de argentina19), test de aislamiento"
+    "local_changes": "docs/loc_ar_rev2/local_changes.patch: _synchronize_to_moves por herencia, posici\u00f3n fiscal manual al crear el pago agrupado (de argentina19), test de aislamiento"
+  },
+  {
+    "module": "l10n_ar_payment_bundle",
+    "version": "19.0.1.15.0",
+    "license": "AGPL-3",
+    "repository": "ingadhoc/account-payment",
+    "branch": "19.0",
+    "commit": "0603a5fe7cdb8356560818312a366fb3b59dab61"
   }
 ]
