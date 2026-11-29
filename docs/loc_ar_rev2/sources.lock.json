@@ -411,5 +411,13 @@
     "repository": "ingadhoc/multi-company",
     "branch": "19.0",
     "commit": "e4990f9899b45270526c1cd552b0c43e3c93714d"
+  },
+  {
+    "module": "sale_order_type",
+    "version": "19.0.1.6.1",
+    "license": "AGPL-3",
+    "repository": "OCA/sale-workflow",
+    "branch": "19.0",
+    "commit": "e62b0e15551213eebaf879e90a265d21352e08a3"
   }
 ]
