@@ -1,0 +1,87 @@
+{
+  "context": "Seis addons exactos de 3a y l10n_ar_fiscal_ws de la pila aprobada. Integrada añade sky_stock_ux y fix_change_multicompany; upstream no instala ninguno de ellos.",
+  "normalization": "Frames y mensajes de aserción; se omite el HTML completo variable tras not found in b.",
+  "integrated": {
+    "log": "test-loc_ar_3-fresh-20261129-154609.log",
+    "returncode": 1,
+    "tests": 92,
+    "failures": 4,
+    "errors": 0,
+    "incidents": [
+      {
+        "kind": "FAIL",
+        "test": "TestL10nArStockUxDeliveryReport.test_copies_from_operation_type",
+        "trace_sha256": "a8e4696b442ea20357578809ff36ac9e514a4d89c69f733cfdc8c471c22d8c9b",
+        "assertion": [
+          "AssertionError: Lists differ: [0, 0, 0] != [1, 1, 1]"
+        ]
+      },
+      {
+        "kind": "FAIL",
+        "test": "TestL10nArStockUxDeliveryReport.test_copies_per_picking_when_printing_together",
+        "trace_sha256": "143746a92ec1ba143eb574546f04a4c8661ad2d388d8a66e6b745ac90336f377",
+        "assertion": [
+          "AssertionError: Lists differ: [0, 0, 0] != [2, 2, 1]"
+        ]
+      },
+      {
+        "kind": "FAIL",
+        "test": "TestL10nArStockUxDeliveryReport.test_renders_as_plain_voucher_after_clearing_guide_number",
+        "trace_sha256": "9df0948d07b4443f80218b04bb8780bb90313a775d061f864f2a4edfd448ce0b",
+        "assertion": [
+          "AssertionError: b'Comprobante de Entrega' not found in HTML"
+        ]
+      },
+      {
+        "kind": "FAIL",
+        "test": "TestL10nArStockUxDeliveryReport.test_renders_with_full_cai_data",
+        "trace_sha256": "63ef8380693b9e8534923abf9bf69b14ed7bbd845588bee47c99940511dac011",
+        "assertion": [
+          "AssertionError: b'12345678901234' not found in HTML"
+        ]
+      }
+    ]
+  },
+  "upstream": {
+    "log": "test-loc_ar_3-fresh-20261129-155635.log",
+    "returncode": 1,
+    "tests": 87,
+    "failures": 4,
+    "errors": 0,
+    "incidents": [
+      {
+        "kind": "FAIL",
+        "test": "TestL10nArStockUxDeliveryReport.test_copies_from_operation_type",
+        "trace_sha256": "a8e4696b442ea20357578809ff36ac9e514a4d89c69f733cfdc8c471c22d8c9b",
+        "assertion": [
+          "AssertionError: Lists differ: [0, 0, 0] != [1, 1, 1]"
+        ]
+      },
+      {
+        "kind": "FAIL",
+        "test": "TestL10nArStockUxDeliveryReport.test_copies_per_picking_when_printing_together",
+        "trace_sha256": "143746a92ec1ba143eb574546f04a4c8661ad2d388d8a66e6b745ac90336f377",
+        "assertion": [
+          "AssertionError: Lists differ: [0, 0, 0] != [2, 2, 1]"
+        ]
+      },
+      {
+        "kind": "FAIL",
+        "test": "TestL10nArStockUxDeliveryReport.test_renders_as_plain_voucher_after_clearing_guide_number",
+        "trace_sha256": "9df0948d07b4443f80218b04bb8780bb90313a775d061f864f2a4edfd448ce0b",
+        "assertion": [
+          "AssertionError: b'Comprobante de Entrega' not found in HTML"
+        ]
+      },
+      {
+        "kind": "FAIL",
+        "test": "TestL10nArStockUxDeliveryReport.test_renders_with_full_cai_data",
+        "trace_sha256": "63ef8380693b9e8534923abf9bf69b14ed7bbd845588bee47c99940511dac011",
+        "assertion": [
+          "AssertionError: b'12345678901234' not found in HTML"
+        ]
+      }
+    ]
+  },
+  "additional_incidents": []
+}
