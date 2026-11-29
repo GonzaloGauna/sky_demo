@@ -1,0 +1,500 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* base_bg
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-09-01 11:58+0000\n"
+"PO-Revision-Date: 2025-12-11 18:10+0000\n"
+"Last-Translator: BAF <baf@adhoc.inc>\n"
+"Language-Team: Spanish <https://translation.dev-adhoc.com/projects/"
+"miscellaneous-19-0/miscellaneous-19-0-base_bg/es/>\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == "
+"0) ? 1 : 2);\n"
+"X-Generator: Weblate 5.10.4\n"
+
+#. module: base_bg
+#: model:ir.model.fields,field_description:base_bg.field_bg_job__args_json
+msgid "Args Json"
+msgstr "Args Json"
+
+#. module: base_bg
+#: model:ir.model.fields,help:base_bg.field_bg_job__transient_retry_count
+msgid ""
+"Attempts lost to transient DB contention, counted separately from the normal "
+"retry budget."
+msgstr ""
+"Intentos perdidos por contención transitoria de la base de datos, contados "
+"aparte del máximo normal de reintentos."
+
+#. module: base_bg
+#: model:ir.model,name:base_bg.model_bg_job
+#: model_terms:ir.ui.view,arch_db:base_bg.view_bg_job_form
+msgid "Background Job"
+msgstr "Trabajo en Segundo Plano"
+
+#. module: base_bg
+#: model:ir.model,name:base_bg.model_base_bg
+msgid "Background Job Mixin"
+msgstr "Mixin de Trabajo en Segundo Plano"
+
+#. module: base_bg
+#: model:ir.actions.server,name:base_bg.ir_cron_bg_job_monitor_ir_actions_server
+msgid "Background Job Monitor"
+msgstr "Monitor de Trabajos en Segundo Plano"
+
+#. module: base_bg
+#: model:ir.actions.server,name:base_bg.ir_cron_bg_job_runner_ir_actions_server
+msgid "Background Job Runner"
+msgstr "Ejecutor de Trabajos en Segundo Plano"
+
+#. module: base_bg
+#: model:ir.actions.act_window,name:base_bg.action_bg_job
+#: model:ir.ui.menu,name:base_bg.menu_bg_job_root
+#: model_terms:ir.ui.view,arch_db:base_bg.view_bg_job_list
+#: model_terms:ir.ui.view,arch_db:base_bg.view_bg_job_search
+msgid "Background Jobs"
+msgstr "Trabajos en Segundo Plano"
+
+#. module: base_bg
+#: model_terms:ir.actions.act_window,help:base_bg.action_bg_job
+msgid ""
+"Background jobs are created automatically when you perform operations\n"
+"                that take a long time to complete. They allow you to "
+"continue working\n"
+"                while the system processes your request in the background."
+msgstr ""
+"Los trabajos en segundo plano se crean automáticamente cuando realizás "
+"operaciones\n"
+"\n"
+"                que tardan mucho en completarse.\n"
+"Te permiten seguir trabajando\n"
+"                mientras el sistema procesa tu solicitud en segundo plano."
+
+#. module: base_bg
+#: model_terms:ir.ui.view,arch_db:base_bg.view_bg_job_search
+msgid "Batch"
+msgstr "Lote"
+
+#. module: base_bg
+#: model_terms:ir.ui.view,arch_db:base_bg.view_bg_job_form
+msgid "Batch Jobs"
+msgstr "Trabajos del lote"
+
+#. module: base_bg
+#. odoo-python
+#: code:addons/base_bg/models/bg_job.py:0
+msgid "Batch Jobs: %s"
+msgstr "Trabajos del lote: %s"
+
+#. module: base_bg
+#: model:ir.model.fields,field_description:base_bg.field_bg_job__batch_key
+msgid "Batch Key"
+msgstr "Clave del lote"
+
+#. module: base_bg
+#: model_terms:ir.ui.view,arch_db:base_bg.view_bg_job_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: base_bg
+#: model:ir.model.fields,field_description:base_bg.field_bg_job__cancel_time
+msgid "Cancel Time"
+msgstr "Cancelar Tiempo"
+
+#. module: base_bg
+#: model:ir.model.fields.selection,name:base_bg.selection__bg_job__state__canceled
+#: model_terms:ir.ui.view,arch_db:base_bg.view_bg_job_search
+msgid "Canceled"
+msgstr "Cancelado"
+
+#. module: base_bg
+#: model:ir.model.fields,field_description:base_bg.field_bg_job__context_json
+msgid "Context Json"
+msgstr "JSON de Contexto"
+
+#. module: base_bg
+#: model:ir.model.fields,help:base_bg.field_bg_job__context_json
+msgid "Context to be used when executing the job, serialized as JSON"
+msgstr "Contexto a utilizar al ejecutar el trabajo, serializado como JSON"
+
+#. module: base_bg
+#: model:ir.model.fields,field_description:base_bg.field_bg_job__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: base_bg
+#: model:ir.model.fields,field_description:base_bg.field_bg_job__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: base_bg
+#: model_terms:ir.ui.view,arch_db:base_bg.view_bg_job_search
+msgid "Creation Date"
+msgstr "Fecha de Creación"
+
+#. module: base_bg
+#: model:ir.model.fields,help:base_bg.field_bg_job__state
+msgid "Current state of the job"
+msgstr "Estado actual del trabajo"
+
+#. module: base_bg
+#: model:ir.model.fields,field_description:base_bg.field_base_bg__display_name
+#: model:ir.model.fields,field_description:base_bg.field_bg_job__display_name
+msgid "Display Name"
+msgstr "Nombre para Mostrar"
+
+#. module: base_bg
+#: model:ir.model.fields.selection,name:base_bg.selection__bg_job__state__done
+#: model_terms:ir.ui.view,arch_db:base_bg.view_bg_job_search
+msgid "Done"
+msgstr "Hecho"
+
+#. module: base_bg
+#: model:ir.model.fields,field_description:base_bg.field_bg_job__duration
+msgid "Duration"
+msgstr "Duración"
+
+#. module: base_bg
+#: model:ir.model.fields,help:base_bg.field_bg_job__next_retry_at
+msgid "Earliest time this job may be retried after a transient failure."
+msgstr ""
+"Momento a partir del cual se puede reintentar este trabajo después de una "
+"falla transitoria."
+
+#. module: base_bg
+#: model:ir.model.fields,field_description:base_bg.field_bg_job__end_time
+msgid "End Time"
+msgstr "Hora de Finalización"
+
+#. module: base_bg
+#: model:ir.model.fields.selection,name:base_bg.selection__bg_job__state__enqueued
+#: model_terms:ir.ui.view,arch_db:base_bg.view_bg_job_search
+msgid "Enqueued"
+msgstr "En cola"
+
+#. module: base_bg
+#: model_terms:ir.ui.view,arch_db:base_bg.view_bg_job_form
+#, fuzzy
+msgid "Error"
+msgstr "Error"
+
+#. module: base_bg
+#: model:ir.model.fields,field_description:base_bg.field_bg_job__error_message
+msgid "Error Message"
+msgstr "Mensaje de Error"
+
+#. module: base_bg
+#: model:ir.model.fields,help:base_bg.field_bg_job__error_message
+msgid "Error message from the last failed execution"
+msgstr "Mensaje de error de la última ejecución fallida"
+
+#. module: base_bg
+#: model:ir.model.fields.selection,name:base_bg.selection__bg_job__state__failed
+#: model_terms:ir.ui.view,arch_db:base_bg.view_bg_job_search
+msgid "Failed"
+msgstr "Fallido"
+
+#. module: base_bg
+#: model_terms:ir.ui.view,arch_db:base_bg.view_bg_job_form
+msgid "General Information"
+msgstr "Información general"
+
+#. module: base_bg
+#: model:ir.model.fields,field_description:base_bg.field_base_bg__id
+#: model:ir.model.fields,field_description:base_bg.field_bg_job__id
+msgid "ID"
+msgstr "ID"
+
+#. module: base_bg
+#: model:ir.model.fields,help:base_bg.field_bg_job__batch_key
+msgid "Identifier for related jobs in a batch"
+msgstr "Identificador de los trabajos relacionados de un lote"
+
+#. module: base_bg
+#. odoo-python
+#: code:addons/base_bg/models/bg_job.py:0
+msgid "Job %s failed: %s"
+msgstr "El trabajo %s falló: %s"
+
+#. module: base_bg
+#: model:ir.model.fields,field_description:base_bg.field_bg_job__name
+msgid "Job Name"
+msgstr "Nombre del Trabajo"
+
+#. module: base_bg
+#: model:ir.model.fields,help:base_bg.field_bg_job__duration
+msgid "Job execution duration in seconds"
+msgstr "Duración de la ejecución del trabajo en segundos"
+
+#. module: base_bg
+#: model:ir.model.fields,help:base_bg.field_bg_job__priority
+msgid "Job priority (lower number means higher priority)"
+msgstr "Prioridad del trabajo (un número menor significa mayor prioridad)"
+
+#. module: base_bg
+#. odoo-python
+#: code:addons/base_bg/models/bg_job.py:0
+msgid "Job timed out"
+msgstr "Tiempo de espera del trabajo agotado"
+
+#. module: base_bg
+#: model:ir.ui.menu,name:base_bg.menu_bg_job
+msgid "Jobs"
+msgstr "Trabajos"
+
+#. module: base_bg
+#: model:ir.model.fields,help:base_bg.field_bg_job__kwargs_json
+msgid "Keyword arguments for the method call, serialized as JSON"
+msgstr "Argumentos clave para la llamada al método, serializados como JSON"
+
+#. module: base_bg
+#: model:ir.model.fields,field_description:base_bg.field_bg_job__kwargs_json
+msgid "Kwargs Json"
+msgstr "JSON de Argumentos (Kwargs)"
+
+#. module: base_bg
+#: model:ir.model.fields,field_description:base_bg.field_bg_job__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: base_bg
+#: model:ir.model.fields,field_description:base_bg.field_bg_job__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: base_bg
+#: model:ir.model.fields,field_description:base_bg.field_bg_job__max_retries
+msgid "Max Retries"
+msgstr "Máximo de Reintentos"
+
+#. module: base_bg
+#: model:ir.model.fields,help:base_bg.field_bg_job__max_retries
+msgid "Maximum number of retry attempts"
+msgstr "Número máximo de intentos de reintento"
+
+#. module: base_bg
+#: model:ir.model.fields,field_description:base_bg.field_bg_job__method
+msgid "Method"
+msgstr "Método"
+
+#. module: base_bg
+#: model:ir.model.fields,field_description:base_bg.field_bg_job__model
+#: model_terms:ir.ui.view,arch_db:base_bg.view_bg_job_search
+msgid "Model"
+msgstr "Modelo"
+
+#. module: base_bg
+#: model:ir.model.fields,field_description:base_bg.field_bg_job__next_job_id
+msgid "Next Job"
+msgstr "Trabajo siguiente"
+
+#. module: base_bg
+#: model:ir.model.fields,field_description:base_bg.field_bg_job__next_retry_at
+msgid "Next Retry At"
+msgstr "Próximo reintento"
+
+#. module: base_bg
+#: model:ir.model.fields,help:base_bg.field_bg_job__next_job_id
+msgid "Next job in the batch sequence"
+msgstr "Trabajo siguiente en la secuencia del lote"
+
+#. module: base_bg
+#: model_terms:ir.actions.act_window,help:base_bg.action_bg_job
+msgid "No background jobs found!"
+msgstr "¡No se encontraron trabajos en segundo plano!"
+
+#. module: base_bg
+#. odoo-python
+#: code:addons/base_bg/models/bg_job.py:0
+msgid "Only enqueued jobs can be canceled"
+msgstr "Solo se pueden cancelar los trabajos encolados"
+
+#. module: base_bg
+#. odoo-python
+#: code:addons/base_bg/models/bg_job.py:0
+msgid "Only failed jobs can be retried"
+msgstr "Solo se pueden reintentar los trabajos fallidos"
+
+#. module: base_bg
+#. odoo-python
+#: code:addons/base_bg/models/bg_job.py:0
+msgid "Only running jobs can be executed"
+msgstr "Solo se pueden ejecutar los trabajos en ejecución"
+
+#. module: base_bg
+#: model_terms:ir.ui.view,arch_db:base_bg.view_bg_job_form
+#: model_terms:ir.ui.view,arch_db:base_bg.view_bg_job_list
+msgid "Open Records"
+msgstr "Abrir registros"
+
+#. module: base_bg
+#: model:ir.model.fields,help:base_bg.field_bg_job__args_json
+msgid "Positional arguments for the method call, serialized as JSON"
+msgstr ""
+"Argumentos posicionales para la llamada al método, serializados como JSON"
+
+#. module: base_bg
+#. odoo-python
+#: code:addons/base_bg/models/bg_job.py:0
+msgid "Previous job in batch failed"
+msgstr "Falló el trabajo anterior del lote"
+
+#. module: base_bg
+#. odoo-python
+#: code:addons/base_bg/models/bg_job.py:0
+msgid "Previous job in batch was canceled"
+msgstr "Se canceló el trabajo anterior del lote"
+
+#. module: base_bg
+#: model:ir.model.fields,field_description:base_bg.field_bg_job__priority
+msgid "Priority"
+msgstr "Prioridad"
+
+#. module: base_bg
+#. odoo-python
+#: code:addons/base_bg/models/base_bg.py:0
+msgid "Processes sent to background successfully"
+msgstr "Procesos enviados a segundo plano correctamente"
+
+#. module: base_bg
+#. odoo-python
+#: code:addons/base_bg/models/bg_job.py:0
+msgid "Related Records"
+msgstr "Registros relacionados"
+
+#. module: base_bg
+#. odoo-python
+#: code:addons/base_bg/models/bg_job.py:0
+msgid "Related records: %s"
+msgstr "Registros relacionados: %s"
+
+#. module: base_bg
+#: model_terms:ir.ui.view,arch_db:base_bg.view_bg_job_list
+msgid "Retries"
+msgstr "Reintentos"
+
+#. module: base_bg
+#: model_terms:ir.ui.view,arch_db:base_bg.view_bg_job_form
+msgid "Retry"
+msgstr "Reintentar"
+
+#. module: base_bg
+#: model:ir.model.fields,field_description:base_bg.field_bg_job__retry_count
+msgid "Retry Count"
+msgstr "Cantidad de reintentos"
+
+#. module: base_bg
+#: model:ir.model.fields.selection,name:base_bg.selection__bg_job__state__running
+#: model_terms:ir.ui.view,arch_db:base_bg.view_bg_job_search
+msgid "Running"
+msgstr "En ejecución"
+
+#. module: base_bg
+#: model:ir.model.fields,field_description:base_bg.field_bg_job__start_time
+msgid "Start Time"
+msgstr "Hora de inicio"
+
+#. module: base_bg
+#: model:ir.model.fields,field_description:base_bg.field_bg_job__state
+#: model_terms:ir.ui.view,arch_db:base_bg.view_bg_job_search
+msgid "State"
+msgstr "Estado"
+
+#. module: base_bg
+#: model:ir.model.fields,help:base_bg.field_bg_job__method
+msgid "The method name to be executed"
+msgstr "Nombre del método a ejecutar"
+
+#. module: base_bg
+#: model:ir.model.fields,help:base_bg.field_bg_job__model
+msgid "The model name on which the job method will be executed"
+msgstr "Nombre del modelo sobre el que se ejecuta el método del trabajo"
+
+#. module: base_bg
+#. odoo-python
+#: code:addons/base_bg/models/bg_job.py:0
+msgid "The records of this job no longer exist"
+msgstr "Los registros de este trabajo ya no existen"
+
+#. module: base_bg
+#: model_terms:ir.ui.view,arch_db:base_bg.view_bg_job_search
+msgid "This Week"
+msgstr "Esta semana"
+
+#. module: base_bg
+#: model_terms:ir.ui.view,arch_db:base_bg.view_bg_job_search
+msgid "Today"
+msgstr "Hoy"
+
+#. module: base_bg
+#: model:ir.model.fields,help:base_bg.field_bg_job__retry_count
+msgid "Total number of attempts made so far (transient + non-transient)."
+msgstr ""
+"Cantidad total de intentos hechos hasta ahora (transitorios y no "
+"transitorios)."
+
+#. module: base_bg
+#: model:ir.model.fields,field_description:base_bg.field_bg_job__transient_retry_count
+msgid "Transient Retry Count"
+msgstr "Cantidad de reintentos transitorios"
+
+#. module: base_bg
+#: model_terms:ir.ui.view,arch_db:base_bg.view_bg_job_search
+msgid "User"
+msgstr "Usuario"
+
+#. module: base_bg
+#. odoo-python
+#: code:addons/base_bg/models/base_bg.py:0
+msgid "Value %s is not JSON serializable"
+msgstr "El valor %s no se puede serializar como JSON"
+
+#. module: base_bg
+#: model_terms:ir.ui.view,arch_db:base_bg.view_bg_job_search
+msgid "Waiting"
+msgstr "En espera"
+
+#. module: base_bg
+#: model:ir.model.fields.selection,name:base_bg.selection__bg_job__state__waiting
+msgid "Waiting For Previous Job"
+msgstr "Esperando el trabajo anterior"
+
+#. module: base_bg
+#: model:ir.model.fields,help:base_bg.field_bg_job__end_time
+msgid "When the job execution finished"
+msgstr "Cuándo terminó la ejecución del trabajo"
+
+#. module: base_bg
+#: model:ir.model.fields,help:base_bg.field_bg_job__start_time
+msgid "When the job execution started"
+msgstr "Cuándo empezó la ejecución del trabajo"
+
+#. module: base_bg
+#: model:ir.model.fields,help:base_bg.field_bg_job__cancel_time
+msgid "When the job was canceled"
+msgstr "Cuándo se canceló el trabajo"
+
+#. module: base_bg
+#. odoo-python
+#: code:addons/base_bg/models/base_bg.py:0
+msgid "You will be notified when they are done."
+msgstr "Recibirá un aviso cuando terminen."
+
+#~ msgid "Job %s timed out"
+#~ msgstr "El trabajo %s agotó el tiempo de espera"
+
+#~ msgid "Current number of retry attempts"
+#~ msgstr "Número actual de intentos de reintento"
+
+#~ msgid "Only enqueued jobs can be executed"
+#~ msgstr "Solo se pueden ejecutar los trabajos encolados"
+
+#~ msgid "Human readable job name"
+#~ msgstr "Nombre del trabajo legible para humanos"
