@@ -55,5 +55,11 @@
   "l10n_ar_purchase_stock",
   "account_multicompany_ux",
   "base_exception",
-  "sky_stock_ux"
+  "sky_stock_ux",
+  "stock_declared_value",
+  "stock_picking_invoice_link",
+  "l10n_ar_sale",
+  "l10n_ar_sale_order_type",
+  "l10n_ar_stock_ux",
+  "l10n_ar_stock_preprinted"
 ]
