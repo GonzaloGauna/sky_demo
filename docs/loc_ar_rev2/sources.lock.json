@@ -363,5 +363,29 @@
     "repository": "ingadhoc/stock",
     "branch": "19.0",
     "commit": "41d5c74bdd1067a78d8c724b8b9ecfa6cc0ae65c"
+  },
+  {
+    "module": "portal_backend",
+    "version": "19.0.1.3.0",
+    "license": "AGPL-3",
+    "repository": "ingadhoc/miscellaneous",
+    "branch": "19.0",
+    "commit": "e1d2464c323c77fb25dcea81f414992324f1d468"
+  },
+  {
+    "module": "base_bg",
+    "version": "19.0.1.3.0",
+    "license": "AGPL-3",
+    "repository": "ingadhoc/miscellaneous",
+    "branch": "19.0",
+    "commit": "e1d2464c323c77fb25dcea81f414992324f1d468"
+  },
+  {
+    "module": "base_company_dependent",
+    "version": "19.0.1.2.0",
+    "license": "AGPL-3",
+    "repository": "ingadhoc/miscellaneous",
+    "branch": "19.0",
+    "commit": "e1d2464c323c77fb25dcea81f414992324f1d468"
   }
 ]
