@@ -387,5 +387,21 @@
     "repository": "ingadhoc/miscellaneous",
     "branch": "19.0",
     "commit": "e1d2464c323c77fb25dcea81f414992324f1d468"
+  },
+  {
+    "module": "l10n_ar_purchase",
+    "version": "19.0.1.4.0",
+    "license": "AGPL-3",
+    "repository": "ingadhoc/odoo-argentina",
+    "branch": "19.0",
+    "commit": "8bae77e0e3095f998009690abf710afafa12ff00"
+  },
+  {
+    "module": "l10n_ar_purchase_stock",
+    "version": "19.0.1.1.0",
+    "license": "AGPL-3",
+    "repository": "ingadhoc/odoo-argentina",
+    "branch": "19.0",
+    "commit": "8bae77e0e3095f998009690abf710afafa12ff00"
   }
 ]
