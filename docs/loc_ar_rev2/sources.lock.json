@@ -459,5 +459,13 @@
     "repository": "ingadhoc/argentina-sale",
     "branch": "19.0",
     "commit": "6fe101f4d0bb11b3729a497286b897e6f5f37904"
+  },
+  {
+    "module": "stock_declared_value",
+    "version": "19.0.1.2.0",
+    "license": "AGPL-3",
+    "repository": "ingadhoc/stock",
+    "branch": "19.0",
+    "commit": "41d5c74bdd1067a78d8c724b8b9ecfa6cc0ae65c"
   }
 ]
