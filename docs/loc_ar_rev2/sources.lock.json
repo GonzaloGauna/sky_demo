@@ -307,5 +307,37 @@
     "repository": "ingadhoc/purchase",
     "branch": "19.0",
     "commit": "489bee843a8516547391e75a3a5ea66d5c128d9b"
+  },
+  {
+    "module": "product_ux",
+    "version": "19.0.1.3.0",
+    "license": "AGPL-3",
+    "repository": "ingadhoc/product",
+    "branch": "19.0",
+    "commit": "30bec33d6e383a090cb55dd29aabcad341ec52c8"
+  },
+  {
+    "module": "product_planned_price",
+    "version": "19.0.1.0.0",
+    "license": "AGPL-3",
+    "repository": "ingadhoc/product",
+    "branch": "19.0",
+    "commit": "30bec33d6e383a090cb55dd29aabcad341ec52c8"
+  },
+  {
+    "module": "product_stock_by_location",
+    "version": "19.0.2.1.0",
+    "license": "AGPL-3",
+    "repository": "ingadhoc/product",
+    "branch": "19.0",
+    "commit": "30bec33d6e383a090cb55dd29aabcad341ec52c8"
+  },
+  {
+    "module": "product_replenishment_cost",
+    "version": "19.0.1.7.0",
+    "license": "AGPL-3",
+    "repository": "ingadhoc/product",
+    "branch": "19.0",
+    "commit": "30bec33d6e383a090cb55dd29aabcad341ec52c8"
   }
 ]
