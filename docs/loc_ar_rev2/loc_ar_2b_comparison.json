@@ -1,0 +1,31 @@
+{
+  "integrated": {
+    "log": "test-loc_ar_2b-fresh-20261129-014351.log",
+    "return_code": 1,
+    "tests": 386,
+    "failed": 0,
+    "errors": 1,
+    "incidents": [
+      [
+        "ERROR",
+        "setUpClass (odoo.addons.sale_order_type.tests.test_sale_order_type.TestSaleOrderType)"
+      ]
+    ]
+  },
+  "upstream": {
+    "log": "test-loc_ar_2b-fresh-20261129-015430.log",
+    "return_code": 1,
+    "tests": 384,
+    "failed": 0,
+    "errors": 1,
+    "incidents": [
+      [
+        "ERROR",
+        "setUpClass (odoo.addons.sale_order_type.tests.test_sale_order_type.TestSaleOrderType)"
+      ]
+    ]
+  },
+  "identical_tracebacks": true,
+  "additional_integrated_incidents": [],
+  "upstream_custom_modules_installed": []
+}
