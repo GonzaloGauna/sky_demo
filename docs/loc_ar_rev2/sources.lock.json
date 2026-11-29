@@ -419,5 +419,13 @@
     "repository": "OCA/sale-workflow",
     "branch": "19.0",
     "commit": "e62b0e15551213eebaf879e90a265d21352e08a3"
+  },
+  {
+    "module": "base_exception",
+    "version": "19.0.1.0.1",
+    "license": "AGPL-3",
+    "repository": "OCA/server-tools",
+    "branch": "19.0",
+    "commit": "71de4de5c8e367151afb7889ad5f77ebc7ce0fad"
   }
 ]
