@@ -467,5 +467,13 @@
     "repository": "ingadhoc/stock",
     "branch": "19.0",
     "commit": "41d5c74bdd1067a78d8c724b8b9ecfa6cc0ae65c"
+  },
+  {
+    "module": "stock_picking_invoice_link",
+    "version": "19.0.1.1.0",
+    "license": "AGPL-3",
+    "repository": "OCA/stock-logistics-workflow",
+    "branch": "19.0",
+    "commit": "3057a917c4e573991294846da6edc82a128a505b"
   }
 ]
