@@ -2,7 +2,8 @@
     <template id="report_stock_picking_pick">
         <t t-call="web.html_container">
             <t t-foreach="docs" t-as="picking">
-                <t t-call="web.basic_layout">
+                <t t-call="web.external_layout">
+                    <t t-set="o" t-value="picking" />
                     <t t-foreach="picking._sky_report_line_pages(10)" t-as="page_lines">
                         <div class="row mt10" t-if="True">
                             <div class="col-6 ms-4">
@@ -128,8 +129,6 @@
                                 <strong>Nota:</strong>
                                 <t t-out="picking.note or 'Sin notas'" />
                             </p>
-                            <div class="text-end" style="margin-top: 0; line-height: 1;">Página <span t-out="page_lines_index + 1" /> / <span t-out="len(picking._sky_report_line_pages(10))" />
-                            </div>
                         </div>
                     </t>
                 </t>
@@ -141,11 +140,13 @@
         <field name="default" eval="False" />
         <field name="format">A4</field>
         <field name="orientation">Landscape</field>
-        <field name="margin_top">10</field>
+        <field name="margin_top">30</field>
         <field name="margin_bottom">10</field>
         <field name="margin_left">10</field>
         <field name="margin_right">10</field>
         <field name="header_line" eval="False" />
+        <field name="header_spacing">25</field>
+        <field name="dpi">100</field>
     </record>
     <record id="action_report_stock_picking_pick" model="ir.actions.report">
         <field name="name">Reporte Picking validado</field>
