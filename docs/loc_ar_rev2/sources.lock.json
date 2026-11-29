@@ -243,5 +243,45 @@
     "repository": "muk-it/odoo-modules",
     "branch": "19.0",
     "commit": "1b1d522b2b6bc3d1cc5c7c12f6efc5a162b83305"
+  },
+  {
+    "module": "sale_order_type_ux",
+    "version": "19.0.1.5.0",
+    "license": "AGPL-3",
+    "repository": "ingadhoc/sale",
+    "branch": "19.0",
+    "commit": "28658a7511526bbd0369c543c5af7e37e302e1f6"
+  },
+  {
+    "module": "sale_order_type_user_default",
+    "version": "19.0.1.0.0",
+    "license": "AGPL-3",
+    "repository": "ingadhoc/sale",
+    "branch": "19.0",
+    "commit": "28658a7511526bbd0369c543c5af7e37e302e1f6"
+  },
+  {
+    "module": "sale_order_line_number",
+    "version": "19.0.1.0.0",
+    "license": "AGPL-3",
+    "repository": "ingadhoc/sale",
+    "branch": "19.0",
+    "commit": "28658a7511526bbd0369c543c5af7e37e302e1f6"
+  },
+  {
+    "module": "sale_ux",
+    "version": "19.0.1.21.0",
+    "license": "AGPL-3",
+    "repository": "ingadhoc/sale",
+    "branch": "19.0",
+    "commit": "28658a7511526bbd0369c543c5af7e37e302e1f6"
+  },
+  {
+    "module": "sale_stock_ux",
+    "version": "19.0.1.8.0",
+    "license": "AGPL-3",
+    "repository": "ingadhoc/sale",
+    "branch": "19.0",
+    "commit": "28658a7511526bbd0369c543c5af7e37e302e1f6"
   }
 ]

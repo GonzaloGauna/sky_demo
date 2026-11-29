@@ -1,0 +1,157 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* sale_order_type_ux
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-08 20:22+0000\n"
+"PO-Revision-Date: 2026-10-08 20:22+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: sale_order_type_ux
+#: model:ir.model.fields,field_description:sale_order_type_ux.field_sale_order_type__active
+msgid "Active"
+msgstr ""
+
+#. module: sale_order_type_ux
+#: model_terms:ir.ui.view,arch_db:sale_order_type_ux.sale_order_type_form_view
+#: model_terms:ir.ui.view,arch_db:sale_order_type_ux.sale_order_type_search_view
+msgid "Archived"
+msgstr ""
+
+#. module: sale_order_type_ux
+#: model:ir.model.fields,field_description:sale_order_type_ux.field_sale_order_type__company_id
+msgid "Company"
+msgstr ""
+
+#. module: sale_order_type_ux
+#: model:sale.order.type,name:sale_order_type_ux.default_sale_order_type
+msgid "Default"
+msgstr ""
+
+#. module: sale_order_type_ux
+#: model:ir.model.fields,field_description:sale_order_type_ux.field_account_move__display_name
+#: model:ir.model.fields,field_description:sale_order_type_ux.field_sale_order__display_name
+#: model:ir.model.fields,field_description:sale_order_type_ux.field_sale_order_type__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: sale_order_type_ux
+#: model:ir.model.fields,field_description:sale_order_type_ux.field_sale_order_type__fiscal_position_id
+msgid "Fiscal Position"
+msgstr ""
+
+#. module: sale_order_type_ux
+#: model:ir.model.fields,field_description:sale_order_type_ux.field_account_move__id
+#: model:ir.model.fields,field_description:sale_order_type_ux.field_sale_order__id
+#: model:ir.model.fields,field_description:sale_order_type_ux.field_sale_order_type__id
+msgid "ID"
+msgstr ""
+
+#. module: sale_order_type_ux
+#: model:ir.model.fields,help:sale_order_type_ux.field_sale_order_type__fiscal_position_id
+msgid ""
+"If you choose a fiscal position then this fiscal positioon would be used as "
+"default instead of the automatically detected or setted on the partner"
+msgstr ""
+
+#. module: sale_order_type_ux
+#: model:ir.model.fields,field_description:sale_order_type_ux.field_sale_order_type__invoice_company_id
+msgid "Invoice Company"
+msgstr ""
+
+#. module: sale_order_type_ux
+#: model:ir.model.fields,field_description:sale_order_type_ux.field_sale_order_type__journal_id
+msgid "Invoice Journal"
+msgstr ""
+
+#. module: sale_order_type_ux
+#: model:ir.model.fields,field_description:sale_order_type_ux.field_sale_order_type__journal_domain
+msgid "Journal Domain"
+msgstr ""
+
+#. module: sale_order_type_ux
+#: model:ir.model,name:sale_order_type_ux.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: sale_order_type_ux
+#: model_terms:ir.ui.view,arch_db:sale_order_type_ux.sale_order_type_form_view
+msgid "Notes"
+msgstr ""
+
+#. module: sale_order_type_ux
+#: model:ir.model.fields,field_description:sale_order_type_ux.field_sale_order_type__picking_type_id
+msgid "Operation Type"
+msgstr ""
+
+#. module: sale_order_type_ux
+#: model:ir.model.fields,help:sale_order_type_ux.field_sale_order_type__picking_type_id
+msgid ""
+"Operation type used for the deliveries of the orders with this type. Leave "
+"it empty to use the one configured on the warehouse rules."
+msgstr ""
+
+#. module: sale_order_type_ux
+#: model_terms:ir.ui.view,arch_db:sale_order_type_ux.sale_order_type_form_view
+msgid "Predefined fields"
+msgstr ""
+
+#. module: sale_order_type_ux
+#: model:ir.model.fields,field_description:sale_order_type_ux.field_sale_order_type__pricelist_id
+msgid "Pricelist"
+msgstr ""
+
+#. module: sale_order_type_ux
+#: model:ir.model,name:sale_order_type_ux.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: sale_order_type_ux
+#: model:ir.model.fields,field_description:sale_order_type_ux.field_sale_order_type__team_id
+msgid "Sales Team"
+msgstr ""
+
+#. module: sale_order_type_ux
+#: model:ir.model.fields,help:sale_order_type_ux.field_sale_order_type__active
+msgid "Set active to false to hide the type of sale without removing it."
+msgstr ""
+
+#. module: sale_order_type_ux
+#: code:addons/sale_order_type_ux/models/sale_order_type.py:0
+msgid ""
+"The operation type '%s' does not belong to the warehouse of this sale "
+"order type."
+msgstr ""
+
+#. module: sale_order_type_ux
+#: model:ir.model.fields,help:sale_order_type_ux.field_sale_order_type__company_id
+#: model:ir.model.fields,help:sale_order_type_ux.field_sale_order_type__pricelist_id
+#: model:ir.model.fields,help:sale_order_type_ux.field_sale_order_type__team_id
+#: model:ir.model.fields,help:sale_order_type_ux.field_sale_order_type__warehouse_id
+msgid ""
+"This field will not be considered for sales coming from eCommerce. You "
+"should configure it directly in Settings > Website."
+msgstr ""
+
+#. module: sale_order_type_ux
+#: model:ir.model.fields,field_description:sale_order_type_ux.field_sale_order__type_id
+msgid "Type"
+msgstr ""
+
+#. module: sale_order_type_ux
+#: model:ir.model,name:sale_order_type_ux.model_sale_order_type
+msgid "Type of sale order"
+msgstr ""
+
+#. module: sale_order_type_ux
+#: model:ir.model.fields,field_description:sale_order_type_ux.field_sale_order_type__warehouse_id
+msgid "Warehouse"
+msgstr ""
