@@ -1,0 +1,18 @@
+<odoo>
+    <record id="action_sky_product_tax_sync" model="ir.actions.server">
+        <field name="name">Replicar impuestos a las demás empresas</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="binding_model_id" ref="product.model_product_template"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_sky_sync_taxes()</field>
+    </record>
+    <record id="action_sky_product_variant_tax_sync" model="ir.actions.server">
+        <field name="name">Replicar impuestos a las demás empresas</field>
+        <field name="model_id" ref="product.model_product_product"/>
+        <field name="binding_model_id" ref="product.model_product_product"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">action = records.product_tmpl_id.action_sky_sync_taxes()</field>
+    </record>
+</odoo>
