@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.ui.view" id="view_stock_quant_tree_editable_inherit">
+        <field name="name">stock.quant.list.editable.inherit</field>
+        <field name="model">stock.quant</field>
+        <field name="inherit_id" ref="stock.view_stock_quant_tree_editable"></field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='owner_id']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Move the inventory adjustment entry points to the adjustment group so a
+         plain Inventory User no longer sees them. "Set to 0" and "Relocate" are
+         already manager-only in core, and "Inventory" / "Locations"
+         (action_view_quants, read-only) stays on group_stock_user on purpose. -->
+    <record model="ir.actions.server" id="stock.action_view_inventory_tree">
+        <field name="group_ids" eval="[(6, 0, [ref('stock_ux.group_stock_inventory_adjustment')])]"/>
+    </record>
+
+    <record model="ir.actions.server" id="stock.action_view_set_quants_tree">
+        <field name="group_ids" eval="[(6, 0, [ref('stock_ux.group_stock_inventory_adjustment')])]"/>
+    </record>
+</odoo>
