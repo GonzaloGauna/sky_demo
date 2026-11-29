@@ -475,5 +475,13 @@
     "repository": "OCA/stock-logistics-workflow",
     "branch": "19.0",
     "commit": "3057a917c4e573991294846da6edc82a128a505b"
+  },
+  {
+    "module": "l10n_ar_preprinted_template",
+    "version": "19.0.1.2.0",
+    "license": "AGPL-3",
+    "repository": "ingadhoc/argentina-sale",
+    "branch": "19.0",
+    "commit": "6fe101f4d0bb11b3729a497286b897e6f5f37904"
   }
 ]
