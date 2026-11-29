@@ -1,0 +1,21 @@
+<odoo>
+    <record id="res_config_settings_view_form_sky_tax_sync" model="ir.ui.view">
+        <field name="name">res.config.settings.sky.tax.sync</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='account']" position="inside">
+                <block title="Impuestos de productos entre empresas" name="sky_product_tax_sync">
+                    <setting string="Replicar impuestos" help="Copia los impuestos de productos compartidos hacia las demás empresas con localización argentina.">
+                        <field name="sky_tax_sync_enabled"/>
+                        <div class="content-group" invisible="not sky_tax_sync_enabled">
+                            <label for="sky_tax_sync_reference_company_id"/>
+                            <field name="sky_tax_sync_reference_company_id" options="{'no_create': True}"/>
+                            <button name="action_sky_sync_all_taxes" type="object" string="Replicar ahora en todos los productos" class="btn-link"/>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>
