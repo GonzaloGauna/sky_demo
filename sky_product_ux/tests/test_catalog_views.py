@@ -4,6 +4,10 @@ from odoo.tests import TransactionCase, tagged
 @tagged("post_install", "-at_install")
 class TestCatalogViews(TransactionCase):
     def test_catalog_views(self):
+        installed = self.env["ir.module.module"].search([
+            ("name", "in", ["sale_ux", "purchase_ux"]), ("state", "=", "installed"),
+        ])
+        self.assertEqual(set(installed.mapped("name")), {"sale_ux", "purchase_ux"})
         for xmlid in ("sale.product_template_action", "purchase.product_normal_action_puchased"):
             action = self.env.ref(xmlid)
             with self.subTest(action=xmlid):
