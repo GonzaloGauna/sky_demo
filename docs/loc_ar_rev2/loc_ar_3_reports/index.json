@@ -1,0 +1,67 @@
+{
+  "factura": {
+    "action": "account.account_invoices",
+    "bytes": 39237,
+    "pages": 1
+  },
+  "pedido": {
+    "action": "sale.action_report_saleorder",
+    "bytes": 23216,
+    "pages": 1
+  },
+  "remito": {
+    "action": "stock.action_report_delivery",
+    "bytes": 20565,
+    "pages": 2
+  },
+  "preimpreso": {
+    "action": "sky_report_layouts.action_remito_preimpreso",
+    "bytes": 13805,
+    "pages": 1
+  },
+  "operaciones": {
+    "action": "sky_report_layouts.action_report_stock_picking_pick",
+    "bytes": 19504,
+    "pages": 1
+  },
+  "albaran_venta": {
+    "action": "sky_report_layouts.action_report_sale_stock_picking_pick",
+    "bytes": 19467,
+    "pages": 1
+  },
+  "compra": {
+    "action": "sky_report_layouts.action_report_purchase_order_landscape",
+    "bytes": 21983,
+    "pages": 1
+  },
+  "recibo": {
+    "action": "account.action_report_payment_receipt",
+    "bytes": 18686,
+    "pages": 1
+  },
+  "recepcion": {
+    "action": "sky_report_layouts.action_reception_report",
+    "bytes": 16949,
+    "pages": 1
+  },
+  "presupuesto": {
+    "action": "sale.action_report_saleorder",
+    "bytes": 23911,
+    "pages": 1
+  },
+  "preimpreso_desde_entrega": {
+    "action": "stock.action_report_delivery",
+    "bytes": 15504,
+    "pages": 2
+  },
+  "operaciones_paginado": {
+    "action": "sky_report_layouts.action_report_stock_picking_pick",
+    "bytes": 24351,
+    "pages": 2
+  },
+  "preimpreso_paginado": {
+    "action": "stock.action_report_delivery",
+    "bytes": 22029,
+    "pages": 4
+  }
+}
