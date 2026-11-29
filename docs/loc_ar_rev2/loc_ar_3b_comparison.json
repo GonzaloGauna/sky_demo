@@ -1,0 +1,49 @@
+{
+  "block": "3b",
+  "code_commit": "c008e8e33361e252c685698c76450fbbd0ff3d7a",
+  "upstream_repository": "ingadhoc/argentina-sale",
+  "upstream_commit": "6fe101f4d0bb11b3729a497286b897e6f5f37904",
+  "results": {
+    "integrated": {
+      "log": "test-loc_ar_3-fresh-20261129-231521.log",
+      "tests": 26,
+      "failures": 0,
+      "errors": 0
+    },
+    "upstream": {
+      "log": "test-loc_ar_3-fresh-20261129-221552.log",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0
+    },
+    "task": {
+      "log": "test-loc_ar_3-20261129-230547.log",
+      "tests": 28,
+      "failures": 0,
+      "errors": 0
+    }
+  },
+  "identical_upstream_tests": [
+    "TestPreprintedPaperformat.test_autoprinted_ignores_own_paperformat",
+    "TestPreprintedPaperformat.test_counting_sheets_uses_own_paperformat",
+    "TestPreprintedPaperformat.test_mixed_geometries_are_refused",
+    "TestPreprintedPaperformat.test_other_reports_are_untouched",
+    "TestPreprintedPaperformat.test_own_paperformat_reaches_the_render",
+    "TestPreprintedPaperformat.test_same_geometry_in_one_batch_is_allowed",
+    "TestPreprintedPaperformat.test_without_number_keeps_the_report_one",
+    "TestPreprintedPaperformat.test_without_own_paperformat_keeps_the_report_one",
+    "TestPreprintedTemplate.test_custom_template_applies_while_counting_sheets",
+    "TestPreprintedTemplate.test_custom_template_is_ignored_in_autoprinted",
+    "TestPreprintedTemplate.test_custom_template_is_ignored_without_number",
+    "TestPreprintedTemplate.test_custom_template_key_resolves_for_t_call",
+    "TestPreprintedTemplate.test_custom_template_replaces_standard_voucher",
+    "TestPreprintedTemplate.test_extension_view_is_rejected",
+    "TestPreprintedTemplate.test_inheriting_primary_view_is_accepted",
+    "TestPreprintedTemplate.test_non_qweb_view_is_rejected",
+    "TestPreprintedTemplate.test_stock_user_prints_with_custom_template",
+    "TestPreprintedTemplate.test_view_in_use_cannot_be_deleted",
+    "TestPreprintedTemplate.test_without_custom_template_keeps_standard_voucher"
+  ],
+  "additional_own_tests": 7,
+  "new_integration_failures": 0
+}
