@@ -1,0 +1,1699 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* stock_ux
+#
+# Translators:
+# ADHOC - Bot <transbot@adhoc.com.ar>, 2025
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-23 18:30+0000\n"
+"PO-Revision-Date: 2026-09-03 16:54+0000\n"
+"Last-Translator: Luciano Esperlazza <les@adhoc.inc>\n"
+"Language-Team: Spanish <https://translation.dev-adhoc.com/projects/"
+"stock-19-0/stock-19-0-stock_ux/es/>\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == "
+"0) ? 1 : 2);\n"
+"X-Generator: Weblate 5.10.4\n"
+
+#. module: stock_ux
+#: model:ir.actions.report,print_report_name:stock_ux.action_report_picking_ux
+msgid ""
+"'Picking Operations - %s - %s' % (object.partner_id.name or '', object.name)"
+msgstr ""
+"'Operaciones de preparación de pedidos - %s - %s' % (object.partner_id.name "
+"or '', object.name)"
+
+#. module: stock_ux
+#. odoo-python
+#: code:addons/stock_ux/models/stock_route.py:0
+msgid "(empty)"
+msgstr ""
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.report_delivery_document
+msgid "<strong>Ordered</strong>"
+msgstr "Ordenado"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_route__message_needaction
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse__message_needaction
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse_orderpoint__message_needaction
+msgid "Action Needed"
+msgstr "Necesita Acción"
+
+#. module: stock_ux
+#. odoo-python
+#: code:addons/stock_ux/models/stock_warehouse.py:0
+msgid "Activated rules"
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_route__active
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse__active
+msgid "Active"
+msgstr ""
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_form
+msgid ""
+"Add an internal note that will be printed on the Picking Operations sheet"
+msgstr ""
+"Agregar una nota interna que se imprimirá en la hoja de Operaciones de las "
+"transferencias"
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_form
+msgid ""
+"Add any observation that you would like to be included on the deliverslip"
+msgstr ""
+"Agregue cualquier observación que querría que aparezca en el Comprobante de "
+"Entrega"
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_type_form
+msgid "Advance Configuration"
+msgstr "Configuración Avanzada"
+
+#. module: stock_ux
+#: model:res.groups,name:stock_ux.allow_picking_cancellation
+msgid "Allow picking cancellation"
+msgstr "Permitir cancelar transferencias"
+
+#. module: stock_ux
+#: model:res.groups,comment:stock_ux.group_stock_inventory_adjustment
+msgid ""
+"Allows the user to perform inventory adjustments (physical inventory counts "
+"and on-hand quantity updates)."
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_route__package_type_selectable
+msgid "Applicable on Package Type"
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_route__product_selectable
+msgid "Applicable on Product"
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_route__product_categ_selectable
+msgid "Applicable on Product Category"
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_route__warehouse_selectable
+msgid "Applicable on Warehouse"
+msgstr ""
+
+#. module: stock_ux
+#. odoo-python
+#: code:addons/stock_ux/models/stock_warehouse.py:0
+msgid "Archived rules"
+msgstr ""
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.product_form_view_procurement_button
+#: model_terms:ir.ui.view,arch_db:stock_ux.product_template_form_view_procurement_button
+msgid "Are all stock movements without lot detail or save locations."
+msgstr ""
+"Son todos los movimientos de stock sin detalle de lote ni ubicaciones de "
+"guardado."
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_internal_search
+msgid "Assigned Moves"
+msgstr "Movimientos Asignados"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_route__message_attachment_count
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse__message_attachment_count
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse_orderpoint__message_attachment_count
+msgid "Attachment Count"
+msgstr "Nº de archivos adjuntos"
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_internal_search
+msgid "Backorders"
+msgstr "Pedidos Pendientes"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_picking_type__block_picking_deletion
+msgid "Block Picking Deletion"
+msgstr "Bloquear borrado de Transferencias"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_picking__operation_type_additional_quantities
+#: model:ir.model.fields,field_description:stock_ux.field_stock_picking_type__block_additional_quantity
+msgid "Block additional quantity"
+msgstr "Bloquear cantidades adicionales"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_picking__block_manual_lines
+#: model:ir.model.fields,field_description:stock_ux.field_stock_picking_type__block_manual_lines
+msgid "Block force availability"
+msgstr "Bloquear forzar disponibilidad"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_picking_type__number_of_packages
+msgid "Calculate package number"
+msgstr "Calcular número de paquete"
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_internal_search
+msgid "Cancelled"
+msgstr "Cancelado"
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_internal_search
+msgid "Cancelled Moves"
+msgstr "Movimientos Cancelados"
+
+#. module: stock_ux
+#. odoo-python
+#: code:addons/stock_ux/models/stock_move.py:0
+msgid ""
+"Cannot delete stock moves linked to sale or purchase orders.\n"
+"Please modify quantities from the source order instead.\n"
+"\n"
+"Affected moves: %s"
+msgstr ""
+"No se pueden eliminar los movimientos de inventario vinculados a órdenes de "
+"venta o de compra.\n"
+"Modifique las cantidades en la orden de origen.\n"
+"\n"
+"Movimientos afectados: %s"
+
+#. module: stock_ux
+#: model:ir.model.fields,help:stock_ux.field_stock_warehouse_orderpoint__rotation
+msgid ""
+"Cantidades entregadas a clientes en los últimos 120 días dividido por 4 para "
+"mensualizar (restadas devoluciones)."
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.model.fields,help:stock_ux.field_stock_warehouse_orderpoint__warehouse_rotation
+msgid ""
+"Cantidades entregadas desde este almacen a clientes en los últimos 120 días "
+"dividido por 4 para mensualizar(restadas devoluciones)."
+msgstr ""
+"Cantidades entregadas desde este almacén a clientes en los últimos 120 días "
+"dividido por 4 para mensualizar(restadas devoluciones)."
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_mail_mail__tracking_summary
+#: model:ir.model.fields,field_description:stock_ux.field_mail_message__tracking_summary
+msgid "Change"
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.actions.act_window,name:stock_ux.action_stock_operation_wizard
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_stock_operation_wizard_form
+msgid "Change Locations"
+msgstr "Cambiar Ubicaciones"
+
+#. module: stock_ux
+#. odoo-python
+#: code:addons/stock_ux/wizards/stock_operation_wizard.py:0
+msgid "Change location must be called from operations of same picking!"
+msgstr ""
+"El cambio de ubicación debe ser llamado desde operaciones de la misma "
+"transferencia."
+
+#. module: stock_ux
+#: model:ir.model,name:stock_ux.model_product_label_layout
+msgid "Choose the sheet layout to print the labels"
+msgstr "Elija el diseño de la hoja para imprimir etiquetas"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_route__company_id
+msgid "Company"
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.actions.server,name:stock_ux.ir_cron_compute_rotation_ir_actions_server
+msgid "Compute Rotation"
+msgstr "Computar Rotación"
+
+#. module: stock_ux
+#: model:ir.model,name:stock_ux.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_stock_operation_wizard_form
+msgid "Confirm"
+msgstr "Confirmar"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_operation_wizard__create_uid
+#: model:ir.model.fields,field_description:stock_ux.field_stock_picking_zpl_lines__create_uid
+#: model:ir.model.fields,field_description:stock_ux.field_stock_product_zpl_lines__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_operation_wizard__create_date
+#: model:ir.model.fields,field_description:stock_ux.field_stock_picking_zpl_lines__create_date
+#: model:ir.model.fields,field_description:stock_ux.field_stock_product_zpl_lines__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_internal_search
+msgid "Deadline exceed or/and by the scheduled"
+msgstr "Plazo excedido y/o por lo programado"
+
+#. module: stock_ux
+#: model:ir.model.fields,help:stock_ux.field_stock_warehouse__reception_steps
+msgid "Default incoming route to follow"
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.model.fields,help:stock_ux.field_stock_warehouse__delivery_steps
+msgid "Default outgoing route to follow"
+msgstr ""
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_form_inherited
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_stock_move_line_detailed_operation_tree
+msgid "Descripción de origen"
+msgstr "Origin Description"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_operation_wizard__location_dest_id
+msgid "Destination Location"
+msgstr "Ubicación destino"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_move__picking_dest_id
+msgid "Destination Transfer"
+msgstr "Transferencia de destino"
+
+#. module: stock_ux
+#: model:ir.model.fields,help:stock_ux.field_stock_warehouse_orderpoint__rotation_stdev
+msgid ""
+"Desvío estandar de las cantidades entregas a clientes en los últimos 120 "
+"días."
+msgstr ""
+"Desvío estándar de las cantidades entregas a clientes en los últimos 120 "
+"días."
+
+#. module: stock_ux
+#: model:ir.model.fields,help:stock_ux.field_stock_warehouse_orderpoint__warehouse_rotation_stdev
+msgid ""
+"Desvío estandar de las cantidades entregas desde este almacen a clientes en "
+"los últimos 120 días."
+msgstr ""
+"Desvío estándar de las cantidades entregas desde este almacén a clientes en "
+"los últimos 120 días."
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_mail_message__display_name
+#: model:ir.model.fields,field_description:stock_ux.field_product_label_layout__display_name
+#: model:ir.model.fields,field_description:stock_ux.field_product_product__display_name
+#: model:ir.model.fields,field_description:stock_ux.field_product_template__display_name
+#: model:ir.model.fields,field_description:stock_ux.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:stock_ux.field_stock_forecasted_product_product__display_name
+#: model:ir.model.fields,field_description:stock_ux.field_stock_location__display_name
+#: model:ir.model.fields,field_description:stock_ux.field_stock_move__display_name
+#: model:ir.model.fields,field_description:stock_ux.field_stock_move_line__display_name
+#: model:ir.model.fields,field_description:stock_ux.field_stock_operation_wizard__display_name
+#: model:ir.model.fields,field_description:stock_ux.field_stock_picking__display_name
+#: model:ir.model.fields,field_description:stock_ux.field_stock_picking_type__display_name
+#: model:ir.model.fields,field_description:stock_ux.field_stock_picking_zpl_lines__display_name
+#: model:ir.model.fields,field_description:stock_ux.field_stock_product_zpl_lines__display_name
+#: model:ir.model.fields,field_description:stock_ux.field_stock_quant__display_name
+#: model:ir.model.fields,field_description:stock_ux.field_stock_return_picking__display_name
+#: model:ir.model.fields,field_description:stock_ux.field_stock_route__display_name
+#: model:ir.model.fields,field_description:stock_ux.field_stock_rule__display_name
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse__display_name
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse_orderpoint__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: stock_ux
+#: model:ir.model.fields,help:stock_ux.field_stock_picking__operation_type_additional_quantities
+#: model:ir.model.fields,help:stock_ux.field_stock_picking_type__block_additional_quantity
+msgid ""
+"Do not allow to confirm pickings with more quantity than the initial demand "
+"and also block pickings duplication"
+msgstr ""
+"No permitir confirmar transferencias con más cantidad que la demanda inicial "
+"y tampoco dejar duplicar transferencias"
+
+#. module: stock_ux
+#: model:ir.model.fields,help:stock_ux.field_stock_picking__block_manual_lines
+#: model:ir.model.fields,help:stock_ux.field_stock_picking_type__block_manual_lines
+msgid ""
+"Do not allow to confirm pickings with more quantity than the reserved one. "
+"This will only apply for moves where origin location is not of type "
+"'supplier', 'customer', 'inventory', 'production'"
+msgstr ""
+"No permitir confirmar transferencias con mas cantidad que la reservada. Esto "
+"solo va a aplicar para movimientos donde la ubicación de origen no es del "
+"tipo 'proveedor', 'cliente', 'inventario', 'producción'"
+
+#. module: stock_ux
+#: model:ir.model.fields,help:stock_ux.field_stock_picking_type__block_picking_deletion
+msgid "Do not allow to remove pickings"
+msgstr "No permitir borrado de transferencias"
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_internal_search
+msgid "Done"
+msgstr "Hecho"
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_internal_search
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_internal_search
+msgid "Draft Moves"
+msgstr "Movimientos en Borrador"
+
+#. module: stock_ux
+#. odoo-python
+#: code:addons/stock_ux/models/stock_picking.py:0
+msgid "ERROR: Picking was not sent via email"
+msgstr "ERROR: La transferencia no fue enviada via email"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_picking_type__mail_template_id
+msgid "Email Template"
+msgstr "Plantilla de Email"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_res_config_settings__delivery_slip_remaining_qty
+msgid ""
+"En Comprobantes de Transferencia mostrar cantidades pendientes de entrega"
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_res_config_settings__delivery_slip_use_origin
+msgid "En Comprobantes de Transferencia usar Descripción de Origen"
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.actions.report,name:stock_ux.action_custom_label_transfer_template_view_pdf
+msgid "Etiqueta de despacho (PDF)"
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.actions.report,name:stock_ux.action_custom_label_transfer_template_zpl
+msgid "Etiqueta de despacho (ZPL)"
+msgstr ""
+
+#. module: stock_ux
+#: model_terms:ir.actions.act_window,help:stock_ux.action_route_config_changes
+msgid ""
+"Every change on routes, on their rules and on the warehouse reception and "
+"delivery\n"
+"               steps is logged here: who changed it, when and what changed."
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_route__message_follower_ids
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse__message_follower_ids
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse_orderpoint__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_route__message_partner_ids
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse__message_partner_ids
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse_orderpoint__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (Canales)"
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_form
+msgid "Force Availability"
+msgstr "Forzar Disponibilidad"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_product_label_layout__from_template
+msgid "From Template"
+msgstr ""
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_internal_search
+msgid "Future Activities"
+msgstr "Actividades Futuras"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_route__has_message
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse__has_message
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse_orderpoint__has_message
+msgid "Has Message"
+msgstr "Tiene Mensaje"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_mail_message__id
+#: model:ir.model.fields,field_description:stock_ux.field_product_label_layout__id
+#: model:ir.model.fields,field_description:stock_ux.field_product_product__id
+#: model:ir.model.fields,field_description:stock_ux.field_product_template__id
+#: model:ir.model.fields,field_description:stock_ux.field_res_config_settings__id
+#: model:ir.model.fields,field_description:stock_ux.field_stock_forecasted_product_product__id
+#: model:ir.model.fields,field_description:stock_ux.field_stock_location__id
+#: model:ir.model.fields,field_description:stock_ux.field_stock_move__id
+#: model:ir.model.fields,field_description:stock_ux.field_stock_move_line__id
+#: model:ir.model.fields,field_description:stock_ux.field_stock_operation_wizard__id
+#: model:ir.model.fields,field_description:stock_ux.field_stock_picking__id
+#: model:ir.model.fields,field_description:stock_ux.field_stock_picking_type__id
+#: model:ir.model.fields,field_description:stock_ux.field_stock_picking_zpl_lines__id
+#: model:ir.model.fields,field_description:stock_ux.field_stock_product_zpl_lines__id
+#: model:ir.model.fields,field_description:stock_ux.field_stock_quant__id
+#: model:ir.model.fields,field_description:stock_ux.field_stock_return_picking__id
+#: model:ir.model.fields,field_description:stock_ux.field_stock_route__id
+#: model:ir.model.fields,field_description:stock_ux.field_stock_rule__id
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse__id
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse_orderpoint__id
+msgid "ID"
+msgstr "ID (identificación)"
+
+#. module: stock_ux
+#: model:ir.model.fields,help:stock_ux.field_stock_route__message_needaction
+#: model:ir.model.fields,help:stock_ux.field_stock_warehouse__message_needaction
+#: model:ir.model.fields,help:stock_ux.field_stock_warehouse_orderpoint__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcado, hay nuevos mensajes que requieren su atención."
+
+#. module: stock_ux
+#: model:ir.model.fields,help:stock_ux.field_stock_route__message_has_error
+#: model:ir.model.fields,help:stock_ux.field_stock_route__message_has_sms_error
+#: model:ir.model.fields,help:stock_ux.field_stock_warehouse__message_has_error
+#: model:ir.model.fields,help:stock_ux.field_stock_warehouse__message_has_sms_error
+#: model:ir.model.fields,help:stock_ux.field_stock_warehouse_orderpoint__message_has_error
+#: model:ir.model.fields,help:stock_ux.field_stock_warehouse_orderpoint__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si se encuentra marcado, algunos mensajes tienen error de envío."
+
+#. module: stock_ux
+#: model:ir.model.fields,help:stock_ux.field_stock_picking_type__mail_template_id
+msgid ""
+"If set an email will be sent to the customer after the picking related to "
+"this picking type has been validated."
+msgstr ""
+"Si se configura, se enviará un correo electrónico al cliente después de que "
+"se haya validado la recolección relacionada con este tipo de recolección "
+"(picking)."
+
+#. module: stock_ux
+#: model:ir.model.fields,help:stock_ux.field_stock_route__active
+msgid ""
+"If the active field is set to False, it will allow you to hide the route "
+"without removing it."
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.model.fields,help:stock_ux.field_stock_picking_type__restrict_number_package
+msgid "If true, the number of packages will be required before validation"
+msgstr ""
+"Si es Verdadero, se solicitará el número de paquetes antes de la validación"
+
+#. module: stock_ux
+#: model:ir.model.fields,help:stock_ux.field_stock_warehouse_orderpoint__active_product
+msgid ""
+"If unchecked, it will allow you to hide the product without removing it."
+msgstr "Si no está marcado, le permitirá ocultar el producto sin removerlo."
+
+#. module: stock_ux
+#. odoo-python
+#: code:addons/stock_ux/models/stock_quant.py:0
+msgid "Import Template for Inventory Adjustments"
+msgstr "Plantilla de importación de ajustes de inventario"
+
+#. module: stock_ux
+#. odoo-python
+#: code:addons/stock_ux/models/product_template.py:0
+msgid "Import Template for Products"
+msgstr "Plantilla de importación de productos"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_res_config_settings__delivery_slip_origin_only
+msgid "Imprimir solo la descripción de origen"
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse__reception_steps
+msgid "Incoming Shipments"
+msgstr ""
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_move_search
+msgid "Internal"
+msgstr "Interno"
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_form
+msgid "Internal Notes"
+msgstr "Notas Internas"
+
+#. module: stock_ux
+#: model:res.groups,name:stock_ux.group_stock_inventory_adjustment
+msgid "Inventory Adjustments"
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.model,name:stock_ux.model_stock_location
+msgid "Inventory Locations"
+msgstr "Ubicaciones de inventario"
+
+#. module: stock_ux
+#: model:ir.model,name:stock_ux.model_stock_route
+msgid "Inventory Routes"
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_route__message_is_follower
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse__message_is_follower
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse_orderpoint__message_is_follower
+msgid "Is Follower"
+msgstr "Es un seguidor"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_operation_wizard__write_uid
+#: model:ir.model.fields,field_description:stock_ux.field_stock_picking_zpl_lines__write_uid
+#: model:ir.model.fields,field_description:stock_ux.field_stock_product_zpl_lines__write_uid
+msgid "Last Updated by"
+msgstr "Actualizado por"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_operation_wizard__write_date
+#: model:ir.model.fields,field_description:stock_ux.field_stock_picking_zpl_lines__write_date
+#: model:ir.model.fields,field_description:stock_ux.field_stock_product_zpl_lines__write_date
+msgid "Last Updated on"
+msgstr "Actualizado el"
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_internal_search
+msgid "Late"
+msgstr "Tarde"
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_internal_search
+msgid "Late Activities"
+msgstr "Actividades Tardías"
+
+#. module: stock_ux
+#: model:ir.model.fields,help:stock_ux.field_stock_route__company_id
+msgid "Leave this field empty if this route is shared between all companies"
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse_orderpoint__location_id
+msgid "Location"
+msgstr "Ubicación"
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_stock_operation_wizard_form
+msgid "Locations"
+msgstr "Ubicaciones"
+
+#. module: stock_ux
+#: model:ir.model.fields,help:stock_ux.field_res_config_settings__route_tracking
+msgid ""
+"Log in the chatter who changed routes, rules and warehouse steps, and what "
+"changed."
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_move__lots_visible
+msgid "Lots Visible"
+msgstr "Lotes visibles"
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_move_search
+msgid "Manufacturing"
+msgstr "Fabricación"
+
+#. module: stock_ux
+#: model:ir.model.fields,help:stock_ux.field_stock_warehouse_orderpoint__reviewed
+msgid ""
+"Marks the replenishment line as reviewed. It is set automatically when the "
+"quantity to order is adjusted and cleared when the replenishment is "
+"generated."
+msgstr ""
+"Marca la línea de reabastecimiento como revisada. Se activa automáticamente "
+"al ajustar la cantidad a pedir y se limpia al generar el reabastecimiento."
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse_orderpoint__product_max_qty
+msgid "Max Quantity"
+msgstr "Cantidad máxima"
+
+#. module: stock_ux
+#: model:ir.model,name:stock_ux.model_mail_message
+msgid "Message"
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_route__message_has_error
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse__message_has_error
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse_orderpoint__message_has_error
+msgid "Message Delivery error"
+msgstr "Error de Envío de Mensaje"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_route__message_ids
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse__message_ids
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse_orderpoint__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse_orderpoint__product_min_qty
+msgid "Min Quantity"
+msgstr "Cantidad mínima"
+
+#. module: stock_ux
+#: model:ir.model,name:stock_ux.model_stock_warehouse_orderpoint
+msgid "Minimum Inventory Rule"
+msgstr "Regla de inventario mínimo"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_picking_zpl_lines__move_id
+msgid "Move"
+msgstr "Movimiento"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_picking_zpl_lines__move_quantity
+msgid "Move Quantity"
+msgstr "Cantidad del Movimiento"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_picking_zpl_lines__move_uom_id
+msgid "Move Uom"
+msgstr "Unidad de Medida del Movimiento"
+
+#. module: stock_ux
+#. odoo-javascript
+#: code:addons/stock_ux/static/src/forecasted_buttons.xml:0
+msgid "Movements"
+msgstr "Movimientos"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_product_label_layout__line_ids
+msgid "Moves"
+msgstr "Movimientos"
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_internal_search
+msgid "My Transfers"
+msgstr "Mis Transferencias"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_move_line__product_uom_qty_location
+msgid "Net Quantity"
+msgstr "Cantidad Neta"
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.stock_move_line_view_search
+msgid "Net Quantity Location"
+msgstr "Cantidad neta en ubicación"
+
+#. module: stock_ux
+#. odoo-python
+#: code:addons/stock_ux/models/stock_warehouse.py:0
+msgid "New rules"
+msgstr ""
+
+#. module: stock_ux
+#. odoo-python
+#: code:addons/stock_ux/models/stock_route.py:0
+msgid "No"
+msgstr ""
+
+#. module: stock_ux
+#: model_terms:ir.actions.act_window,help:stock_ux.action_route_config_changes
+msgid "No changes on routes configuration yet"
+msgstr ""
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_label_custom_qty
+msgid "No processed moves found in this picking."
+msgstr ""
+
+#. module: stock_ux
+#: model_terms:ir.actions.act_window,help:stock_ux.action_picking_tree_all
+msgid "No transfer found. Let's create one!"
+msgstr "No se encontró ningúna transferencia. Creemos una!"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_route__message_needaction_counter
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse__message_needaction_counter
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse_orderpoint__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de acciones"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_picking__number_of_packages
+msgid "Number of Packages"
+msgstr "Número de Paquetes"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_route__message_has_error_counter
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse__message_has_error_counter
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse_orderpoint__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de error"
+
+#. module: stock_ux
+#: model:ir.model.fields,help:stock_ux.field_stock_route__message_needaction_counter
+#: model:ir.model.fields,help:stock_ux.field_stock_warehouse__message_needaction_counter
+#: model:ir.model.fields,help:stock_ux.field_stock_warehouse_orderpoint__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Número de mensajes que requieren una acción"
+
+#. module: stock_ux
+#: model:ir.model.fields,help:stock_ux.field_stock_route__message_has_error_counter
+#: model:ir.model.fields,help:stock_ux.field_stock_warehouse__message_has_error_counter
+#: model:ir.model.fields,help:stock_ux.field_stock_warehouse_orderpoint__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes con error de envío"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_picking__observations
+msgid "Observations"
+msgstr "Observaciones"
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_internal_search
+msgid "Operation Type"
+msgstr "Tipo de operación"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_move_line__picking_type_id
+msgid "Operation type"
+msgstr "Tipo de operación"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_move__origin_description
+#: model:ir.model.fields,field_description:stock_ux.field_stock_move_line__origin_description
+msgid "Origin Description"
+msgstr "Descripción de origen"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_operation_wizard__picking_destination_location_id
+msgid "Original Destination Location"
+msgstr "Ubicación original de Destino"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_operation_wizard__picking_source_location_id
+msgid "Original Source Location"
+msgstr "Ubicación original de Origen"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse__delivery_steps
+msgid "Outgoing Shipments"
+msgstr ""
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_internal_search
+msgid "Package"
+msgstr "Paquete"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_product_label_layout__picking_id
+#: model:ir.model.fields,field_description:stock_ux.field_stock_operation_wizard__picking_id
+msgid "Picking"
+msgstr "Transferencia"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_move__picking_create_user_id
+#: model:ir.model.fields,field_description:stock_ux.field_stock_move_line__picking_create_user_id
+msgid "Picking Creator"
+msgstr "Creador de Transferencia"
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_internal_search
+msgid "Picking Lists"
+msgstr "Listas de Recogida"
+
+#. module: stock_ux
+#: model:ir.actions.report,name:stock_ux.action_report_picking_ux
+msgid "Picking Operations"
+msgstr "Operaciones de Traslado"
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.stock_move_line_view_search
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_move_tree
+msgid "Picking Partner"
+msgstr "Contacto de Transferencia"
+
+#. module: stock_ux
+#: model:ir.model,name:stock_ux.model_stock_picking_type
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_move_search
+msgid "Picking Type"
+msgstr "Tipo de albarán"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_picking_zpl_lines__picking_zpl_id
+msgid "Picking Zpl"
+msgstr "ZPL de Traslado"
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_internal_search
+msgid "Pickings already processed"
+msgstr "Recogidas ya procesadas"
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_internal_search
+msgid "Planning Issues"
+msgstr "Problemas de Planificación"
+
+#. module: stock_ux
+#. odoo-python
+#: code:addons/stock_ux/models/stock_picking.py:0
+msgid "Please check the email template associated with the picking type."
+msgstr ""
+"Consulte la plantilla de correo electrónico asociada con el tipo de recogida."
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.res_config_settings_view_form
+msgid ""
+"Por defecto odoo imprime en los Comprobantes de Transferencia el nombre del "
+"producto, si marca esta opción en su lugar se utilizará la descripción de "
+"origen (la descripción de origen suele ser la descripción de venta o la "
+"descripción de la compra)"
+msgstr ""
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.res_config_settings_view_form
+msgid ""
+"Por defecto se imprime el producto con su código y, debajo, lo que la "
+"descripción de origen agrega al producto. Si marca esta opción, se imprime "
+"solo la descripción de origen."
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.model,name:stock_ux.model_product_template
+#: model:ir.model.fields,field_description:stock_ux.field_stock_picking_zpl_lines__name
+#: model:ir.model.fields,field_description:stock_ux.field_stock_product_zpl_lines__product_id
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse_orderpoint__product_id
+#: model_terms:ir.ui.view,arch_db:stock_ux.stock_move_line_view_search
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_label_custom_qty
+msgid "Product"
+msgstr "Producto"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse_orderpoint__active_product
+msgid "Product Active"
+msgstr "Producto Activo"
+
+#. module: stock_ux
+#: model:ir.actions.report,name:stock_ux.action_product_barcode_zpl
+msgid "Product Labels (ZPL)"
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.actions.report,name:stock_ux.action_custom_barcode_transfer_template_view_zpl
+msgid "Product Labels from Picking (ZPL)"
+msgstr ""
+
+#. module: stock_ux
+#. odoo-javascript
+#: code:addons/stock_ux/static/src/forecasted_buttons.xml:0
+msgid "Product Movements"
+msgstr "Movimientos del Producto"
+
+#. module: stock_ux
+#: model:ir.model,name:stock_ux.model_stock_move_line
+msgid "Product Moves (Stock Move Line)"
+msgstr "Movimientos de producto (línea de movimiento de stock)"
+
+#. module: stock_ux
+#: model:ir.model,name:stock_ux.model_product_product
+msgid "Product Variant"
+msgstr "Variante de producto"
+
+#. module: stock_ux
+#: model:ir.model,name:stock_ux.model_stock_product_zpl_lines
+msgid "Product ZPL Label lines"
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_product_label_layout__product_line_ids
+msgid "Products"
+msgstr ""
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.product_form_view_procurement_button
+#: model_terms:ir.ui.view,arch_db:stock_ux.product_template_form_view_procurement_button
+msgid "Products Moves"
+msgstr "Movimientos de productos"
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.product_form_view_procurement_button
+msgid "Products Moves Detailed"
+msgstr "Movimientos de productos"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_rule__propagate_carrier
+msgid "Propagation of carrier"
+msgstr "Propagación del transportista"
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_move_tree
+msgid "Q. UdM Producto"
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse_orderpoint__qty_multiple
+msgid "Qty Multiple"
+msgstr "Cantidad múltiple"
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_label_custom_qty
+msgid "Quantities per Product"
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_product_zpl_lines__quantity
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_label_custom_qty
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_template_label_variant_qty
+msgid "Quantity"
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.model.fields,help:stock_ux.field_stock_move_line__product_uom_qty_location
+msgid ""
+"Quantity of this line relative to the location searched with the 'Net "
+"Quantity Location' filter: negative when the line leaves that location, "
+"positive when it enters, and 0 when it does not apply. Without that filter "
+"it is always 0 by design; the useful value is the column total at the bottom."
+msgstr ""
+"Cantidad de esta línea en relación con la ubicación buscada mediante el "
+"filtro \"Cantidad neta por ubicación\": negativa cuando la línea sale de esa "
+"ubicación, positiva cuando ingresa y 0 cuando no aplica. Sin ese filtro, "
+"siempre es 0 por diseño; el valor útil es el total de la columna que aparece "
+"en la parte inferior."
+
+#. module: stock_ux
+#: model:ir.model,name:stock_ux.model_stock_quant
+msgid "Quants"
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.model.fields,help:stock_ux.field_mail_mail__tracking_summary
+#: model:ir.model.fields,help:stock_ux.field_mail_message__tracking_summary
+msgid ""
+"Readable summary of the message: its tracked field changes, or its body when "
+"it has none."
+msgstr ""
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_internal_search
+msgid "Ready"
+msgstr "Listo"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_return_picking__reason
+msgid "Reason for the return"
+msgstr "Razón de devolución"
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_route_config_changes_tree
+msgid "Record"
+msgstr ""
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.res_config_settings_view_form
+msgid ""
+"Registra en el chatter de rutas, reglas y almacenes quién cambió la "
+"configuración y qué cambió. Ayuda a rastrear el origen de movimientos "
+"inesperados después de tocar las rutas."
+msgstr ""
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_internal_search
+msgid "Remaining parts of picking partially processed"
+msgstr "Partes restantes de la recogida parcialmente procesadas"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_picking_type__restrict_number_package
+msgid "Restrict Number Package"
+msgstr "Requerir número de paquetes"
+
+#. module: stock_ux
+#: model:res.groups,name:stock_ux.group_restrict_edit_picking_type
+msgid "Restrict editing Operation Type in Pickings"
+msgstr ""
+
+#. module: stock_ux
+#: model:res.groups,name:stock_ux.group_restrict_to_modify_reservations_from_planned
+msgid "Restrict to modify reservations from planned"
+msgstr "No permitir modificar reservas desde previsto"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse__resupply_wh_ids
+msgid "Resupply From"
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.model,name:stock_ux.model_stock_return_picking
+msgid "Return Picking"
+msgstr "Albarán de devolución"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse_orderpoint__reviewed
+msgid "Reviewed"
+msgstr "Revisado"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse_orderpoint__rotation
+msgid "Rotation"
+msgstr "Rotación"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse_orderpoint__rotation_stdev
+msgid "Rotation Stdev"
+msgstr "Rotación DesvStd"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_route__name
+msgid "Route"
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.actions.act_window,name:stock_ux.action_route_config_changes
+#: model:ir.ui.menu,name:stock_ux.menu_route_config_changes
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_route_config_changes_tree
+msgid "Routes Configuration Changes"
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.model.fields,help:stock_ux.field_stock_warehouse__resupply_wh_ids
+msgid ""
+"Routes will be created automatically to resupply this warehouse from the "
+"warehouses ticked"
+msgstr ""
+
+#. module: stock_ux
+#. odoo-python
+#: code:addons/stock_ux/models/stock_rule.py:0
+msgid "Rule %s changed:"
+msgstr ""
+
+#. module: stock_ux
+#. odoo-python
+#: code:addons/stock_ux/models/stock_rule.py:0
+msgid "Rules added: %s"
+msgstr ""
+
+#. module: stock_ux
+#. odoo-python
+#: code:addons/stock_ux/models/stock_rule.py:0
+msgid "Rules deleted: %s"
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_route__message_has_sms_error
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse__message_has_sms_error
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse_orderpoint__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Error de entrega de SMS"
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_internal_search
+msgid "Scheduled Date"
+msgstr "Fecha Programada"
+
+#. module: stock_ux
+#: model:ir.model.fields,help:stock_ux.field_stock_move_line__picking_scheduled_date
+msgid ""
+"Scheduled date of the transfer, not replaced by the processing date once "
+"done."
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_route__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.actions.server,name:stock_ux.action_operation_set_all_undone
+msgid "Set all undone"
+msgstr "Establecer todo sin realizar"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse__code
+msgid "Short Name"
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.model.fields,help:stock_ux.field_stock_warehouse__code
+msgid "Short name used to identify your warehouse"
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_res_config_settings__group_operation_used_lots
+msgid "Show Used Lots on Picking Operations"
+msgstr "Mostrar lotes usados ​​en operaciones de recogida"
+
+#. module: stock_ux
+#: model:res.groups,name:stock_ux.group_operation_used_lots
+msgid "Show Used Lots on Stock Moves"
+msgstr "Mostrar lotes usados ​​en movimientos de stock"
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_internal_search
+msgid "Show all records which has next action date is before today"
+msgstr ""
+"Mostrar todos los registros cuya fecha de próxima acción sea anterior a hoy"
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.res_config_settings_view_form
+msgid "Show selected lots on stock moves"
+msgstr "Mostrar lotes seleccionados en movimientos de stock"
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.res_config_settings_view_form
+msgid ""
+"Si marca esta opción, en los comprobantes de entrega se mostrarán las "
+"cantidades pendientes de entrega."
+msgstr ""
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.stock_move_line_view_search
+msgid "Source"
+msgstr ""
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_internal_search
+msgid "Source Document"
+msgstr "Documento Fuente"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_operation_wizard__location_id
+msgid "Source Location"
+msgstr "Ubicación de origen"
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_internal_search
+msgid "Starred"
+msgstr "Destacado"
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_internal_search
+msgid "Status"
+msgstr "Estado"
+
+#. module: stock_ux
+#: model:ir.model,name:stock_ux.model_stock_move
+msgid "Stock Move"
+msgstr "Movimiento de stock"
+
+#. module: stock_ux
+#: model:ir.model,name:stock_ux.model_stock_operation_wizard
+msgid "Stock Operation Wizard"
+msgstr "Asistente de Operaciones de Stock"
+
+#. module: stock_ux
+#: model:ir.model,name:stock_ux.model_stock_picking_zpl_lines
+msgid "Stock Picking ZPL Label Lines"
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.model,name:stock_ux.model_stock_forecasted_product_product
+msgid "Stock Replenishment Report"
+msgstr "Informe de reposición de stock"
+
+#. module: stock_ux
+#: model:ir.model,name:stock_ux.model_stock_rule
+msgid "Stock Rule"
+msgstr "Regla de inventario"
+
+#. module: stock_ux
+#: model:ir.model.fields,help:stock_ux.field_stock_warehouse_orderpoint__product_max_qty
+msgid "Stock level to reach when replenishing."
+msgstr ""
+"Cuando el stock virtual desciende por debajo de la cantidad mínima, Odoo "
+"genera un aprovisionamiento para llevar la cantidad prognosticada hasta (o "
+"cerca de) la cantidad máxima especificada para este campo (o hasta la "
+"cantidad mínima, la que sea mayor)."
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_route__supplied_wh_id
+msgid "Supplied Warehouse"
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_route__supplier_wh_id
+msgid "Supplying Warehouse"
+msgstr ""
+
+#. module: stock_ux
+#. odoo-python
+#: code:addons/stock_ux/models/stock_quant.py:0
+msgid ""
+"The column \"%(columns)s\" cannot be imported into an inventory adjustment: "
+"it only takes the counted quantity and the columns identifying the stock "
+"line. Remove it from the file."
+msgstr ""
+"La columna \"%(columns)s\" no se puede importar en un ajuste de inventario: "
+"solo admite la cantidad contada y las columnas que identifican la línea de "
+"stock. Elimínela del archivo."
+
+#. module: stock_ux
+#. odoo-python
+#: code:addons/stock_ux/models/stock_quant.py:0
+msgid ""
+"The file does not say where the count was taken and there is more than one "
+"warehouse to take it in, so every row would land in \"%(location)s\". Add "
+"the location column, or the column that identifies each stock line."
+msgstr ""
+"El archivo no indica dónde se hizo el conteo y hay más de un almacén donde "
+"hacerlo, así que todas las filas quedarían en \"%(location)s\". Agregue la "
+"columna de ubicación, o la columna que identifica cada línea de stock."
+
+#. module: stock_ux
+#: model:ir.model.fields,help:stock_ux.field_stock_warehouse_orderpoint__product_min_qty
+msgid "The minimum Stock level that will trigger a replenishment."
+msgstr ""
+"Cuando el stock virtual desciende por debajo de la cantidad mínima "
+"especificada para este campo, Odoo genera un aprovisionamiento para que la "
+"cantidad prognosticada supere esta cantidad mínima."
+
+#. module: stock_ux
+#. odoo-python
+#: code:addons/stock_ux/models/stock_picking.py:0
+msgid "The number of packages cannot be 0"
+msgstr "El número de paquetes no puede ser 0"
+
+#. module: stock_ux
+#. odoo-python
+#: code:addons/stock_ux/models/stock_quant.py:0
+msgid ""
+"The product \"%(products)s\" does not track inventory, so it cannot hold "
+"stock. Enable \"Track Inventory\" on the product or remove its rows from the "
+"file."
+msgstr ""
+"El producto \"%(products)s\" no rastrea inventario, así que no puede tener "
+"stock. Active \"Rastrear inventario\" en el producto o elimine sus filas del "
+"archivo."
+
+#. module: stock_ux
+#. odoo-python
+#: code:addons/stock_ux/models/stock_quant.py:0
+msgid ""
+"The stock line \"%(quant)s\" cannot be moved to another \"%(field)s\" from a "
+"file: it holds \"%(current)s\" and the file brings \"%(new)s\". Product, "
+"location, lot, package and owner identify the line: fix that row or drop the "
+"column."
+msgstr ""
+"La línea de stock \"%(quant)s\" no se puede mover a otro \"%(field)s\" desde "
+"un archivo: tiene \"%(current)s\" y el archivo trae \"%(new)s\". El "
+"producto, la ubicación, el lote, el paquete y el propietario identifican la "
+"línea: corrija esa fila o quite la columna."
+
+#. module: stock_ux
+#. odoo-python
+#: code:addons/stock_ux/models/stock_warehouse.py:0
+msgid "The warehouse steps changed and the rules were rewritten:"
+msgstr ""
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.product_form_view_procurement_button
+#: model_terms:ir.ui.view,arch_db:stock_ux.product_template_form_view_procurement_button
+msgid ""
+"They are only stock movements made or reserved, includes information of "
+"batches and storage locations."
+msgstr ""
+"Solo son movimientos de stock realizados o reservados, incluye información "
+"de lotes y ubicaciones de guardado."
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_internal_search
+msgid "To Do"
+msgstr "Por Hacer"
+
+#. module: stock_ux
+#: model:ir.ui.menu,name:stock_ux.all_picking
+msgid "Todas las transferencias"
+msgstr ""
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_internal_search
+msgid "Today Activities"
+msgstr "Actividades de Hoy"
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_move_line_tree2
+msgid "Total"
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_res_config_settings__route_tracking
+msgid "Track Routes Configuration Changes"
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.model,name:stock_ux.model_stock_picking
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_internal_search
+msgid "Transfer"
+msgstr "Traslado"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_move__picking_partner_id
+msgid "Transfer Destination Address"
+msgstr "Dirección de destino de la transferencia"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_move_line__picking_scheduled_date
+#: model_terms:ir.ui.view,arch_db:stock_ux.stock_move_line_view_search
+msgid "Transfer Scheduled Date"
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.actions.act_window,name:stock_ux.action_picking_tree_all
+msgid "Transfers"
+msgstr "Todas las transferencias"
+
+#. module: stock_ux
+#: model_terms:ir.actions.act_window,help:stock_ux.action_picking_tree_all
+msgid "Transfers allow you to move products from one location to another."
+msgstr ""
+"Las transferencias le permiten mover productos de una ubicación a otra."
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_internal_search
+msgid ""
+"Transfers that are late on scheduled time or one of pickings will be late"
+msgstr ""
+"Traslados retrasados en el horario programado o uno de los traslados se "
+"retrasará"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_move_line__picking_code
+msgid "Type of Operation"
+msgstr "Tipo de operación"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_move__used_lots
+msgid "Used Lots"
+msgstr "Lotes Usados"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_product_zpl_lines__product_name
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_template_label_variant_qty
+msgid "Variant"
+msgstr ""
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_template_label_variant_qty
+msgid "Variants to Print"
+msgstr ""
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_internal_search
+msgid "Waiting"
+msgstr "Esperando"
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_internal_search
+msgid "Waiting Moves"
+msgstr "Esperando movimientos"
+
+#. module: stock_ux
+#: model:ir.model,name:stock_ux.model_stock_warehouse
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse__name
+msgid "Warehouse"
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse_orderpoint__warehouse_rotation
+msgid "Warehouse Rotation"
+msgstr "Rotación de Almacén"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse_orderpoint__warehouse_rotation_stdev
+msgid "Warehouse Rotation Stdev"
+msgstr "Rotación del Almacén DevStd"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_route__warehouse_ids
+msgid "Warehouses"
+msgstr ""
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.view_picking_internal_search
+msgid "Warnings"
+msgstr "Advertencias"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_route__website_message_ids
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse__website_message_ids
+#: model:ir.model.fields,field_description:stock_ux.field_stock_warehouse_orderpoint__website_message_ids
+msgid "Website Messages"
+msgstr "Mensajes del sitio web"
+
+#. module: stock_ux
+#: model:ir.model.fields,help:stock_ux.field_stock_route__website_message_ids
+#: model:ir.model.fields,help:stock_ux.field_stock_warehouse__website_message_ids
+#: model:ir.model.fields,help:stock_ux.field_stock_warehouse_orderpoint__website_message_ids
+msgid "Website communication history"
+msgstr "Historial de comunicación del sitio web"
+
+#. module: stock_ux
+#: model:ir.model.fields,help:stock_ux.field_stock_picking_type__number_of_packages
+msgid ""
+"When a picking of this type is validated, the number of packages will be "
+"computed according to the packages contained in the moves."
+msgstr ""
+"Cuando se valide una selección de este tipo, el número de paquetes se "
+"calculará en función de los paquetes que contengan los movimientos."
+
+#. module: stock_ux
+#: model:ir.model.fields,help:stock_ux.field_stock_route__warehouse_selectable
+msgid ""
+"When a warehouse is selected for this route, this route should be seen as "
+"the default route when products pass through this warehouse."
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.model.fields,help:stock_ux.field_stock_route__product_selectable
+msgid ""
+"When checked, the route will be selectable in the Inventory tab of the "
+"Product form."
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.model.fields,help:stock_ux.field_stock_route__package_type_selectable
+msgid "When checked, the route will be selectable on package types"
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.model.fields,help:stock_ux.field_stock_route__product_categ_selectable
+msgid "When checked, the route will be selectable on the Product Category."
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.model.fields,help:stock_ux.field_stock_rule__propagate_carrier
+msgid "When ticked, carrier of shipment will be propagated."
+msgstr "Cuando se selecciona, se propagará el transportista de envío."
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.stock_move_line_view_search
+msgid "With Quantity Done"
+msgstr "Con Cantidad Hecha"
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_stock_product_zpl_lines__wizard_id
+msgid "Wizard"
+msgstr ""
+
+#. module: stock_ux
+#. odoo-python
+#: code:addons/stock_ux/models/stock_route.py:0
+msgid "Yes"
+msgstr ""
+
+#. module: stock_ux
+#. odoo-python
+#: code:addons/stock_ux/models/stock_picking.py:0
+msgid ""
+"You can not delete this pickings because \"Block picking deletion\" is "
+"enable on the picking type/s \"%s\" or the state of the picking is not draft "
+"or cancel.\n"
+"Picking Ids: %s"
+msgstr ""
+"No puedes eliminar los traslados porque \"Bloquear eliminación de "
+"traslados\" Está establecido en el tipo de operación \"%s\" o el estado de "
+"los traslados no es borrador o cancelado.\n"
+"id de los traslados: %s"
+
+#. module: stock_ux
+#. odoo-python
+#: code:addons/stock_ux/models/stock_picking.py:0
+msgid ""
+"You can not duplicate a Picking because \"Block Additional Quantity\" is "
+"enabled on the picking type \"%(name)s\""
+msgstr ""
+"No se puede duplicar una selección porque la opción «Bloquear cantidad "
+"adicional» está activada en el tipo de selección «%(name)s»"
+
+#. module: stock_ux
+#. odoo-python
+#: code:addons/stock_ux/models/stock_move.py:0
+msgid "You can not transfer more than the initial demand!"
+msgstr "No puede transferir más de la demanda inicial!"
+
+#. module: stock_ux
+#. odoo-python
+#: code:addons/stock_ux/models/stock_move_line.py:0
+msgid "You can't transfer more quantity than the quantity on stock!"
+msgstr "No puede transferir una cantidad mayor a la cantidad en stock!"
+
+#. module: stock_ux
+#. odoo-python
+#: code:addons/stock_ux/models/stock_move_line.py:0
+msgid ""
+"You can't transfer the lot/serial number %(lot)s from %(location)s: it has "
+"no stock there. Pick it from the location that holds it."
+msgstr ""
+
+#. module: stock_ux
+#. odoo-python
+#: code:addons/stock_ux/models/stock_picking.py:0
+msgid ""
+"You cannot change the Operation Type once it has been set. This action is "
+"restricted for your user. Please contact your Inventory Manager if you need "
+"to perform this operation."
+msgstr ""
+"No se puede modificar el tipo de operación una vez que se ha establecido. "
+"Esta acción está restringida para su usuario. Póngase en contacto con su "
+"administrador de inventario si necesita realizar esta operación."
+
+#. module: stock_ux
+#: model:ir.model.fields.selection,name:stock_ux.selection__product_label_layout__zpl_template__zpl_5x25
+msgid "ZPL 5 x 2,5 cm"
+msgstr ""
+
+#. module: stock_ux
+#: model:ir.model.fields,field_description:stock_ux.field_product_label_layout__zpl_template
+msgid "ZPL Template"
+msgstr ""
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.custom_barcode_transfer_template_view_zpl
+#: model_terms:ir.ui.view,arch_db:stock_ux.custom_product_barcode_zpl
+msgid "^FS"
+msgstr ""
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.custom_barcode_transfer_template_view_zpl
+#: model_terms:ir.ui.view,arch_db:stock_ux.custom_product_barcode_zpl
+msgid ""
+"^FS\n"
+"\n"
+"^FO10,40\n"
+"^A0N,40,30\n"
+"^TBN,360,40\n"
+"^FD"
+msgstr ""
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.custom_barcode_transfer_template_view_zpl
+#: model_terms:ir.ui.view,arch_db:stock_ux.custom_product_barcode_zpl
+msgid ""
+"^FS\n"
+"\n"
+"^FO10,90\n"
+"^BY3\n"
+"^BCN,60,Y,N,N,A\n"
+"^FD"
+msgstr ""
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.custom_barcode_transfer_template_view_zpl
+#: model_terms:ir.ui.view,arch_db:stock_ux.custom_product_barcode_zpl
+msgid ""
+"^FS\n"
+"^FO10,40\n"
+"^A0N,40,30\n"
+"^TBN,360,40\n"
+"^FD"
+msgstr ""
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.custom_barcode_transfer_template_view_zpl
+#: model_terms:ir.ui.view,arch_db:stock_ux.custom_product_barcode_zpl
+msgid ""
+"^FS\n"
+"^FO10,90\n"
+"^BY3\n"
+"^BCN,60,Y,N,N,A\n"
+"^FD"
+msgstr ""
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.custom_barcode_transfer_template_view_zpl
+#: model_terms:ir.ui.view,arch_db:stock_ux.custom_product_barcode_zpl
+msgid ""
+"^FS\n"
+"^XZ"
+msgstr ""
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.custom_barcode_transfer_template_view_zpl
+#: model_terms:ir.ui.view,arch_db:stock_ux.custom_product_barcode_zpl
+msgid ""
+"^FX Second label\n"
+"^LH445,0\n"
+"^FO250,10\n"
+"^A0N,20,25^FD"
+msgstr ""
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.custom_barcode_transfer_template_view_zpl
+#: model_terms:ir.ui.view,arch_db:stock_ux.custom_product_barcode_zpl
+msgid "^PQ1,0,1,Y^XZ"
+msgstr ""
+
+#. module: stock_ux
+#: model_terms:ir.ui.view,arch_db:stock_ux.custom_barcode_transfer_template_view_zpl
+#: model_terms:ir.ui.view,arch_db:stock_ux.custom_product_barcode_zpl
+msgid ""
+"^XA\n"
+"^CI28\n"
+"^LH0,0\n"
+"\n"
+"^FO250,10\n"
+"^A0N,20,25^FD"
+msgstr ""
+
+#. module: stock_ux
+#. odoo-python
+#: code:addons/stock_ux/models/stock_quant.py:0
+msgid "empty"
+msgstr "vacío"
+
+#~ msgid "Descripción 2"
+#~ msgstr "Description 2"
+
+#~ msgid "Print Stock Voucher lines"
+#~ msgstr "Imprimir las Líneas de Remito"
+
+#~ msgid "Reference"
+#~ msgstr "Descripción"
+
+#~ msgid "picking"
+#~ msgstr "Traslado"
+
+#~ msgid ""
+#~ "You can not duplicate a Picking because \"Block Additional Quantity\" is "
+#~ "enabled on the picking type \"%s\""
+#~ msgstr ""
+#~ "No puede duplicar el traslado ya que \"Bloquear Cantidades Adicionales\" "
+#~ "se encuentra configurado en el tipo de traslado."

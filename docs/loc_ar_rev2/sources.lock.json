@@ -347,5 +347,21 @@
     "repository": "ingadhoc/account-invoicing",
     "branch": "19.0",
     "commit": "4274d297865ad2798a74ccd9c1351d80f3464653"
+  },
+  {
+    "module": "stock_picking_state",
+    "version": "19.0.1.2.0",
+    "license": "AGPL-3",
+    "repository": "ingadhoc/stock",
+    "branch": "19.0",
+    "commit": "41d5c74bdd1067a78d8c724b8b9ecfa6cc0ae65c"
+  },
+  {
+    "module": "stock_ux",
+    "version": "19.0.1.26.0",
+    "license": "AGPL-3",
+    "repository": "ingadhoc/stock",
+    "branch": "19.0",
+    "commit": "41d5c74bdd1067a78d8c724b8b9ecfa6cc0ae65c"
   }
 ]
