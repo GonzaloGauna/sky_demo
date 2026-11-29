@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<odoo>
+
+    <record id="purchase_order_line_tree" model="ir.ui.view">
+        <field name="name">purchase.order.line.list</field>
+        <field name="model">purchase.order.line</field>
+        <field name="inherit_id" ref="purchase.purchase_order_line_tree"/>
+        <field name="arch" type="xml">
+            <field name="product_qty" position="after">
+                <field name="qty_received"/>
+            </field>
+            <list>
+                <field name="vouchers"/>
+                <field name="state" optional="hidden"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="purchase_order_line_search" model="ir.ui.view">
+        <field name="name">purchase.order.line.search</field>
+        <field name="model">purchase.order.line</field>
+        <field name="inherit_id" ref="purchase.purchase_order_line_search"/>
+        <field name="arch" type="xml">
+            <filter position="before">
+                <field name="vouchers" string="Vouchers" context="{'voucher': self}"/>
+                <filter name="to_receive" string="To Receive" domain="[('receipt_status','in', ('pending', 'partial'))]"/>
+                <filter name="not_received" string="Not Received" domain="[('receipt_status','=', 'pending')]"/>
+                <filter name="partial" string="Partially Received" domain="[('receipt_status','=', 'partial')]"/>
+                <filter name="received" string="Received" domain="[('receipt_status','=', 'full')]"/>
+                <separator/>
+            </filter>
+        </field>
+    </record>
+</odoo>
