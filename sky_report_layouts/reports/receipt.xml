@@ -1,0 +1,11 @@
+<odoo>
+    <template id="payment_receipt_document" inherit_id="l10n_ar_tax.report_payment_receipt_document" priority="90">
+        <xpath expr="//t[@t-set='custom_header']" position="attributes">
+            <attribute name="t-value">'sky_report_layouts.invoice_header'</attribute>
+        </xpath>
+        <xpath expr="//div[@name='footer_left_column']/t" position="before">
+            <div>Creado por: <span t-field="o.create_uid.name" />
+            </div>
+        </xpath>
+    </template>
+</odoo>

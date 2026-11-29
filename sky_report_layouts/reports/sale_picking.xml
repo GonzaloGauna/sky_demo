@@ -1,0 +1,143 @@
+<odoo>
+    <template id="sale_picking_report_sky">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="picking">
+                <t t-call="web.external_layout">
+                    <div class="row mt10" t-if="True">
+                        <div class="col-6 ms-4">
+                            <img t-if="picking.company_id.logo" t-att-src="image_data_uri(picking.company_id.logo)" style="max-height: 185px;" alt="Logo" />
+                        </div>
+                        <div class="col-6 mt-4">
+                            <strong>Cliente/Proveedor:</strong>
+                            <br />
+                            <span t-out="picking.partner_id.parent_id.name" />
+                            <br />
+                            <span t-out="picking.partner_id.name" />
+                            <br />
+                            <span t-out="picking.partner_id.contact_address" />
+                            <br />
+                            <span t-if="picking.partner_id.parent_id.phone" t-out="'Tel: ' + picking.partner_id.phone" />
+                            <br />
+                            <span t-if="picking.partner_id.parent_id.vat" t-out="'CUIT: ' + picking.partner_id.vat" />
+                            <br />
+                            <span t-if="picking.sale_id">Método de envio: <span t-out="picking.sale_id.carrier_id.name" />
+                            </span>
+                        </div>
+                    </div>
+                    <div class="page">
+                        <h1 class="mt0">Preparación de pedido: <span t-out="picking.name" />
+                        </h1>
+                        <div class="row mt48 mb32 mx-auto">
+                            <div class="col-auto">
+                                <strong>Orden:</strong>
+                                <p t-out="picking.origin or 'N/A'" />
+                            </div>
+                            <div class="col-auto">
+                                <strong>Estado:</strong>
+                                <p t-out="picking.state" />
+                            </div>
+                            <div class="col-auto">
+                                <strong>Fecha Programada:</strong>
+                                <p t-out="picking.scheduled_date" />
+                            </div>
+                            <div t-if="picking.sale_id" class="col-auto">
+                                <strong>Comercial:</strong>
+                                <p t-out="picking.sale_id.user_id.name" />
+                            </div>
+                        </div>
+                        <div class="row mt48 mb32 mx-auto">
+                            <div class="col-2">
+                                <strong>Zona de ventas:</strong>
+                                <br />
+                                <t t-set="team_name" t-value="picking.sale_id.team_id.name or ''" />
+                                <p t-out="team_name" />
+                            </div>
+                            <div class="col-2">
+                                <strong>Cliente:</strong>
+                                <br />
+                                <span t-out="picking.partner_id.parent_id and picking.partner_id.parent_id.name or picking.partner_id.name or ''" />
+                                <br />
+                            </div>
+                            <div class="col-4">
+                                <strong>Dirección de entrega del cliente: </strong>
+                                <br />
+                                <span>
+                                    <t t-out="(picking.partner_id.street or '')" />
+                                    <t t-if="picking.partner_id.street2">, <t t-out="picking.partner_id.street2" />
+                                    </t>
+                                    <t t-if="picking.partner_id.city">, <t t-out="picking.partner_id.city" />
+                                    </t>
+                                    <t t-if="picking.partner_id.state_id">, <t t-out="picking.partner_id.state_id.name" />
+                                    </t>
+                                    <t t-if="picking.partner_id.zip">, <t t-out="picking.partner_id.zip" />
+                                    </t>
+                                    <t t-if="picking.partner_id.country_id">, <t t-out="picking.partner_id.country_id.name" />
+                                    </t>
+                                </span>
+                            </div>
+                            <div class="col-4">
+                                <strong>Método de envío: </strong>
+                                <br />
+                                <span t-out="picking.carrier_id.name" />
+                                <br />
+                                <strong>
+                                    <span>Dirección del transportista: </span>
+                                </strong>
+                                <br />
+                                <span t-out="''" />
+                            </div>
+                        </div>
+                        <h3>Detalle de Productos:</h3>
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Producto</th>
+                                    <th>Empaquetado</th>
+                                    <th>Unidad de medida</th>
+                                    <th>Cantidad</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-if="picking.sale_id">
+                                    <t t-foreach="picking.sale_id.order_line" t-as="ml">
+                                        <tr>
+                                            <td>
+                                                <t t-out="ml.product_template_id.display_name" />
+                                            </td>
+                                            <td>
+                                                <t t-out="ml.product_uom_id.name or 'N/A'" />
+                                            </td>
+                                            <td>
+                                                <t t-out="ml.product_uom_id.name or 'N/A'" />
+                                            </td>
+                                            <td>
+                                                <t t-out="ml.product_uom_qty" />
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </t>
+                                <t t-else="">
+                                    <tr>
+                                        <td colspan="3">No hay productos en las líneas venta.</td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                        <p>
+                            <strong>Nota:</strong>
+                            <t t-out="picking.note or 'Sin notas'" />
+                        </p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+    <record id="action_report_sale_stock_picking_pick" model="ir.actions.report">
+        <field name="name">Reporte Picking de venta</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sky_report_layouts.sale_picking_report_sky</field>
+        <field name="binding_model_id" ref="stock.model_stock_picking" />
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

@@ -1,0 +1,124 @@
+<odoo>
+    <template id="invoice_header">
+        <div class="first-page">
+            <div class="row">
+                <div name="left-upper-side" class="col-5" t-if="not pre_printed_report">
+                    <img t-if="o.company_id.logo" t-att-src="image_data_uri(o.company_id.logo)" style="max-height: 100px;" alt="Logo" />
+                </div>
+                <div name="center-upper" class="col-2 text-center" t-att-style="'color: %s;' % o.company_id.primary_color">
+                    <span style="display: inline-block; text-align: center; line-height: 8px;">
+                        <h1 style="line-height: 35px;">
+                            <strong>
+                                <span t-out="not pre_printed_report and document_letter or ' '" />
+                            </strong>
+                        </h1>
+                        <span style="font-size: x-small;" t-out="not pre_printed_report and document_legend or ' '" />
+                    </span>
+                </div>
+                <div name="right-upper-side" class="col-5 text-end" style="padding-left: 0px;" t-if="not pre_printed_report">
+                    <h4 t-att-style="'color: %s;' % o.company_id.primary_color">
+                        <strong>
+                            <span t-out="report_name" />
+                        </strong>
+                    </h4>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-6" style="padding-right: 0px;">
+                    <t t-if="not pre_printed_report">
+                        <span t-field="o.company_id.partner_id.name" />
+                        <br />
+                        <div />
+                        <t t-out="' - '.join([item for item in [                             ', '.join([item for item in [header_address.street, header_address.street2] if item]),                             header_address.city,                             header_address.state_id and header_address.state_id.name,                             header_address.zip,                             header_address.country_id and header_address.country_id.name] if item])" t-if="not o.company_id.hide_company_address" />
+                        <span t-if="header_address.phone and not o.company_id.hide_company_address">-</span>
+                        <span t-if="header_address.phone and not o.company_id.hide_company_address" style="white-space: nowrap;" t-out="'Tel: ' + header_address.phone" />
+                        <br />
+                        <span t-att-style="'color: %s;' % o.company_id.primary_color" t-out="' - '.join([item for item in [(header_address.website or '').replace('https://', '').replace('http://', ''), header_address.email] if item])" />
+                    </t>
+                </div>
+                <div class="col-6 text-end" style="padding-left: 0px;">
+                    <t t-if="not pre_printed_report">
+                        <span t-att-style="'color: %s;' % o.company_id.secondary_color">Nro:</span>
+                        <span t-out="report_number" />
+                    </t>
+                    <br />
+                    <span t-att-style="'color: %s;' % o.company_id.secondary_color">Fecha:</span>
+                    <span t-out="report_date" t-options="{&quot;widget&quot;: &quot;date&quot;}" />
+                    <t t-if="not pre_printed_report and not o.company_id.hide_fiscal_data">
+                        <br />
+                        <span t-field="o.company_id.l10n_ar_afip_responsibility_type_id" />
+                        <span t-att-style="'color: %s;' % o.company_id.secondary_color">- CUIT:</span>
+                        <span t-field="o.company_id.partner_id.l10n_ar_formatted_vat" />
+                        <br />
+                        <span t-att-style="'color: %s;' % o.company_id.secondary_color">IIBB:</span>
+                        <span t-out="o.company_id.l10n_ar_gross_income_type == 'exempt' and 'Exento' or o.company_id.l10n_ar_gross_income_number" />
+                        <span t-att-style="'color: %s;' % o.company_id.secondary_color">- Inicio de actividades:
+                            </span>
+                        <span t-field="o.company_id.l10n_ar_afip_start_date" />
+                    </t>
+                </div>
+            </div>
+        </div>
+    </template>
+    <template id="sale_header">
+        <t t-set="sky_sale_company" t-value="o.type_id.journal_id.sudo().company_id or o.company_id" />
+        <div class="first-page" style="height:600px !important;overflow: hidden; position: relative; ">
+            <div class="row" style="height:150px;">
+                <div name="left-upper-side" class="col-5" t-if="not pre_printed_report">
+                    <img t-if="sky_sale_company.logo" t-att-src="image_data_uri(sky_sale_company.logo)" style="max-height: 120px; max-width: 100px;" alt="Logo" />
+                </div>
+                <div name="center-upper" class="col-2 text-center" t-att-style="'color: %s;' % o.company_id.primary_color">
+                    <span style="display: inline-block; text-align: center; line-height: 8px;">
+                        <h1 style="line-height: 35px;">
+                            <strong>
+                                <span t-out="not pre_printed_report and document_letter or ' '" />
+                            </strong>
+                        </h1>
+                        <span style="font-size: x-small;" t-out="not pre_printed_report and document_legend or ' '" />
+                    </span>
+                </div>
+                <div name="right-upper-side" class="col-5 text-end" style="padding-left: 0px;" t-if="not pre_printed_report">
+                    <h4 t-att-style="'color: %s;' % o.company_id.primary_color">
+                        <strong>
+                            <span t-out="report_name" />
+                        </strong>
+                    </h4>
+                </div>
+            </div>
+            <div class="row" style="height:200px; margin-bottom:50px !important; ">
+                <div class="col-6" style="padding-right: 0px;">
+                    <t t-if="not pre_printed_report">
+                        <span t-field="sky_sale_company.name" />
+                        <br />
+                        <div />
+                        <t t-out="' - '.join([item for item in [                             ', '.join([item for item in [header_address.street, header_address.street2] if item]),                             header_address.city,                             header_address.state_id and header_address.state_id.name,                             header_address.zip,                             header_address.country_id and header_address.country_id.name] if item])" t-if="not o.company_id.hide_company_address" />
+                        <span t-if="header_address.phone and not o.company_id.hide_company_address">-</span>
+                        <span t-if="header_address.phone and not o.company_id.hide_company_address" style="white-space: nowrap;" t-out="'Tel: ' + header_address.phone" />
+                        <br />
+                        <span t-att-style="'color: %s;' % o.company_id.primary_color" t-out="' - '.join([item for item in [(header_address.website or '').replace('https://', '').replace('http://', ''), header_address.email] if item])" />
+                    </t>
+                </div>
+                <div class="col-6 text-end" style="padding-left: 0px; ">
+                    <t t-if="not pre_printed_report">
+                        <span t-att-style="'color: %s;' % o.company_id.secondary_color">Nro:</span>
+                        <span t-out="report_number" />
+                    </t>
+                    <br />
+                    <span t-att-style="'color: %s;' % o.company_id.secondary_color">Fecha:</span>
+                    <span t-out="report_date" t-options="{&quot;widget&quot;: &quot;date&quot;}" />
+                    <t t-if="not pre_printed_report and not o.company_id.hide_fiscal_data">
+                        <br />
+                        <span t-field="o.company_id.l10n_ar_afip_responsibility_type_id" />
+                        <span t-att-style="'color: %s;' % o.company_id.secondary_color">- CUIT:</span>
+                        <span t-field="o.company_id.partner_id.l10n_ar_formatted_vat" />
+                        <br />
+                        <span t-att-style="'color: %s;' % o.company_id.secondary_color">IIBB:</span>
+                        <span t-out="o.company_id.l10n_ar_gross_income_type == 'exempt' and 'Exento' or o.company_id.l10n_ar_gross_income_number" />
+                        <span t-att-style="'color: %s;' % o.company_id.secondary_color">- Inicio de actividades:</span>
+                        <span t-field="o.company_id.l10n_ar_afip_start_date" />
+                    </t>
+                </div>
+            </div>
+        </div>
+    </template>
+</odoo>

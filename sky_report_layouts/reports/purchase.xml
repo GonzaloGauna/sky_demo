@@ -1,0 +1,154 @@
+<odoo>
+    <template id="report_purchase_order_landscape">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <div class="row">
+                        <div class="col-6 ms-4">
+                            <img t-if="o.company_id.logo" t-att-src="image_data_uri(o.company_id.logo)" style="max-height: 285px;" alt="Logo" />
+                        </div>
+                        <div class="col-6 mt-4">
+                            <div style="padding-top: 25px;">Orden de Compra N°: <span t-out="o.name" />
+                            </div>
+                            <br />
+                            <t t-set="forced_company" t-value="o.company_id" />
+                            <t t-if="forced_company and forced_company.exists()">
+                                <span t-out="forced_company.partner_id.name or ''" />
+                                <br />
+                                <span>
+                                    <t t-out="(forced_company.partner_id.street or '')" />
+                                    <t t-if="forced_company.partner_id.street2">, <t t-out="forced_company.partner_id.street2" />
+                                    </t>
+                                    <t t-if="forced_company.partner_id.city">, <t t-out="forced_company.partner_id.city" />
+                                    </t>
+                                    <t t-if="forced_company.partner_id.state_id">, <t t-out="forced_company.partner_id.state_id.name" />
+                                    </t>
+                                    <t t-if="forced_company.partner_id.zip">, <t t-out="forced_company.partner_id.zip" />
+                                    </t>
+                                    <t t-if="forced_company.partner_id.country_id">, <t t-out="forced_company.partner_id.country_id.name" />
+                                    </t>
+                                </span>
+                                <br />
+                                <span t-out="forced_company.email or ''" />
+                                <br />
+                                <br />
+                            </t>
+                        </div>
+                    </div>
+                    <div class="page" style="orientation: landscape;">
+                        <div style="margin-top:20px;">
+                            <p>
+                                <strong>Proveedor: </strong>
+                                <span t-field="o.partner_id.name" />
+                            </p>
+                            <p>
+                                <strong>CUIT: </strong>
+                                <span t-field="o.partner_id.vat" />
+                            </p>
+                            <p>
+                                <strong>Dirección: </strong>
+                                <span t-field="o.partner_id.contact_address" />
+                            </p>
+                            <p>
+                                <strong>Teléfono: </strong>
+                                <span t-field="o.partner_id.phone" />
+                            </p>
+                        </div>
+                        <hr />
+                        <div>
+                            <strong>Tipo de pago:</strong>
+                            <span t-field="o.payment_term_id.name" />
+                        </div>
+                        <hr />
+                        <table class="table table-borderless" style="margin-top:20px; width:100%;">
+                            <thead>
+                                <tr>
+                                    <th class="text-start">Producto</th>
+                                    <th class="text-start">Descripción</th>
+                                    <th class="text-end">Cantidad</th>
+                                    <th class="text-end">Unidad</th>
+                                    <th class="text-end">Precio Unitario</th>
+                                    <th class="text-end">Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.order_line" t-as="l">
+                                    <td class="text-start">
+                                        <span t-field="l.product_id.default_code" />
+                                    </td>
+                                    <td class="text-start">
+                                        <span t-field="l.name" />
+                                    </td>
+                                    <td class="text-end">
+                                        <span t-field="l.product_qty" />
+                                    </td>
+                                    <td class="text-end">
+                                        <span t-field="l.product_uom_id.name" />
+                                    </td>
+                                    <td class="text-end">
+                                        <span t-field="l.price_unit" />
+                                    </td>
+                                    <td class="text-end">
+                                        <span t-field="l.price_subtotal" />
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div id="total" class="row justify-content-end">
+                            <div class="col-8">
+                                <strong>Observaciones:</strong>
+                                <span t-field="o.note" />
+                                <br />
+                                <br />
+                                Recibí conforme ........................................          Aclaración ........................................          Cargo........................................
+                            </div>
+                            <div class="col-4">
+                                <table class="table table-sm table-borderless">
+                                    <t t-set="tax_totals" t-value="o.tax_totals" />
+                                    <t t-set="currency" t-value="o.currency_id" />
+                                    <t t-call="account.document_tax_totals" />
+                                </table>
+                                <span t-out="o.currency_id.amount_to_text(o.amount_total)" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="footer" style="padding-top: 15px;">
+                        <div class="row" style="border: 1px solid black; min-height: 60px;">
+                            <div class="col-9" style="border-right: 1px solid black; padding: 5px;">
+                                <strong>
+                                    <span>
+                                * Importante: Colocar el Nro. de Orden de Compra, código y descripción de los materiales enviados en los remitos y facturas. Respetar las cantidades solicitadas sin exceder el 6% del pedido. Aclarar en el remito el Peso Bruto y Neto de cada artículo entregado.
+* Especificación adjunta.</span>
+                                </strong>
+                            </div>
+                            <div class="col-3">
+
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+    <record id="paperformat_report_purchase_order_landscape" model="report.paperformat">
+        <field name="name">Orden de compras A4 Apaisado</field>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">10</field>
+        <field name="margin_bottom">35</field>
+        <field name="margin_left">10</field>
+        <field name="margin_right">10</field>
+        <field name="header_spacing">90</field>
+        <field name="header_line" eval="False" />
+        <field name="default" eval="False" />
+    </record>
+    <record id="action_report_purchase_order_landscape" model="ir.actions.report">
+        <field name="name">Orden de Compras Apaisada</field>
+        <field name="model">purchase.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sky_report_layouts.report_purchase_order_landscape</field>
+        <field name="binding_model_id" ref="purchase.model_purchase_order" />
+        <field name="paperformat_id" ref="sky_report_layouts.paperformat_report_purchase_order_landscape" />
+        <field name="print_report_name">'Orden de Compra - %s' % (object.name)</field>
+    </record>
+</odoo>

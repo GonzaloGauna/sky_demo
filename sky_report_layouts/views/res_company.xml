@@ -1,0 +1,17 @@
+<odoo>
+    <record id="view_company_form_inherit_sky_reports" model="ir.ui.view">
+        <field name="name">res.company.form.sky.reports</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Configuración de informes" name="sky_report_configuration">
+                    <group>
+                        <field name="hide_fiscal_data"/>
+                        <field name="hide_company_address"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

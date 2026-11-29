@@ -1,0 +1,221 @@
+<odoo>
+    <template id="sale_document" inherit_id="l10n_ar_sale.report_saleorder_document" priority="90">
+        <xpath expr="//t[@t-set='custom_header']" position="attributes">
+            <attribute name="t-value">'sky_report_layouts.sale_header'</attribute>
+        </xpath>
+        <xpath expr="//table[contains(@class, 'o_main_table')]" position="replace">
+            <table class="table table-sm o_main_table table-borderless mt-5">
+                <thead style="display: table-row-group">
+                    <tr>
+                        <th name="th_description" class="text-start">Código</th>
+                        <th name="th_presentation" class="text-start">Presentación</th>
+                        <th name="th_quantity" class="text-end">Cantidad</th>
+                        <th name="th_priceunit" class="text-end">Precio unitario</th>
+                        <th name="th_discount_1" class="text-end">Disc 1</th>
+                        <th name="th_discount_2" class="text-end">Disc 2 </th>
+                        <th name="th_discount_3" class="text-end">Disc 3 </th>
+                        <th name="th_taxes" class="text-end" t-if="doc.vat_discriminated">Impuestos</th>
+                        <th name="th_subtotal" class="text-end">
+                            <span t-out="'Subtotal' if doc.vat_discriminated else 'Total'" />
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="sale_tbody">
+                    <t t-set="current_subtotal" t-value="0" />
+                    <t t-foreach="lines_to_report" t-as="line">
+                        <t t-set="current_subtotal" t-value="current_subtotal + line.report_price_subtotal" />
+                        <tr t-att-class="'bg-200 fw-bold o_line_section' if line.display_type == 'line_section' else 'fst-italic o_line_note' if line.display_type == 'line_note' else ''">
+                            <t t-if="not line.display_type">
+                                <td name="td_name">
+                                    <span t-field="line.product_id.default_code" />
+                                </td>
+                                <td name="td_name">
+                                    <span t-field="line.product_uom_id.name" />
+                                </td>
+                                <td name="td_quantity" class="text-end">
+                                    <span t-field="line.product_uom_qty" />
+                                    <span t-field="line.product_uom_id" />
+                                </td>
+                                <td name="td_priceunit" class="text-end">
+                                    <span t-field="line.report_price_unit" />
+                                </td>
+                                <td name="td_discount_1" class="text-end">
+                                    <span t-field="line.discount" />
+                                </td>
+                                <td name="td_discount2" class="text-end">
+                                    <span />
+                                </td>
+                                <td name="td_discount3" class="text-end">
+                                    <span />
+                                </td>
+                                <td name="td_taxes" class="text-end" t-if="doc.vat_discriminated">
+                                    <span t-out="', '.join(map(lambda x: (x.invoice_label or x.name), line.report_tax_id))" />
+                                </td>
+                                <td t-if="not line.is_downpayment" name="td_subtotal" class="text-end o_price_total">
+                                    <span t-field="line.report_price_subtotal" />
+                                </td>
+                            </t>
+                            <t t-elif="line.display_type == 'line_section'">
+                                <td name="td_section_line" colspan="99">
+                                    <span t-field="line.name" />
+                                </td>
+                                <t t-set="current_section" t-value="line" />
+                                <t t-set="current_subtotal" t-value="0" />
+                            </t>
+                            <t t-elif="line.display_type == 'line_note'">
+                                <td name="td_note_line" colspan="99">
+                                    <span t-field="line.name" />
+                                </td>
+                            </t>
+                        </tr>
+                        <t t-if="current_section and (line_last or lines_to_report[line_index+1].display_type == 'line_section') and not line.is_downpayment">
+                            <tr class="is-subtotal text-end">
+                                <td name="td_section_subtotal" colspan="99">
+                                    <strong class="mr16">Subtotal</strong>
+                                    <span t-out="current_subtotal" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: doc.pricelist_id.currency_id}" />
+                                </td>
+                            </tr>
+                        </t>
+                    </t>
+                </tbody>
+            </table>
+        </xpath>
+        <xpath expr="//div[@id='informations']" position="replace">
+            <div id="informations" class="row mt8 mb8" style="margin-top:50px !important;">
+                <div class="col-6">
+                    <strong>Cliente:</strong>
+                    <span t-field="doc.partner_id.commercial_partner_id.name" />
+                    <br />
+                    <span t-field="doc.partner_id" t-options="{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;address&quot;], &quot;no_marker&quot;: true, &quot;no_tag_br&quot;: True}" />
+                    <strong>Cond. Iva:</strong>
+                    <span t-field="doc.partner_id.l10n_ar_afip_responsibility_type_id" />
+                    <t t-if="doc.partner_id.vat and doc.partner_id.l10n_latam_identification_type_id.name and doc.partner_id.l10n_latam_identification_type_id.name != 'Sigd'">
+                        <br />
+                        <strong>
+                            <t t-out="doc.partner_id.l10n_latam_identification_type_id.name or doc.company_id.country_id.vat_label" id="inv_tax_id_label" />:
+                            </strong>
+                        <span t-out="doc.partner_id.l10n_ar_formatted_vat or doc.partner_id.vat" />
+                    </t>
+                </div>
+                <div class="col-6">
+                    <t t-if="doc.user_id">
+                        <strong>Comercial:</strong>
+                        <span t-field="doc.user_id" />
+                    </t>
+                    <t t-if="doc.validity_date">
+                        <br />
+                        <strong>Vencimiento:</strong>
+                        <span t-field="doc.validity_date" />
+                    </t>
+                    <t groups="sale_ux.group_delivery_date_on_report_online">
+                        <br />
+                        <strong>Fecha de entrega:</strong>
+                        <span t-out="doc.commitment_date or doc.date_order" t-options="{&quot;widget&quot;: &quot;date&quot;}" />
+                    </t>
+                    <t t-if="doc.payment_term_id" name="payment_term">
+                        <br />
+                        <strong>Términos de Pago:</strong>
+                        <span t-field="doc.payment_term_id.name" />
+                    </t>
+                    <t t-if="doc.partner_id.property_delivery_carrier_id" name="property_delivery_carrier_id">
+                        <br />
+                        <strong>Metodo de envio:</strong>
+                        <span t-field="doc.partner_id.property_delivery_carrier_id.name" />
+                    </t>
+                    <t t-if="doc.client_order_ref">
+                        <br />
+                        <strong>Su referencia:</strong>
+                        <span t-field="doc.client_order_ref" />
+                    </t>
+                </div>
+            </div>
+        </xpath>
+        <xpath expr="//t[@t-set='header_address']" position="attributes">
+            <attribute name="t-value">doc.type_id.report_partner_id or doc.company_id.partner_id</attribute>
+        </xpath>
+    </template>
+    <template id="sale_document_generic" inherit_id="sale.report_saleorder_document" primary="True" priority="90">
+        <xpath expr="//table[contains(@class, 'o_main_table')]" position="replace">
+            <table class="table table-sm o_main_table table-borderless mt-5">
+                <thead style="display: table-row-group">
+                    <tr>
+                        <th name="th_description" class="text-start">Código</th>
+                        <th name="th_presentation" class="text-start">Presentación</th>
+                        <th name="th_quantity" class="text-end">Cantidad</th>
+                        <th name="th_priceunit" class="text-end">Precio unitario</th>
+                        <th name="th_discount_1" class="text-end">Disc 1</th>
+                        <th name="th_discount_2" class="text-end">Disc 2 </th>
+                        <th name="th_discount_3" class="text-end">Disc 3 </th>
+                        <th name="th_taxes" class="text-end" t-if="True">Impuestos</th>
+                        <th name="th_subtotal" class="text-end">
+                            <span t-out="'Subtotal' if True else 'Total'" />
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="sale_tbody">
+                    <t t-set="current_subtotal" t-value="0" />
+                    <t t-foreach="lines_to_report" t-as="line">
+                        <t t-set="current_subtotal" t-value="current_subtotal + line.price_subtotal" />
+                        <tr t-att-class="'bg-200 fw-bold o_line_section' if line.display_type == 'line_section' else 'fst-italic o_line_note' if line.display_type == 'line_note' else ''">
+                            <t t-if="not line.display_type">
+                                <td name="td_name">
+                                    <span t-field="line.product_id.default_code" />
+                                </td>
+                                <td name="td_name">
+                                    <span t-field="line.product_uom_id.name" />
+                                </td>
+                                <td name="td_quantity" class="text-end">
+                                    <span t-field="line.product_uom_qty" />
+                                    <span t-field="line.product_uom_id" />
+                                </td>
+                                <td name="td_priceunit" class="text-end">
+                                    <span t-field="line.price_unit" />
+                                </td>
+                                <td name="td_discount_1" class="text-end">
+                                    <span t-field="line.discount" />
+                                </td>
+                                <td name="td_discount2" class="text-end">
+                                    <span />
+                                </td>
+                                <td name="td_discount3" class="text-end">
+                                    <span />
+                                </td>
+                                <td name="td_taxes" class="text-end" t-if="True">
+                                    <span t-out="', '.join(map(lambda x: (x.invoice_label or x.name), line.tax_ids))" />
+                                </td>
+                                <td t-if="not line.is_downpayment" name="td_subtotal" class="text-end o_price_total">
+                                    <span t-field="line.price_subtotal" />
+                                </td>
+                            </t>
+                            <t t-elif="line.display_type == 'line_section'">
+                                <td name="td_section_line" colspan="99">
+                                    <span t-field="line.name" />
+                                </td>
+                                <t t-set="current_section" t-value="line" />
+                                <t t-set="current_subtotal" t-value="0" />
+                            </t>
+                            <t t-elif="line.display_type == 'line_note'">
+                                <td name="td_note_line" colspan="99">
+                                    <span t-field="line.name" />
+                                </td>
+                            </t>
+                        </tr>
+                        <t t-if="current_section and (line_last or lines_to_report[line_index+1].display_type == 'line_section') and not line.is_downpayment">
+                            <tr class="is-subtotal text-end">
+                                <td name="td_section_subtotal" colspan="99">
+                                    <strong class="mr16">Subtotal</strong>
+                                    <span t-out="current_subtotal" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: doc.pricelist_id.currency_id}" />
+                                </td>
+                            </tr>
+                        </t>
+                    </t>
+                </tbody>
+            </table>
+        </xpath>
+    </template>
+    <template id="sale_route_generic" inherit_id="sale.report_saleorder_raw" priority="90">
+        <xpath expr="//t[@t-call='sale.report_saleorder_document']" position="attributes">
+            <attribute name="t-call">sky_report_layouts.sale_document_generic</attribute>
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,172 @@
+<odoo>
+    <data>
+        <template id="remito_preimpreso_template2">
+            <t t-call="web.basic_layout">
+                <t t-foreach="o._sky_report_line_pages(10)" t-as="lines_page">
+                    <div style="position: relative; height: 1220px; page-break-after: always;" class="page">
+                        <t t-call="sky_report_layouts.preimpreso_header_template" />
+                        <div style="position: absolute; top: 435px; font-size: 13px; width: 95%;">
+                            <div t-foreach="lines_page" t-as="line" style="border: none; all: unset; width: 100%;">
+                                <div class="row" style="width: 100%;">
+                                    <div style="width: 100px; padding-left: 15px; padding-bottom: 5px;">
+                                        <span style="font-size: 13px;" t-out="line.quantity" />
+                                    </div>
+                                    <div style="width: 100px; padding-bottom: 5px;">
+                                        <span style="font-size: 13px; " t-out="line.product_uom_id.name" />
+                                    </div>
+                                    <div style="width: 260px; white-space: nowrap; padding-bottom: 5px; overflow: hidden; text-overflow: ellipsis;">
+                                        <span style="font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" t-out="line.product_id.name" />
+                                    </div>
+                                    <div style="width: 250px; padding-left: 15px; padding-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                        <span style="font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" t-if="line.move_id.packaging_uom_id" t-out="line.move_id.packaging_uom_id.name" />
+                                    </div>
+                                    <div style="width: 150px; padding-left: 15px; padding-bottom: 5px;">
+                                        <span style="font-size: 13px;" t-out="line.product_id.default_code" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <t t-call="sky_report_layouts.preimpreso_footer_template" />
+                    </div>
+                </t>
+            </t>
+        </template>
+        <template id="preimpreso_header_template">
+            <div style="position: relative; height: 200px;">
+                <t t-set="voucher" t-value="(o.l10n_ar_delivery_guide_number or '').split(',')[min(lines_page_index or 0, len((o.l10n_ar_delivery_guide_number or '').split(',')) - 1)]" />
+                <div style="position: absolute; top: 112px; left: 690px; font-size: 14px;">
+                    <span t-if="voucher" t-out="voucher" />
+                    <span t-if="not voucher">-</span>
+                </div>
+                <div style="position: absolute; top: 126px; left: 583px; font-size: 14px;">
+                    <span t-field="o.date_done" t-options="{&quot;widget&quot;: &quot;date&quot;, &quot;no_line_break&quot;: True}" />
+                </div>
+                <div style="position: absolute; top: 247px; left: 53px; font-size: 13px;">
+                    <strong>
+                        <span t-out="o.partner_id.parent_id.name" />
+                    </strong>
+                </div>
+                <div style="position: absolute; top: 267px; left: 53px; font-size: 13px;">
+                    <strong>
+                        <span t-out="o.partner_id.name" />
+                    </strong>
+                </div>
+                <div style="position: absolute; top: 289px; left: 65px; font-size: 12px; width: 450px;">
+                    <span t-out="o.partner_id.street" /> - <span t-out="o.partner_id.city" /> - <span t-out="o.partner_id.state_id.name" />
+                </div>
+                <div style="position: absolute; top: 342px; left: 75px; font-size: 13px;">
+                    <span t-out="o.partner_id.phone or ' '" />
+                </div>
+                <div style="position: absolute; top: 367px; left: 43px; font-size: 13px;">
+                    <span t-out="o.partner_id.l10n_ar_afip_responsibility_type_id.name or ' '" />
+                </div>
+                <div style="position: absolute; top: 367px; left: 329px; font-size: 13px;">
+                    <span t-out="o.partner_id.vat or ' '" />
+                </div>
+                <div style="position: absolute; top: 267px; left: 604px; font-size: 13px;">
+                    <t t-if="o.sale_id">
+                        <span t-out="o.sale_id.user_id.name or ' '" />
+                    </t>
+                </div>
+                <div style="position: absolute; top: 289px; left: 678px; font-size: 13px;">
+                    <span t-out="o.origin or ' '" />
+                </div>
+                <div style="position: absolute; top: 309px; left: 668px; font-size: 13px;">
+                    N° de COT: <span t-out="o.cot or ' '" />
+                </div>
+            </div>
+        </template>
+        <template id="preimpreso_body_template">
+            <div style="position: absolute; top: 435px; font-size: 13px; width: 95%; border: none;">
+                <table style="width: 100%; border: none">
+                    <t t-foreach="o.move_line_ids" t-as="line">
+                        <tr style="border: none;">
+                            <td style="width: 95px; padding: 2px; align-text: center; border: none;">
+                                <span t-out="line.quantity" />
+                            </td>
+                            <td style="width: 95px; padding: 2px; align-text: center; border: none;">
+                                <span t-out="line.product_uom_id.name" />
+                            </td>
+                            <td style="width: 150px; padding: 2px; align-text: center; border: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                <span t-out="line.product_id.name" />
+                            </td>
+                            <td style="width: 150px; padding: 2px; align-text: center; border: none;">
+                                <span t-if="line.move_id.packaging_uom_id" t-out="line.move_id.packaging_uom_id.name" />
+                            </td>
+                            <td style="width: 80px; padding: 2px; align-text: center; border: none;">
+                                <span t-out="line.product_id.default_code" />
+                            </td>
+                        </tr>
+                    </t>
+                </table>
+            </div>
+        </template>
+        <template id="preimpreso_footer_template">
+            <div style="position: absolute; top: 900px; font-size: 13px; width: 95%;">
+                <div style="position: absolute; top: 131px; left: 115px; font-size: 20px;">
+                    <strong>
+                        <span t-out="o.number_of_packages or 0" />
+                    </strong>
+                </div>
+                <div style="position: absolute; top: 214px; left: 55px; font-size: 13px;">
+                    <span t-out="o.carrier_id.name or ' '" />
+                </div>
+                <div style="position: absolute; top: 234px; left: 70px; font-size: 13px;">
+                    <span t-out="'' or ' '" />
+                </div>
+                <div style="position: absolute; top: 264px; left: 85px; font-size: 13px;">
+                    <span t-out="o.carrier_id.name or ' '" />
+                </div>
+                <div style="position: absolute; top: 200px; left: 790px; font-size: 13px;">
+                    <span t-out="o.declared_value or ' '" />
+                </div>
+                <div style="position: absolute; top: 238px; left: 800px; font-size: 13px;">
+                    <span t-out="o.name or ' '" />
+                </div>
+            </div>
+        </template>
+        <template id="remito_preimpreso_template">
+            <t t-call="web.basic_layout">
+                <t t-set="o" t-value="o" />
+                <t t-call="sky_report_layouts.preimpreso_header_template" />
+                <t t-call="sky_report_layouts.preimpreso_body_template" />
+                <t t-call="sky_report_layouts.preimpreso_footer_template" />
+            </t>
+        </template>
+        <template id="remito_preimpreso_container_template">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="sky_report_layouts.remito_preimpreso_template2">
+                        <t t-set="o" t-value="doc" />
+                    </t>
+                </t>
+            </t>
+        </template>
+        <record id="paperformat_remito_preimpreso" model="report.paperformat">
+            <field name="name">Remito Preimpreso A4</field>
+            <field name="default" eval="False" />
+            <field name="format">A4</field>
+            <field name="orientation">Portrait</field>
+            <field name="margin_top">0</field>
+            <field name="margin_bottom">0</field>
+            <field name="margin_left">0</field>
+            <field name="margin_right">0</field>
+            <field name="header_line" eval="False" />
+        </record>
+        <record id="action_remito_preimpreso" model="ir.actions.report">
+            <field name="name">Remito Preimpreso</field>
+            <field name="model">stock.picking</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">sky_report_layouts.remito_preimpreso_container_template</field>
+            <field name="report_file">sky_report_layouts.remito_preimpreso_container_template</field>
+            <field name="binding_model_id" ref="stock.model_stock_picking" />
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="sky_report_layouts.paperformat_remito_preimpreso" />
+        </record>
+    </data>
+    <template id="preprinted_document">
+        <t t-call="web.html_container">
+            <t t-call="sky_report_layouts.remito_preimpreso_template2" />
+        </t>
+    </template>
+</odoo>
