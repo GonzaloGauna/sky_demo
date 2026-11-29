@@ -1,0 +1,23 @@
+<odoo>
+    <record id="view_picking_type_form_inherit_l10n_ar_stock" model="ir.ui.view">
+        <field name="name">stock.picking.type.inherit.l10n_ar_stock</field>
+        <field name="model">stock.picking.type</field>
+        <field name="inherit_id" ref="stock.view_picking_type_form"/>
+        <field name="arch" type="xml">
+            <field name="l10n_ar_document_type_id" position="attributes">
+                <attribute name="invisible">country_code != 'AR' or code not in ('outgoing', 'internal')</attribute>
+                <attribute name="string">Delivery Guide Type</attribute>
+            </field>
+            <field name="l10n_ar_delivery_sequence_prefix" position="attributes">
+                <attribute name="required">l10n_ar_document_type_id</attribute>
+            </field>
+            <field name="l10n_ar_sequence_number_end" position="after">
+                <field name="l10n_ar_sequence_id" groups="base.group_no_one" invisible="not l10n_ar_document_type_id"/>
+                <field name="auto_assign_delivery_guide" invisible="not l10n_ar_document_type_id"/>
+                <field name="report_partner_id" invisible="not l10n_ar_document_type_id"/>
+                <field name="report_signature_section" invisible="not l10n_ar_document_type_id"/>
+                <field name="l10n_ar_copies" invisible="country_code != 'AR' or code not in ('outgoing', 'internal')"/>
+            </field>
+        </field>
+    </record>
+</odoo>

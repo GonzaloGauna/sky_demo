@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record model="ir.ui.view" id="res_config_settings_view_form">
+        <field name="name">res.config.settings.view.form</field>
+        <field name="inherit_id" ref="stock.res_config_settings_view_form"/>
+        <field name="model">res.config.settings</field>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='warning_info']" position="after">
+                <setting id="arba_cot" help="Permite generar el COT de arba una vez que se han asignado números de remitos en las entregas.">
+                    <field name="group_arba_cot_enabled"/>
+                    <div class="content-group" invisible="not group_arba_cot_enabled">
+                        <div class="row mt16">
+                            <label for="arba_cot" class="col-lg-4 o_light_label" string="Clave COT ARBA"/>
+                            <div class="col-lg-8">
+                                <field name="arba_cot" password="True"/>
+                                <span class="fa fa-lg fa-building-o ms-1" title="Values set here are company-specific." groups="base.group_multi_company"/>
+                            </div>
+                        </div>
+                        <div class="text-muted">
+                            Indique la clave COT utilizada para generación de remito electrónico / COT.
+                        </div>
+                        <div class="mt8">
+                            <button name="action_arba_cot_check_credentials" type="object" class="btn-link" icon="oi-arrow-right" string="Check COT credentials" help="Checks the company CUIT and COT key against ARBA, on the testing or production environment according to this database."/>
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="warehouse_company_ri" model="stock.warehouse">
+        <field name="name">(AR) Responsable Inscripto2</field>
+        <field name="code">RI2</field>
+        <field name="company_id" ref="base.company_ri"/>
+    </record>
+
+    <function model="stock.picking.type" name="write">
+        <value model="stock.picking.type" eval="obj().search([('code', '=', 'outgoing'), ('company_id', '=', obj().env.ref('base.company_ri').id)], limit=1).id"/>
+        <value eval="{
+            'l10n_ar_sequence_number_start': '00000001',
+            'l10n_ar_sequence_number_end': '00000999',
+            'l10n_ar_document_type_id': ref('l10n_ar.dc_r_r'),
+            'l10n_ar_cai_authorization_code': '12345678901234',
+            'l10n_ar_cai_expiration_date': '2099-01-01',
+            'l10n_ar_delivery_sequence_prefix': '00001',
+            'l10n_ar_next_delivery_number': 1}"/>
+    </function>
+
+    <record id="arba_cot_file_sequence_company_ri" model="ir.sequence">
+        <field name="name">Sequencia para COT (ARBA/API)</field>
+        <field name="code">arba.cot.file</field>
+        <field name="padding">6</field>
+        <field name="company_id" ref="base.company_ri"/>
+    </record>
+
+    <record id="l10n_ar_stock_ux_demo_1" model="stock.picking" context="{'allowed_company_ids': [ref('base.company_ri')], 'restricted_picking_type_code': 'outgoing'}">
+        <!-- <field name="picking_type_id" model="stock.picking.type" search="[('code', '=', 'outgoing'), ('company_id', '=', obj().env.ref('base.company_ri').id)]"/> -->
+        <field name="origin">outgoing shipment</field>
+        <field name="user_id"></field>
+        <field name="partner_id" ref="base.res_partner_1"/>
+        <field name="scheduled_date" eval="DateTime.today()"/>
+        <field name="move_ids" model="stock.move" eval="[(0, 0, {
+            'product_id': ref('product.product_product_27'),
+            'product_uom_qty': 15.0,
+        })]"/>
+        <field name="dispatch_number">12345</field>
+        <field name="cot_numero_unico">ABC123</field>
+        <field name="cot_numero_comprobante">000001</field>
+        <field name="cot">COT-001</field>
+        <field name="state">draft</field>
+    </record>
+
+    <record id="l10n_ar_stock_ux_demo_2" model="stock.picking" context="{'allowed_company_ids': [ref('base.company_ri')], 'restricted_picking_type_code': 'outgoing'}">
+        <field name="origin">outgoing shipment</field>
+        <field name="user_id"></field>
+        <field name="partner_id" ref="base.res_partner_1"/>
+        <field name="scheduled_date" eval="DateTime.today() - timedelta(days=15)"/>
+        <field name="move_ids" model="stock.move" eval="[(0, 0, {
+            'product_id': ref('product.product_product_6'),
+            'product_uom_qty': 180.0,
+        })]"/>
+        <field name="dispatch_number">45843</field>
+        <field name="cot_numero_unico">ABC123</field>
+        <field name="cot_numero_comprobante">000001</field>
+        <field name="cot">COT-001</field>
+    </record>
+
+</odoo>

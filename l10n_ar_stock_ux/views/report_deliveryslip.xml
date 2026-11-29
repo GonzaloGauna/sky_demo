@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- odoo incorporó su propio reporte para argentina pero nosotros preferimos mantener approach de 18- por lo siguiente:
+    a) mismo reporte se comporta como argentino o no según distintos casos, no es un reporte separado
+    b) tiene un mejor look
+    c) tiene integración con otros módulos nuestros (y campos custom)
+    al reporte de odoo le sacamos binding para que no aparezca -->
+    <record id="l10n_ar_stock.action_delivery_guide_report_pdf" model="ir.actions.report">
+        <field name="binding_model_id" eval="False"/>
+        <field name="name">Delivery Guide (DEPRECATED)</field>
+    </record>
+
+    <template id="report_deliveryslip" inherit_id="stock.report_deliveryslip">
+        <!-- copies come from each picking's operation type, so they go inside the docs loop -->
+        <t t-call="stock.report_delivery_document" position="replace">
+            <t t-foreach="o._l10n_ar_get_copies_list()" t-as="copy_type">
+                <t>$0</t>
+            </t>
+        </t>
+        <t t-call="stock.report_delivery_document" position="attributes">
+            <attribute name="t-call">#{ o._get_name_delivery_report('stock.report_delivery_document') }</attribute>
+        </t>
+    </template>
+
+    <!-- we force priority greater than 20 so that it dont break inheritance with delivery view -->
+    <!-- creamos un reporte distinto al de odoo (l10n_ar_stock.report_delivery_document) porque queremos mantener la usablidad que veníamos teniendo para reducir fricción. Re-evaluaremos en próximas versiones -->
+    <template id="report_delivery_document" priority="20" inherit_id="stock.report_delivery_document" primary="True">
+
+        <!-- custom header and footer -->
+        <t t-set="o" position="after">
+            <t t-set="custom_header" t-value="o.company_id.country_id.code == 'AR' and 'l10n_ar.custom_header' or False"/>
+            <t t-set="report_date" t-value="o.date_done"/>
+            <t t-set="report_number" t-value="o.l10n_ar_delivery_guide_number or o.name"/>
+            <t t-set="pre_printed_report" t-value="False"/>
+            <!-- <t t-set="pre_printed_report" t-value="o.book_id.lines_per_voucher"/> -->
+            <t t-set="document_letter" t-value="(o.document_type_id and o.document_type_id.l10n_ar_letter) or 'X'"/>
+            <t t-set="document_legend" t-value="'Doc. no válido como factura'"/>
+            <t t-set="report_name" t-value="(o.document_type_id and o.document_type_id.report_name) or 'Comprobante de Entrega'"/>
+            <t t-set="header_address" t-value="o.picking_type_id.report_partner_id or o.picking_type_id.warehouse_id.partner_id or o.company_id.partner_id"/>
+
+            <t t-set="custom_footer">
+                <div class="row">
+                    <div name="footer_left_column" class="col-8 text-center">
+                        <t t-if="o.l10n_ar_afip_barcode">
+                            <div style="text-align: center;">
+                                <img t-att-src="'/report/barcode/?barcode_type=%s&amp;value=%s&amp;width=%s&amp;height=%s' % ('Code128', o.l10n_ar_afip_barcode, 400, 40)" alt="Barcode" style="height:40px; width:100%"/>
+                                <br/>
+                                <span t-esc="o.l10n_ar_afip_barcode" style="font-size: 14px;"/>
+                            </div>
+                        </t>
+                        <t t-if="o.picking_type_id.report_signature_section and not o.l10n_ar_afip_barcode">
+                            <hr style="border-top: 1px solid #000000; margin: 24px 0 4px 0;"/>
+                            <strong>Recibí conforme:</strong>
+                            <table class="table table-borderless table-sm" style="margin-top: 8px;">
+                                <tbody>
+                                    <tr>
+                                        <td style="width: 25%; height: 60px; vertical-align: bottom; text-align: center;">____ / ____ / ____</td>
+                                        <td style="width: 25%; height: 60px; vertical-align: bottom;">
+                                            <hr style="border: 1px solid #000000; margin: 0;"/>
+                                        </td>
+                                        <td style="width: 25%; height: 60px; vertical-align: bottom;">
+                                            <hr style="border: 1px solid #000000; margin: 0;"/>
+                                        </td>
+                                        <td style="width: 25%; height: 60px; vertical-align: bottom;">
+                                            <hr style="border: 1px solid #000000; margin: 0;"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th style="text-align: center;">Fecha</th>
+                                        <th style="text-align: center;">DNI</th>
+                                        <th style="text-align: center;">Firma</th>
+                                        <th style="text-align: center;">Aclaración</th>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+                    </div>
+
+                    <div name="footer_right_column" class="col-4 text-right">
+                        <!-- l10n_ar_cai_data es un fields.Json: con la columna en NULL el ORM
+                             devuelve False, así que normalizamos antes de leer la clave. Y la
+                             leemos con .get() porque el dict puede no traerla (un remito
+                             preimpreso no tiene CAI: viene impreso en el papel). -->
+                        <div t-if="not pre_printed_report and (o.l10n_ar_cai_data or {}).get('cai_authorization_code')">
+                            CAI: <span t-out="(o.l10n_ar_cai_data or {}).get('cai_authorization_code')"/>
+                        </div>
+                        <div t-if="not pre_printed_report and (o.l10n_ar_cai_data or {}).get('cai_authorization_code') and o.l10n_ar_cai_expiration_date">
+                            CAI Due Date: <span t-field="o.l10n_ar_cai_expiration_date"/>
+                        </div>
+                        <div name="pager" t-if="report_type == 'pdf'">
+                            Page: <span class="page"/>
+ /                        <span class="topage"/>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+
+        <!-- remove default partner address -->
+        <t t-set="address" position="attributes">
+            <attribute name="t-value">False</attribute>
+        </t>
+        <t t-set="information_block" position="attributes">
+            <attribute name="t-value">False</attribute>
+        </t>
+
+        <!-- remove default document title -->
+        <h2 position="replace"/>
+
+        <!-- We want to hide order number and shipping address show at to left side of the report -->
+        <xpath expr="//div[@name='div_origin']/.." position="attributes">
+            <attribute name="id">hide_order_and_shipping_date</attribute>
+            <attribute name="t-if">0</attribute>
+        </xpath>
+
+        <div id="hide_order_and_shipping_date" position="after">
+            <div id="informations" class="row mt32 mb32">
+                <div class="col-6">
+                    <t t-set="partner" t-value="o.partner_id or (o.move_ids and o.move_ids[0].partner_id)"/>
+                    <t t-set="commercial_partner" t-value="partner.commercial_partner_id"/>
+
+                    <!-- IDENTIFICACION (ADQUIRIENTE-LOCATARIO-PRESTARIO) -->
+
+                    <!-- (14) Apellido uy Nombre: Denominicacion o Razon Soclial -->
+                    <strong>Customer: </strong>
+                    <span t-field="commercial_partner.name"/>
+
+                    <!-- (15) Domicilio Comercial -->
+                    <br/>
+
+                    <span t-if="commercial_partner != partner">
+                        <strong>Deliver to: </strong>
+                        <span t-field="partner.name"/>
+                    </span>
+                    <span t-out="partner" t-options='{"widget": "contact", "fields": ["address", "phone", "mobile"], "no_marker": True, "no_tag_br": True}'/>
+
+                    <!-- (16) Responsabilidad AFIP -->
+                    <strong>VAT Cond: </strong>
+                    <span t-field="partner.l10n_ar_afip_responsibility_type_id"/>
+
+                    <!-- (17) CUIT -->
+                    <t t-if="partner.vat and partner.l10n_latam_identification_type_id.name and partner.l10n_latam_identification_type_id.name != 'Sigd'">
+                        <br/>
+                        <strong>
+                            <t t-out="partner.l10n_latam_identification_type_id.name or o.company_id.country_id.vat_label" id="inv_tax_id_label"/>
+    :</strong>
+                        <span t-out="partner.l10n_ar_formatted_vat or partner.vat"/>
+                    </t>
+
+                </div>
+                <div class="col-6">
+
+                    <t>
+                        <strong>Order:</strong>
+                        <span t-field="o.origin"/>
+                    </t>
+                    <t position="after">
+                        <t t-if="o.cot">
+                            <br/>
+                            <strong>COT:</strong>
+                            <span t-field="o.cot"/>
+                        </t>
+                    </t>
+                    <t t-if="o._fields.get('purchase_order_number') and o.sudo().purchase_order_number">
+                        <br/>
+                        <strong>PO Number:</strong>
+                        <span t-field="o.sudo().purchase_order_number"/>
+                    </t>
+                    <t t-if="o._fields.get('sale_id') and o.sudo().sale_id.client_order_ref">
+                        <br/>
+                        <strong>Customer Reference:</strong>
+                        <span t-field="o.sudo().sale_id.client_order_ref"/>
+                    </t>
+                    <t t-if="o.declared_value">
+                        <br/>
+                        <strong>Declared Value:</strong>
+                        <span t-field="o.declared_value"/>
+                    </t>
+                    <t name="number_of_packages" t-if="o.number_of_packages">
+                        <br/>
+                        <strong>Packages Qty:</strong>
+                        <span t-field="o.number_of_packages"/>
+                    </t>
+                </div>
+
+            </div>
+        </div>
+
+        <table name="stock_move_line_table" position="after">
+            <p t-if="o.state == 'done' and any(x.sudo().lot_id.dispatch_number for x in o.move_line_ids)" name="dispatch">
+                <span t-out="'Despachos Involucrados: ' + ', '.join(sorted(set(o.sudo().move_line_ids.lot_id.filtered('dispatch_number').mapped('dispatch_number'))))"/>
+            </p>
+            <t t-if="o.picking_type_id.report_signature_section and o.l10n_ar_afip_barcode">
+                <hr style="border-top: 1px solid #000000; margin: 24px 0 4px 0;"/>
+                <strong>Recibí conforme:</strong>
+                <table class="table table-borderless table-sm" style="margin-top: 8px;">
+                    <tbody>
+                        <tr>
+                            <td style="width: 25%; height: 60px; vertical-align: bottom; text-align: center;">____ / ____ / ____</td>
+                            <td style="width: 25%; height: 60px; vertical-align: bottom;">
+                                <hr style="border: 1px solid #000000; margin: 0;"/>
+                            </td>
+                            <td style="width: 25%; height: 60px; vertical-align: bottom;">
+                                <hr style="border: 1px solid #000000; margin: 0;"/>
+                            </td>
+                            <td style="width: 25%; height: 60px; vertical-align: bottom;">
+                                <hr style="border: 1px solid #000000; margin: 0;"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th style="text-align: center;">Fecha</th>
+                            <th style="text-align: center;">DNI</th>
+                            <th style="text-align: center;">Firma</th>
+                            <th style="text-align: center;">Aclaración</th>
+                        </tr>
+                    </tbody>
+                </table>
+            </t>
+        </table>
+
+    </template>
+
+</odoo>

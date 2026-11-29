@@ -427,5 +427,37 @@
     "repository": "OCA/server-tools",
     "branch": "19.0",
     "commit": "71de4de5c8e367151afb7889ad5f77ebc7ce0fad"
+  },
+  {
+    "module": "l10n_ar_sale",
+    "version": "19.0.1.8.0",
+    "license": "AGPL-3",
+    "repository": "ingadhoc/argentina-sale",
+    "branch": "19.0",
+    "commit": "6fe101f4d0bb11b3729a497286b897e6f5f37904"
+  },
+  {
+    "module": "l10n_ar_sale_order_type",
+    "version": "19.0.1.1.0",
+    "license": "AGPL-3",
+    "repository": "ingadhoc/argentina-sale",
+    "branch": "19.0",
+    "commit": "6fe101f4d0bb11b3729a497286b897e6f5f37904"
+  },
+  {
+    "module": "l10n_ar_stock_ux",
+    "version": "19.0.1.19.0",
+    "license": "AGPL-3",
+    "repository": "ingadhoc/argentina-sale",
+    "branch": "19.0",
+    "commit": "6fe101f4d0bb11b3729a497286b897e6f5f37904"
+  },
+  {
+    "module": "l10n_ar_stock_preprinted",
+    "version": "19.0.1.4.0",
+    "license": "AGPL-3",
+    "repository": "ingadhoc/argentina-sale",
+    "branch": "19.0",
+    "commit": "6fe101f4d0bb11b3729a497286b897e6f5f37904"
   }
 ]

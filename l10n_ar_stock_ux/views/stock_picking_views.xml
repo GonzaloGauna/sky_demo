@@ -1,0 +1,72 @@
+<odoo>
+    <record id="view_picking_internal_search" model="ir.ui.view">
+        <field name="name">stock.picking.internal.search</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_internal_search"/>
+        <field name="arch" type="xml">
+            <!-- no heredamos el filter_domain de "name" porque si no cada localización estaría parcheando con su propio nro.
+            a la larga odoo debería tener algo más genérico tipo "doc_number" y que todas las localizaciones lo re-utilicen -->
+            <field name="name" position="after">
+                <field name="l10n_ar_delivery_guide_number"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="vpicktree" model="ir.ui.view">
+        <field name="name">stock.picking.tree</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.vpicktree"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="l10n_ar_delivery_guide_number" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_picking_cot_form" model="ir.ui.view">
+        <field name="name">stock.picking.form.inherit</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="l10n_ar_stock.stock_picking_form_inherit_l10n_ar_stock"/>
+        <field name="arch" type="xml">
+            <field name="l10n_ar_delivery_guide_number" position="attributes">
+                <attribute name="readonly">False</attribute>
+                <!-- usamos label del field y no el que definen en la vista en l10n_ar_stock así entra en una línea y además queda unificado -->
+                <attribute name="string">Delivery Guide No.</attribute>
+            </field>
+
+            <!-- por ahora ocultamos este boton de enviar por email. es una funcionalidad que no teníamos y no se pedía y además el método de odoo está bastante hardcodeado y parece feo. Por ahora creemos que va a doler menos ocultarlo. Si hay necesidad de tener botones para enviar por email podría ser feature de stock_us -->
+            <button name="l10n_ar_action_send_delivery_guide" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </button>
+            <button name="do_print_picking" position="after">
+                <button name="%(action_arba_cot_wizard)d" string="Obtener COT"
+                    help="Obtener Código de Operaciones de Traslado (ARBA / Santa Fe)"
+                    context="{'default_importe': declared_value}"
+                    type="action"
+                    invisible="not l10n_ar_allow_send_delivery_guide or picking_type_code == 'incoming' or state != 'done' or cot"
+                    groups="l10n_ar_stock_ux.arba_cot_enabled"/>
+            </button>
+            <group name="other_infos" position="after">
+                <group string="Remito electrónico (COT)" name="cot" groups="l10n_ar_stock_ux.arba_cot_enabled">
+                    <field name="cot"/>
+                    <field name="cot_numero_unico"/>
+                    <field name="cot_numero_comprobante"/>
+                </group>
+            </group>
+            <field name="partner_id" position="after">
+                <field name="dispatch_number" invisible="picking_type_code != 'incoming'" readonly="state in ['cancel', 'done']"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="stock_picking_action_arba_cot_wizard_batch" model="ir.actions.act_window">
+        <field name="name">Obtener COT para múltiples remitos</field>
+        <field name="res_model">arba.cot.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'active_ids': active_ids, 'active_model': 'stock.picking'}</field>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+</odoo>

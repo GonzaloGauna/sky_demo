@@ -1,0 +1,870 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_ar_stock_ux
+#
+# Translators:
+# ADHOC - Bot <transbot@adhoc.com.ar>, 2025
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-14 13:31+0000\n"
+"PO-Revision-Date: 2026-08-27 20:54+0000\n"
+"Last-Translator: Javier Diez <jd@adhoc.inc>\n"
+"Language-Team: Spanish <https://translation.dev-adhoc.com/projects/argentina-"
+"sale-19-0/argentina-sale-19-0-l10n_ar_stock_ux/es/>\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == "
+"0) ? 1 : 2);\n"
+"X-Generator: Weblate 5.10.4\n"
+
+#. module: l10n_ar_stock_ux
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.res_config_settings_view_form
+msgid ""
+"(el usuario es el CUIT). Si da error en nombre de archivo entonces la clave "
+"es correcta."
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,help:l10n_ar_stock_ux.field_arba_cot_wizard__patente_acoplado
+msgid "3 letras y 3 numeros o 2 letras, 3 números y 2 letras"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.report_delivery_document
+#, fuzzy
+#| msgid ""
+#| "<br/>\n"
+#| "                    <strong>PO Number:</strong>"
+msgid ""
+"<br/>\n"
+"                            <strong>COT:</strong>"
+msgstr ""
+"<br/>\n"
+"                            <strong>COT:</strong>"
+
+#. module: l10n_ar_stock_ux
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.report_delivery_document
+msgid ""
+"<br/>\n"
+"                        <strong>Customer Reference:</strong>"
+msgstr ""
+"<br/>\n"
+"                        <strong>Referencia de Cliente:</strong>"
+
+#. module: l10n_ar_stock_ux
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.report_delivery_document
+msgid ""
+"<br/>\n"
+"                        <strong>Declared Value:</strong>"
+msgstr ""
+"<br/>\n"
+"                        <strong>Valor Declarado:</strong>"
+
+#. module: l10n_ar_stock_ux
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.report_delivery_document
+msgid ""
+"<br/>\n"
+"                        <strong>PO Number:</strong>"
+msgstr ""
+"<br/>\n"
+"                    <strong>Número de OC:</strong>"
+
+#. module: l10n_ar_stock_ux
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.report_delivery_document
+#, fuzzy
+#| msgid ""
+#| "<br/>\n"
+#| "                    <strong>Packages Qty:</strong>"
+msgid ""
+"<br/>\n"
+"                        <strong>Packages Qty:</strong>"
+msgstr ""
+"<br/>\n"
+"                    <strong>Cantidad de paquetes:</strong>"
+
+#. module: l10n_ar_stock_ux
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.report_invoice_document
+msgid ""
+"<br/>\n"
+"                <strong>Remitos:</strong>"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.report_delivery_document
+msgid "<strong>Customer: </strong>"
+msgstr "<strong>Cliente: </strong>"
+
+#. module: l10n_ar_stock_ux
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.report_delivery_document
+msgid "<strong>Deliver to: </strong>"
+msgstr "<strong>Enviar a: </strong>"
+
+#. module: l10n_ar_stock_ux
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.report_delivery_document
+msgid "<strong>Order:</strong>"
+msgstr "<strong>Orden:</strong>"
+
+#. module: l10n_ar_stock_ux
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.report_delivery_document
+msgid "<strong>Recibí conforme:</strong>"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.report_delivery_document
+msgid "<strong>VAT Cond: </strong>"
+msgstr "<strong>Cond. IVA: </strong>"
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_stock_picking__l10n_ar_afip_barcode
+#, fuzzy
+msgid "AFIP Barcode"
+msgstr "Código de barras ARCA"
+
+#. module: l10n_ar_stock_ux
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.report_delivery_document
+msgid "Aclaración"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_stock_picking_type__l10n_ar_copies
+msgid "Agregar Duplicado/Triplicado"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,help:l10n_ar_stock_ux.field_stock_picking_type__report_signature_section
+msgid ""
+"Agregar al reporte una sección para añadir firma de confirmación de "
+"recepción."
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,help:l10n_ar_stock_ux.field_stock_picking_type__auto_assign_delivery_guide
+msgid ""
+"Al validar una transferencia de este tipo, se asignará automáticamente un "
+"número de remito."
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model:res.groups,name:l10n_ar_stock_ux.arba_cot_enabled
+msgid "Arba COT enabled"
+msgstr "COT de ARBA habilitado"
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_product_product__arba_code
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_product_template__arba_code
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_uom_uom__arba_code
+msgid "Arba Code"
+msgstr "Código de ARBA"
+
+#. module: l10n_ar_stock_ux
+#: model:ir.actions.act_window,name:l10n_ar_stock_ux.action_arba_cot_wizard
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.view_arba_cot_wizard
+msgid "Asistente para Código de Operaciones de Traslado"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_stock_picking_type__auto_assign_delivery_guide
+msgid "Auto Assign Delivery Guide Number"
+msgstr "Auto Asignar Número de Remito"
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_stock_picking_type__report_signature_section
+msgid "Añadir sección firma"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.report_delivery_document
+msgid "Barcode"
+msgstr "Código de barras"
+
+#. module: l10n_ar_stock_ux
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.report_delivery_document
+msgid "CAI Due Date:"
+msgstr "Fecha Vto. CAI:"
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_stock_picking__l10n_ar_cai_expiration_date
+msgid "CAI Expiration Date"
+msgstr "Fecha Expiración CAI"
+
+#. module: l10n_ar_stock_ux
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.report_delivery_document
+msgid "CAI:"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_stock_picking__cot
+msgid "COT"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_stock_picking__cot_numero_comprobante
+msgid "COT - Nro Comprobante"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_stock_picking__cot_numero_unico
+msgid "COT - Nro Único"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.view_arba_cot_wizard
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: l10n_ar_stock_ux
+#. odoo-python
+#: code:addons/l10n_ar_stock_ux/models/stock_picking.py:0
+msgid ""
+"Cannot create the delivery guide: the operation type %(operation_type)s has "
+"no delivery guide prefix. Set it in the operation type."
+msgstr ""
+"No se puede crear el remito: el tipo de operación %(operation_type)s no "
+"tiene prefijo de remito. Cárguelo en el tipo de operación."
+
+#. module: l10n_ar_stock_ux
+#. odoo-python
+#: code:addons/l10n_ar_stock_ux/models/stock_picking.py:0
+msgid ""
+"Cannot create the delivery guide: the prefix %(prefix)s of the operation type "
+"%(operation_type)s has letters or symbols, and the barcode of an autoprinted "
+"Remito R only accepts numbers. Fix the prefix in the operation type."
+msgstr ""
+"No se puede crear el remito: el prefijo %(prefix)s del tipo de operación "
+"%(operation_type)s tiene letras o símbolos, y el código de barras del Remito R "
+"autoimpreso solo acepta números. Corrija el prefijo en el tipo de operación."
+
+#. module: l10n_ar_stock_ux
+#. odoo-python
+#: code:addons/l10n_ar_stock_ux/models/stock_picking.py:0
+msgid ""
+"Cannot get the COT of delivery guide %(number)s: it has no prefix or the "
+"prefix has letters or symbols, and ARBA only accepts numbers. Fix the "
+"delivery guide number in the transfer, and the prefix in the operation type "
+"for the next ones."
+msgstr ""
+"No se puede obtener el COT del remito %(number)s: no tiene prefijo o el "
+"prefijo tiene letras o símbolos, y ARBA solo acepta números. Corrija el "
+"número del remito en la transferencia, y el prefijo en el tipo de operación "
+"para los próximos remitos."
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_res_company__arba_cot
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_res_config_settings__arba_cot
+msgid "Clave COT"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.res_config_settings_view_form
+msgid "Clave COT ARBA"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,help:l10n_ar_stock_ux.field_res_company__arba_cot
+#: model:ir.model.fields,help:l10n_ar_stock_ux.field_res_config_settings__arba_cot
+msgid "Clave para generación de remito electŕonico"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model,name:l10n_ar_stock_ux.model_res_company
+msgid "Companies"
+msgstr "Compañías"
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model,name:l10n_ar_stock_ux.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: l10n_ar_stock_ux
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.view_arba_cot_wizard
+msgid "Confirm"
+msgstr "Confirmar"
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_stock_picking_type__report_partner_id
+msgid "Contacto para Encabezado"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,help:l10n_ar_stock_ux.field_stock_picking_type__l10n_ar_copies
+msgid ""
+"Copias con las que se imprime el comprobante de entrega de este tipo de "
+"operación, además del original. Vacío, se imprime solo el original. Al "
+"enviarlo por email sale siempre una sola copia."
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_arba_cot_wizard__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_arba_cot_wizard__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: l10n_ar_stock_ux
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.report_delivery_document
+msgid "DNI"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_arba_cot_wizard__datetime_out
+msgid "Datetime Out"
+msgstr "Fecha de Salida"
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_stock_picking__l10n_ar_delivery_guide_number
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.view_picking_cot_form
+msgid "Delivery Guide No."
+msgstr "Nro. Remito."
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_stock_picking_type__l10n_ar_document_type_id
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.view_picking_type_form_inherit_l10n_ar_stock
+msgid "Delivery Guide Type"
+msgstr "Tipo de remito"
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,help:l10n_ar_stock_ux.field_arba_cot_wizard__datetime_out
+msgid ""
+"Departure date. Must not be earlier than yesterday or more than 30 days in "
+"the future."
+msgstr ""
+"Fecha de salida. No debe ser inferior a ayer ni superior a dentro de 30 días."
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_stock_lot__dispatch_number
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_stock_picking__dispatch_number
+msgid "Dispatch Number"
+msgstr "Número de Despacho"
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_arba_cot_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_product_template__display_name
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_res_company__display_name
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_stock_lot__display_name
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_stock_picking__display_name
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_stock_picking_type__display_name
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_uom_uom__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_stock_picking__document_type_id
+msgid "Document Type (AR)"
+msgstr "Tipo de Documento"
+
+#. module: l10n_ar_stock_ux
+#. odoo-python
+#: code:addons/l10n_ar_stock_ux/models/stock_picking.py:0
+msgid "Document type has no validator, code or letter configured (Id: %s"
+msgstr ""
+"El tipo de documento no tiene un validador, código o letra configurada (Id: "
+"%s"
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields.selection,name:l10n_ar_stock_ux.selection__stock_picking_type__l10n_ar_copies__duplicado
+msgid "Duplicado"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields.selection,name:l10n_ar_stock_ux.selection__stock_picking_type__l10n_ar_copies__triplicado
+msgid "Duplicado y Triplicado"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#. odoo-python
+#: code:addons/l10n_ar_stock_ux/models/stock_picking.py:0
+msgid "Electronic Delivery Order Requested"
+msgstr "Remito Electrónico Solicitado"
+
+#. module: l10n_ar_stock_ux
+#. odoo-python
+#: code:addons/l10n_ar_stock_ux/models/stock_picking.py:0
+msgid "Error connecting to ARBA COT. Status: %(status)s. Message: %(msg)s"
+msgstr "Error al conectar con ARBA COT. Estado: %(status)s. Mensaje: %(msg)s"
+
+#. module: l10n_ar_stock_ux
+#. odoo-python
+#: code:addons/l10n_ar_stock_ux/models/stock_picking.py:0
+msgid "Error parsing ARBA COT response"
+msgstr "Error obteniendo respuesta de ARBA COT"
+
+#. module: l10n_ar_stock_ux
+#. odoo-python
+#: code:addons/l10n_ar_stock_ux/models/stock_picking.py:0
+msgid "Error submitting delivery order:\n"
+msgstr "Error al presentar remito:\n"
+
+#. module: l10n_ar_stock_ux
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.report_delivery_document
+msgid "Fecha"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.report_delivery_document
+msgid "Firma"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_arba_cot_wizard__id
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_product_template__id
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_res_company__id
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_res_config_settings__id
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_stock_lot__id
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_stock_picking__id
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_stock_picking_type__id
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_uom_uom__id
+msgid "ID"
+msgstr "ID (identificación)"
+
+#. module: l10n_ar_stock_ux
+#. odoo-python
+#: code:addons/l10n_ar_stock_ux/models/stock_picking.py:0
+msgid ""
+"If the company CUIT and the carrier CUIT are the same, the vehicle license "
+"plate must be provided."
+msgstr ""
+"Si el CUIT de la compañía y el CUIT del transportista son el mismo, se debe "
+"informar la patente del vehículo."
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_arba_cot_wizard__importe
+msgid "Importe Neto"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.res_config_settings_view_form
+msgid ""
+"Indique la clave COT utilizada para generación de remito electrónico / COT."
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#. odoo-python
+#: code:addons/l10n_ar_stock_ux/wizards/arba_cot_wizard.py:0
+msgid "Invalid license plate format (%s)"
+msgstr "El formato de patente no es válido (%s)"
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_arba_cot_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Última Actualización por"
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_arba_cot_wizard__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model,name:l10n_ar_stock_ux.model_stock_lot
+msgid "Lot/Serial"
+msgstr "Lote/serie"
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields.selection,name:l10n_ar_stock_ux.selection__arba_cot_wizard__tipo_recorrido__m
+msgid "Mixto"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields.selection,name:l10n_ar_stock_ux.selection__arba_cot_wizard__prod_no_term_dev__0
+msgid "No"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#. odoo-python
+#: code:addons/l10n_ar_stock_ux/models/stock_picking.py:0
+msgid "No arba code for product \"%(product)s\" (Id: %(id)s)"
+msgstr "No existe código de ARBA para el producto \"%(product)s\" (Id: %(id)s)"
+
+#. module: l10n_ar_stock_ux
+#. odoo-python
+#: code:addons/l10n_ar_stock_ux/models/stock_picking.py:0
+msgid ""
+"No arba code for uom \"%(uom)s\" (Id: %(id)s) or any uom related to "
+"\"%(reference)s\""
+msgstr ""
+"No existe código de ARBA para la unidad de medida \"%(uom)s\" (Id: %(id)s) u "
+"otra unidad de medida relacionada con \"%(reference)s\""
+
+#. module: l10n_ar_stock_ux
+#. odoo-python
+#: code:addons/l10n_ar_stock_ux/models/stock_picking.py:0
+msgid "No delivery guide number was assigned"
+msgstr "No se asignó número de remito"
+
+#. module: l10n_ar_stock_ux
+#. odoo-python
+#: code:addons/l10n_ar_stock_ux/models/stock_picking.py:0
+msgid ""
+"No sequence found for COT files (code = \"arba.cot.file\") on company \"%s"
+msgstr ""
+"No se encontró secuencia para archivos de COT (código = \"arba.cot.file\") "
+"en la compañía \"%s"
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,help:l10n_ar_stock_ux.field_stock_picking__cot
+msgid "Número de COT del último COT solicitado"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,help:l10n_ar_stock_ux.field_stock_picking__cot_numero_comprobante
+msgid "Número de comprobante del último COT solicitado"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,help:l10n_ar_stock_ux.field_stock_picking__l10n_ar_delivery_guide_number
+msgid ""
+"Número o lista de números de remitos separadas por \",\". Por ejempplo:\n"
+"* 0001-00000001\n"
+"* 0001-00000001,0001-00000002"
+msgstr ""
+"Número o lista de números de remitos separadas por \",\". Por ejemplo:\n"
+"* 0001-00000001\n"
+"* 0001-00000001,0001-00000002"
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,help:l10n_ar_stock_ux.field_stock_picking__cot_numero_unico
+msgid "Número único del último COT solicitado"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.view_picking_cot_form
+msgid "Obtener COT"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model:ir.actions.act_window,name:l10n_ar_stock_ux.stock_picking_action_arba_cot_wizard_batch
+msgid "Obtener COT para múltiples remitos"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.view_picking_cot_form
+msgid "Obtener Código de Operaciones de Traslado (ARBA / Santa Fe)"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#. odoo-python
+#: code:addons/l10n_ar_stock_ux/models/stock_picking.py:0
+msgid ""
+"Origin and destination provinces are required and must have a valid code"
+msgstr ""
+"Las provincias de origen y destino son obligatorias y deben tener un código "
+"válido"
+
+#. module: l10n_ar_stock_ux
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.report_delivery_document
+msgid ""
+"Page: <span class=\"page\"/>\n"
+" /                        <span class=\"topage\"/>"
+msgstr ""
+"Página: <span class=\"page\"/>\n"
+" /                        <span class=\"topage\"/>"
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,help:l10n_ar_stock_ux.field_stock_picking_type__report_partner_id
+msgid ""
+"Para el encabezado de los remitos/comprobantes de entrega, la información a "
+"utilizar se obtendrá del primer datos definido de estos lugares:\n"
+"* Este campo\n"
+"* Dirección del Almacen de la transferencia\n"
+"* Información de la compañía de la transferencia"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_arba_cot_wizard__patente_acoplado
+msgid "Patente Acoplado"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_arba_cot_wizard__patente_vehiculo
+msgid "Patente Vehiculo"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,help:l10n_ar_stock_ux.field_res_config_settings__group_arba_cot_enabled
+msgid ""
+"Permite generar el COT de arba una vez que se han asignado números de "
+"remitos en las entregas"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.res_config_settings_view_form
+msgid ""
+"Permite generar el COT de arba una vez que se han asignado números de "
+"remitos en las entregas."
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model,name:l10n_ar_stock_ux.model_stock_picking_type
+msgid "Picking Type"
+msgstr "Tipo de albarán"
+
+#. module: l10n_ar_stock_ux
+#. odoo-python
+#: code:addons/l10n_ar_stock_ux/models/stock_picking.py:0
+msgid "Picking has no \"Document type\" linked (Id: %s)"
+msgstr "El traslado no tiene \"Tipo de documento\" asociado (Id: %s)"
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model,name:l10n_ar_stock_ux.model_product_template
+msgid "Product"
+msgstr "Producto"
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model,name:l10n_ar_stock_ux.model_uom_uom
+msgid "Product Unit of Measure"
+msgstr "Unidad de medida del producto"
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_arba_cot_wizard__prod_no_term_dev
+msgid "Productos no terminados / devoluciones"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.view_picking_cot_form
+msgid "Remito electrónico (COT)"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.custom_label_transfer_template_view_pdf
+msgid "Remito/s:"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,help:l10n_ar_stock_ux.field_arba_cot_wizard__patente_vehiculo
+msgid ""
+"Requerido si CUIT Transportista = CUIT Compañía\n"
+"3 letras y 3 numeros o 2 letras, 3 números y 2 letras"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields.selection,name:l10n_ar_stock_ux.selection__arba_cot_wizard__tipo_recorrido__r
+msgid "Rural"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#. odoo-python
+#: code:addons/l10n_ar_stock_ux/models/stock_picking.py:0
+msgid "Selected delivery orders must belong to the same company"
+msgstr "Los remitos seleccionados deben pertenecer a la misma compañía"
+
+#. module: l10n_ar_stock_ux
+#. odoo-python
+#: code:addons/l10n_ar_stock_ux/models/stock_picking_type.py:0
+msgid "Shared delivery guide sequence"
+msgstr "Secuencia de remito compartida"
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields.selection,name:l10n_ar_stock_ux.selection__arba_cot_wizard__prod_no_term_dev__1
+msgid "Si"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,help:l10n_ar_stock_ux.field_stock_picking__dispatch_number
+msgid ""
+"Si define un número de despacho, al validar la transferencia, el mismo será "
+"asociado a los lotes sin número de despacho vinculados a la transferencia."
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#. odoo-python
+#: code:addons/l10n_ar_stock_ux/models/product_template.py:0
+msgid "The ARBA nomenclature code must be exactly 6 numeric digits"
+msgstr ""
+"El código según nomenclador de ARBA debe ser exactamente de 6 dígitos "
+"numéricos"
+
+#. module: l10n_ar_stock_ux
+#. odoo-python
+#: code:addons/l10n_ar_stock_ux/models/stock_picking_type.py:0
+msgid ""
+"The CAI of the operation type %(operation_type)s is not valid: %(cai)s. It "
+"must contain exactly 14 digits."
+msgstr ""
+"El CAI del tipo de operación %(operation_type)s no es válido: %(cai)s. Debe "
+"tener exactamente 14 dígitos."
+
+#. module: l10n_ar_stock_ux
+#. odoo-python
+#: code:addons/l10n_ar_stock_ux/models/stock_picking_type.py:0
+msgid ""
+"The delivery guide prefix of the operation type %(operation_type)s is not "
+"valid: %(prefix)s. It must have up to 5 characters."
+msgstr ""
+"El prefijo de remito del tipo de operación %(operation_type)s no es válido: "
+"%(prefix)s. Debe tener hasta 5 caracteres."
+
+#. module: l10n_ar_stock_ux
+#. odoo-python
+#: code:addons/l10n_ar_stock_ux/models/stock_picking_type.py:0
+msgid ""
+"The operation type %(operation_type)s needs a delivery guide prefix."
+msgstr ""
+"El tipo de operación %(operation_type)s necesita un prefijo de remito."
+
+#. module: l10n_ar_stock_ux
+#. odoo-python
+#: code:addons/l10n_ar_stock_ux/models/stock_picking_type.py:0
+msgid ""
+"The prefix and next number of this delivery guide sequence are also used by "
+"these operation types: %s. Changing them here will affect them too."
+msgstr ""
+"El prefijo y el próximo número de esta secuencia de remito también son "
+"utilizados por estos tipos de operación: %s. Al modificarlos aquí, también "
+"se verán afectados."
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_arba_cot_wizard__tipo_recorrido
+msgid "Tipo Recorrido"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model,name:l10n_ar_stock_ux.model_stock_picking
+msgid "Transfer"
+msgstr "Traslado"
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_arba_cot_wizard__partner_id
+msgid "Transportista"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields.selection,name:l10n_ar_stock_ux.selection__arba_cot_wizard__tipo_recorrido__u
+msgid "Urbano"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model.fields,field_description:l10n_ar_stock_ux.field_res_config_settings__group_arba_cot_enabled
+msgid "Usar COT de ARBA?"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.res_config_settings_view_form
+msgid "Values set here are company-specific."
+msgstr "Los valores establecidos aquí son específicos de la compañía."
+
+#. module: l10n_ar_stock_ux
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.product_template_form_view
+msgid "Ver Nomenclador"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.product_uom_form_view
+msgid "Ver códigos"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#. odoo-python
+#: code:addons/l10n_ar_stock_ux/models/res_company.py:0
+msgid "You must configure ARBA COT on company %s"
+msgstr "Tiene que configurar COT de ARBA en la empresa %s"
+
+#. module: l10n_ar_stock_ux
+#. odoo-python
+#: code:addons/l10n_ar_stock_ux/models/stock_picking.py:0
+msgid ""
+"You must link a \"Carrier\" to the selected delivery method or choose a "
+"different delivery method."
+msgstr ""
+"Debe vincular un \"Transportista\" a la forma de envío seleccionada o elegir "
+"otra forma de envío."
+
+#. module: l10n_ar_stock_ux
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.custom_label_transfer_template_view_zpl
+msgid "^FS ^CFJ,25 ^FO50,720^FDRemito:^FS ^CF0,28 ^FO160,720^FD"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model:ir.model,name:l10n_ar_stock_ux.model_arba_cot_wizard
+msgid "arba.cot.wizard"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.res_config_settings_view_form
+msgid "link"
+msgstr ""
+
+#. module: l10n_ar_stock_ux
+#. odoo-python
+#: code:addons/l10n_ar_stock_ux/wizards/res_config_settings.py:0
+msgid ""
+"Could not connect with the credentials of %(company)s (CUIT %(vat)s). ARBA "
+"answered: %(arba_message)s"
+msgstr ""
+"No se pudo conectar con las credenciales de %(company)s (CUIT %(vat)s). ARBA "
+"respondió: %(arba_message)s"
+
+#. module: l10n_ar_stock_ux
+#. odoo-python
+#: code:addons/l10n_ar_stock_ux/models/res_company.py:0
+msgid "Could not connect to ARBA COT: %s"
+msgstr "No se pudo conectar con ARBA COT: %s"
+
+#. module: l10n_ar_stock_ux
+#. odoo-python
+#: code:addons/l10n_ar_stock_ux/wizards/res_config_settings.py:0
+msgid "The credentials of %(company)s (CUIT %(vat)s) are valid."
+msgstr "Las credenciales de %(company)s (CUIT %(vat)s) están OK."
+
+#. module: l10n_ar_stock_ux
+#. odoo-python
+#: code:addons/l10n_ar_stock_ux/wizards/res_config_settings.py:0
+msgid ""
+"Check that the CUIT is the one of the COT key and that the key matches upper "
+"and lower case."
+msgstr ""
+"Revise que el CUIT sea el de la clave COT y que la clave respete mayúsculas "
+"y minúsculas."
+
+#. module: l10n_ar_stock_ux
+#. odoo-python
+#: code:addons/l10n_ar_stock_ux/wizards/res_config_settings.py:0
+msgid "ARBA COT - %s"
+msgstr "COT ARBA - %s"
+
+#. module: l10n_ar_stock_ux
+#. odoo-python
+#: code:addons/l10n_ar_stock_ux/models/res_company.py:0
+msgid "Unexpected ARBA COT response. Status: %(status)s. Message: %(msg)s"
+msgstr "Respuesta inesperada de ARBA COT. Estado: %(status)s. Mensaje: %(msg)s"
+
+#. module: l10n_ar_stock_ux
+#. odoo-python
+#: code:addons/l10n_ar_stock_ux/wizards/res_config_settings.py:0
+msgid "production"
+msgstr "producción"
+
+#. module: l10n_ar_stock_ux
+#. odoo-python
+#: code:addons/l10n_ar_stock_ux/wizards/res_config_settings.py:0
+msgid "testing"
+msgstr "testing"
+
+#. module: l10n_ar_stock_ux
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.res_config_settings_view_form
+msgid "Check COT credentials"
+msgstr "Verificar credenciales COT"
+
+#. module: l10n_ar_stock_ux
+#: model_terms:ir.ui.view,arch_db:l10n_ar_stock_ux.res_config_settings_view_form
+msgid ""
+"Checks the company CUIT and COT key against ARBA, on the testing or "
+"production environment according to this database."
+msgstr ""
+"Verifica el CUIT de la compañía y la clave COT contra ARBA, en el ambiente "
+"de testing o de producción según esta base."
+
+#~ msgid ""
+#~ "<span class=\"fa fa-lg fa-building-o\" title=\"Values set here are "
+#~ "company-specific.\" groups=\"base.group_multi_company\"/>"
+#~ msgstr ""
+#~ "<span class=\"fa fa-lg fa-building-o\" title=\"Los valores configurados "
+#~ "aquí son específicos de cada compañía.\" groups=\"base."
+#~ "group_multi_company\"/>"
