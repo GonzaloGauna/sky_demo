@@ -3,6 +3,7 @@
         <t t-call="web.html_container">
             <t t-foreach="docs" t-as="picking">
                 <t t-call="web.external_layout">
+                    <t t-set="o" t-value="picking" />
                     <div class="row mt10" t-if="True">
                         <div class="col-6 ms-4">
                             <img t-if="picking.company_id.logo" t-att-src="image_data_uri(picking.company_id.logo)" style="max-height: 185px;" alt="Logo" />

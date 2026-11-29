@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 22:22+0000\n"
-"PO-Revision-Date: 2026-11-29 22:22+0000\n"
+"POT-Creation-Date: 2026-11-29 23:09+0000\n"
+"PO-Revision-Date: 2026-11-29 23:09+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: es\n"
@@ -229,6 +229,11 @@ msgstr "<span>Importe</span>"
 #: model_terms:ir.ui.view,arch_db:sky_report_layouts.invoice_document_generic
 msgid "<span>Impuestos</span>"
 msgstr "<span>Impuestos</span>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.invoice_document
+msgid "<span>NCM</span>"
+msgstr "<span>NCM</span>"
 
 #. module: sky_report_layouts
 #: model_terms:ir.ui.view,arch_db:sky_report_layouts.invoice_document
@@ -639,11 +644,6 @@ msgstr "Presentación"
 #: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_picking_report_sky
 msgid "Producto"
 msgstr "Producto"
-
-#. module: sky_report_layouts
-#: model_terms:ir.ui.view,arch_db:sky_report_layouts.report_stock_picking_pick
-msgid "Página"
-msgstr "Página"
 
 #. module: sky_report_layouts
 #: model_terms:ir.ui.view,arch_db:sky_report_layouts.reception_report

@@ -10,6 +10,9 @@
                         <th name="th_description" class="text-start">
                             <span>Código</span>
                         </th>
+                        <th name="th_ncm_code" t-if="fiscal_bond" class="text-start">
+                            <span>NCM</span>
+                        </th>
                         <th name="th_quantity" class="text-end">
                             <span>Cantidad</span>
                         </th>
@@ -42,6 +45,9 @@
                             <t t-if="line.display_type == 'product'" name="account_invoice_line_accountable">
                                 <td name="account_invoice_line_name">
                                     <span t-field="line.product_id.default_code" t-options="{'widget': 'text'}" />
+                                </td>
+                                <td name="ncm_code" t-if="fiscal_bond">
+                                    <span t-field="line.product_id.l10n_ar_ncm_code" />
                                 </td>
                                 <td class="text-end">
                                     <span t-field="line.quantity" />
