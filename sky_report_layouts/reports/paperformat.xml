@@ -1,0 +1,47 @@
+<odoo>
+    <record id="paperformat_a4" model="report.paperformat">
+        <field name="name">Informes A4</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">50</field>
+        <field name="margin_bottom">32</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_spacing">45</field>
+        <field name="dpi">90</field>
+    </record>
+    <record id="paperformat_receipt" model="report.paperformat">
+        <field name="name">Recibos/pagos A4</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">68</field>
+        <field name="margin_bottom">20</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_spacing">57</field>
+        <field name="dpi">90</field>
+    </record>
+    <record id="account.account_invoices" model="ir.actions.report">
+        <field name="paperformat_id" ref="sky_report_layouts.paperformat_a4" />
+    </record>
+    <record id="account.action_report_payment_receipt" model="ir.actions.report">
+        <field name="paperformat_id" ref="sky_report_layouts.paperformat_receipt" />
+    </record>
+    <record id="l10n_ar_payment_bundle.action_report_receipt_bundle" model="ir.actions.report">
+        <field name="paperformat_id" ref="sky_report_layouts.paperformat_receipt" />
+    </record>
+    <record id="paperformat_sale" model="report.paperformat">
+        <field name="name">Presupuestos y pedidos A4</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">65</field>
+        <field name="margin_bottom">32</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_spacing">60</field>
+        <field name="dpi">90</field>
+    </record>
+    <record id="sale.action_report_saleorder" model="ir.actions.report">
+        <field name="paperformat_id" ref="sky_report_layouts.paperformat_sale" />
+    </record>
+</odoo>

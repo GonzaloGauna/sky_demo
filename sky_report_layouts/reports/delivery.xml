@@ -1,0 +1,25 @@
+<odoo>
+    <template id="delivery_document" inherit_id="l10n_ar_stock_ux.report_delivery_document" priority="90">
+        <xpath expr="//t[@t-set='header_address']" position="attributes">
+            <attribute name="t-value">o.company_id.partner_id</attribute>
+        </xpath>
+        <xpath expr="//t[@t-set='custom_header']" position="attributes">
+            <attribute name="t-value">'sky_report_layouts.delivery_header'</attribute>
+        </xpath>
+    </template>
+    <template id="delivery_header" inherit_id="l10n_ar.custom_header" primary="True" priority="90">
+        <xpath expr="//div[@name='left-upper-side']/img" position="attributes">
+            <attribute name="style">max-height: 155px;</attribute>
+        </xpath>
+    </template>
+    <template id="delivery_packaging" inherit_id="stock.stock_report_delivery_has_serial_move_line" priority="90">
+        <xpath expr="//span[@t-field='move_line.lot_id.name']" position="attributes">
+            <attribute name="t-field">move_line.move_id.packaging_uom_id</attribute>
+        </xpath>
+    </template>
+    <template id="delivery_packaging_heading" inherit_id="stock.report_delivery_document" priority="90">
+        <xpath expr="//th[@name='lot_serial']" position="replace">
+            <th name="lot_serial" class="text-end" t-else="">Empaquetado</th>
+        </xpath>
+    </template>
+</odoo>

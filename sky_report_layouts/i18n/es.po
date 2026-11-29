@@ -1,0 +1,703 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* sky_report_layouts
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 22:22+0000\n"
+"PO-Revision-Date: 2026-11-29 22:22+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: sky_report_layouts
+#: model:ir.actions.report,print_report_name:sky_report_layouts.action_report_purchase_order_landscape
+msgid "'Orden de Compra - %s' % (object.name)"
+msgstr "'Orden de Compra - %s' % (object.name)"
+
+#. module: sky_report_layouts
+#: model:ir.actions.report,print_report_name:sky_report_layouts.action_reception_report
+msgid "'Recepción - %s' % object.name"
+msgstr "'Recepción - %s' % object.name"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.invoice_header
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_header
+msgid "- CUIT:"
+msgstr "- CUIT:"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.invoice_header
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_header
+msgid "- Inicio de actividades:"
+msgstr "- Inicio de actividades:"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.report_stock_picking_pick
+msgid ""
+"<br/>\n"
+"                                    <strong>\n"
+"                                        <span>Dirección del transportista: </span>\n"
+"                                    </strong>\n"
+"                                    <br/>"
+msgstr ""
+"<br/>\n"
+"                                    <strong>\n"
+"                                        <span>Dirección del transportista: </span>\n"
+"                                    </strong>\n"
+"                                    <br/>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.report_purchase_order_landscape
+msgid ""
+"<br/>\n"
+"                                <br/>\n"
+"                                Recibí conforme ........................................          Aclaración ........................................          Cargo........................................"
+msgstr ""
+"<br/>\n"
+"                                <br/>\n"
+"                                Recibí conforme ........................................          Aclaración ........................................          Cargo........................................"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_picking_report_sky
+msgid ""
+"<br/>\n"
+"                                <strong>\n"
+"                                    <span>Dirección del transportista: </span>\n"
+"                                </strong>\n"
+"                                <br/>"
+msgstr ""
+"<br/>\n"
+"                                <strong>\n"
+"                                    <span>Dirección del transportista: </span>\n"
+"                                </strong>\n"
+"                                <br/>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.reception_report
+msgid ""
+"<br/>\n"
+"                                <strong>Remito del proveedor:</strong>"
+msgstr ""
+"<br/>\n"
+"                                <strong>Remito del proveedor:</strong>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_document
+msgid ""
+"<br/>\n"
+"                        <strong>Fecha de entrega:</strong>"
+msgstr ""
+"<br/>\n"
+"                        <strong>Fecha de entrega:</strong>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.invoice_document
+msgid ""
+"<br/>\n"
+"                        <strong>Incoterm:</strong>"
+msgstr ""
+"<br/>\n"
+"                        <strong>Incoterm:</strong>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_document
+msgid ""
+"<br/>\n"
+"                        <strong>Metodo de envio:</strong>"
+msgstr ""
+"<br/>\n"
+"                        <strong>Metodo de envio:</strong>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.invoice_document
+msgid ""
+"<br/>\n"
+"                        <strong>Origen:</strong>"
+msgstr ""
+"<br/>\n"
+"                        <strong>Origen:</strong>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.invoice_document
+msgid ""
+"<br/>\n"
+"                        <strong>Plazo de pago:</strong>"
+msgstr ""
+"<br/>\n"
+"                        <strong>Plazo de pago:</strong>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.invoice_document
+msgid ""
+"<br/>\n"
+"                        <strong>Referencia:</strong>"
+msgstr ""
+"<br/>\n"
+"                        <strong>Referencia:</strong>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_document
+msgid ""
+"<br/>\n"
+"                        <strong>Su referencia:</strong>"
+msgstr ""
+"<br/>\n"
+"                        <strong>Su referencia:</strong>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_document
+msgid ""
+"<br/>\n"
+"                        <strong>Términos de Pago:</strong>"
+msgstr ""
+"<br/>\n"
+"                        <strong>Términos de Pago:</strong>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_document
+msgid ""
+"<br/>\n"
+"                        <strong>Vencimiento:</strong>"
+msgstr ""
+"<br/>\n"
+"                        <strong>Vencimiento:</strong>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.invoice_document
+msgid ""
+"<br/>\n"
+"                        <strong>Vendedor:</strong>"
+msgstr ""
+"<br/>\n"
+"                        <strong>Vendedor:</strong>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.reception_report
+msgid "<br/>CUIT:"
+msgstr "<br/>CUIT:"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.reception_report
+msgid "<br/>Fecha:"
+msgstr "<br/>Fecha:"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.invoice_document
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.invoice_document_generic
+msgid "<span>Cantidad</span>"
+msgstr "<span>Cantidad</span>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.invoice_document
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.invoice_document_generic
+msgid "<span>Código</span>"
+msgstr "<span>Código</span>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.invoice_document
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.invoice_document_generic
+msgid "<span>Disc 1</span>"
+msgstr "<span>Disc 1</span>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.invoice_document
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.invoice_document_generic
+msgid "<span>Disc 2</span>"
+msgstr "<span>Disc 2</span>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.invoice_document
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.invoice_document_generic
+msgid "<span>Disc 3</span>"
+msgstr "<span>Disc 3</span>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.invoice_document
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.invoice_document_generic
+msgid "<span>Importe</span>"
+msgstr "<span>Importe</span>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.invoice_document
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.invoice_document_generic
+msgid "<span>Impuestos</span>"
+msgstr "<span>Impuestos</span>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.invoice_document
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.invoice_document_generic
+msgid "<span>Precio unitario</span>"
+msgstr "<span>Precio unitario</span>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.invoice_document
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.invoice_document_generic
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_document
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_document_generic
+msgid "<strong class=\"mr16\">Subtotal</strong>"
+msgstr "<strong class=\"mr16\">Subtotal</strong>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.report_purchase_order_landscape
+msgid ""
+"<strong>\n"
+"                                    <span>\n"
+"                                * Importante: Colocar el Nro. de Orden de Compra, código y descripción de los materiales enviados en los remitos y facturas. Respetar las cantidades solicitadas sin exceder el 6% del pedido. Aclarar en el remito el Peso Bruto y Neto de cada artículo entregado.\n"
+"* Especificación adjunta.</span>\n"
+"                                </strong>"
+msgstr ""
+"<strong>\n"
+"                                    <span>\n"
+"                                * Importante: Colocar el Nro. de Orden de Compra, código y descripción de los materiales enviados en los remitos y facturas. Respetar las cantidades solicitadas sin exceder el 6% del pedido. Aclarar en el remito el Peso Bruto y Neto de cada artículo entregado.\n"
+"* Especificación adjunta.</span>\n"
+"                                </strong>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.report_purchase_order_landscape
+msgid "<strong>CUIT: </strong>"
+msgstr "<strong>CUIT: </strong>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.report_stock_picking_pick
+msgid ""
+"<strong>Cliente/Proveedor:</strong>\n"
+"                                <br/>"
+msgstr ""
+"<strong>Cliente/Proveedor:</strong>\n"
+"                                <br/>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_picking_report_sky
+msgid ""
+"<strong>Cliente/Proveedor:</strong>\n"
+"                            <br/>"
+msgstr ""
+"<strong>Cliente/Proveedor:</strong>\n"
+"                            <br/>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.invoice_document
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_document
+msgid "<strong>Cliente:</strong>"
+msgstr "<strong>Cliente:</strong>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.report_stock_picking_pick
+msgid ""
+"<strong>Cliente:</strong>\n"
+"                                    <br/>"
+msgstr ""
+"<strong>Cliente:</strong>\n"
+"                                    <br/>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_picking_report_sky
+msgid ""
+"<strong>Cliente:</strong>\n"
+"                                <br/>"
+msgstr ""
+"<strong>Cliente:</strong>\n"
+"                                <br/>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.report_stock_picking_pick
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_document
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_picking_report_sky
+msgid "<strong>Comercial:</strong>"
+msgstr "<strong>Comercial:</strong>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.invoice_document
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_document
+msgid "<strong>Cond. Iva:</strong>"
+msgstr "<strong>Cond. Iva:</strong>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.report_stock_picking_pick
+msgid ""
+"<strong>Dirección de entrega del cliente: </strong>\n"
+"                                    <br/>"
+msgstr ""
+"<strong>Dirección de entrega del cliente: </strong>\n"
+"                                    <br/>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_picking_report_sky
+msgid ""
+"<strong>Dirección de entrega del cliente: </strong>\n"
+"                                <br/>"
+msgstr ""
+"<strong>Dirección de entrega del cliente: </strong>\n"
+"                                <br/>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.report_purchase_order_landscape
+msgid "<strong>Dirección: </strong>"
+msgstr "<strong>Dirección: </strong>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.report_stock_picking_pick
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_picking_report_sky
+msgid "<strong>Estado:</strong>"
+msgstr "<strong>Estado:</strong>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.report_stock_picking_pick
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_picking_report_sky
+msgid "<strong>Fecha Programada:</strong>"
+msgstr "<strong>Fecha Programada:</strong>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.invoice_document
+msgid "<strong>Fecha Vencimiento:</strong>"
+msgstr "<strong>Fecha Vencimiento:</strong>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.report_stock_picking_pick
+msgid ""
+"<strong>Método de envío: </strong>\n"
+"                                    <br/>"
+msgstr ""
+"<strong>Método de envío: </strong>\n"
+"                                    <br/>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_picking_report_sky
+msgid ""
+"<strong>Método de envío: </strong>\n"
+"                                <br/>"
+msgstr ""
+"<strong>Método de envío: </strong>\n"
+"                                <br/>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.report_stock_picking_pick
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_picking_report_sky
+msgid "<strong>Nota:</strong>"
+msgstr "<strong>Nota:</strong>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.report_purchase_order_landscape
+msgid "<strong>Observaciones:</strong>"
+msgstr "<strong>Observaciones:</strong>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.reception_report
+msgid "<strong>Orden de compra:</strong>"
+msgstr "<strong>Orden de compra:</strong>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.report_stock_picking_pick
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_picking_report_sky
+msgid "<strong>Orden:</strong>"
+msgstr "<strong>Orden:</strong>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.report_purchase_order_landscape
+msgid "<strong>Proveedor: </strong>"
+msgstr "<strong>Proveedor: </strong>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.reception_report
+msgid "<strong>Proveedor:</strong>"
+msgstr "<strong>Proveedor:</strong>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.report_purchase_order_landscape
+msgid "<strong>Teléfono: </strong>"
+msgstr "<strong>Teléfono: </strong>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.report_purchase_order_landscape
+msgid "<strong>Tipo de pago:</strong>"
+msgstr "<strong>Tipo de pago:</strong>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.report_stock_picking_pick
+msgid ""
+"<strong>Zona de ventas:</strong>\n"
+"                                    <br/>"
+msgstr ""
+"<strong>Zona de ventas:</strong>\n"
+"                                    <br/>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_picking_report_sky
+msgid ""
+"<strong>Zona de ventas:</strong>\n"
+"                                <br/>"
+msgstr ""
+"<strong>Zona de ventas:</strong>\n"
+"                                <br/>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.report_purchase_order_landscape
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.report_stock_picking_pick
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_document
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_document_generic
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_picking_report_sky
+msgid "Cantidad"
+msgstr "Cantidad"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.reception_report
+msgid "Cantidad recibida"
+msgstr "Cantidad recibida"
+
+#. module: sky_report_layouts
+#: model:ir.model,name:sky_report_layouts.model_res_company
+msgid "Companies"
+msgstr "Companies"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.view_company_form_inherit_sky_reports
+msgid "Configuración de informes"
+msgstr "Configuración de informes"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.payment_receipt_document
+msgid "Creado por:"
+msgstr "Creado por:"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_document
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_document_generic
+msgid "Código"
+msgstr "Código"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.report_purchase_order_landscape
+msgid "Descripción"
+msgstr "Descripción"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.report_stock_picking_pick
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_picking_report_sky
+msgid "Detalle de Productos:"
+msgstr "Detalle de Productos:"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_document
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_document_generic
+msgid "Disc 1"
+msgstr "Disc 1"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_document
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_document_generic
+msgid "Disc 2"
+msgstr "Disc 2"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_document
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_document_generic
+msgid "Disc 3"
+msgstr "Disc 3"
+
+#. module: sky_report_layouts
+#: model:ir.model.fields,field_description:sky_report_layouts.field_account_move__display_name
+#: model:ir.model.fields,field_description:sky_report_layouts.field_res_company__display_name
+#: model:ir.model.fields,field_description:sky_report_layouts.field_stock_picking__display_name
+msgid "Display Name"
+msgstr "Display Name"
+
+#. module: sky_report_layouts
+#. odoo-python
+#: code:addons/sky_report_layouts/models/stock_picking.py:0
+msgid "El remito de recepción solo se imprime para recepciones."
+msgstr "El remito de recepción solo se imprime para recepciones."
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.delivery_packaging_heading
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.report_stock_picking_pick
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_picking_report_sky
+msgid "Empaquetado"
+msgstr "Empaquetado"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.invoice_header
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_header
+msgid "Fecha:"
+msgstr "Fecha:"
+
+#. module: sky_report_layouts
+#: model:ir.model.fields,field_description:sky_report_layouts.field_account_move__id
+#: model:ir.model.fields,field_description:sky_report_layouts.field_res_company__id
+#: model:ir.model.fields,field_description:sky_report_layouts.field_stock_picking__id
+msgid "ID"
+msgstr "ID"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.invoice_header
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_header
+msgid "IIBB:"
+msgstr "IIBB:"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_document
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_document_generic
+msgid "Impuestos"
+msgstr "Impuestos"
+
+#. module: sky_report_layouts
+#: model:ir.model,name:sky_report_layouts.model_account_move
+msgid "Journal Entry"
+msgstr "Journal Entry"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.invoice_header
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.reception_report
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.report_purchase_order_landscape
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.report_stock_picking_pick
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_header
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_picking_report_sky
+msgid "Logo"
+msgstr "Logo"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.reception_report
+msgid "Lote"
+msgstr "Lote"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.report_stock_picking_pick
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_picking_report_sky
+msgid "Método de envio:"
+msgstr "Método de envio:"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.report_stock_picking_pick
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_picking_report_sky
+msgid "No hay productos en las líneas venta."
+msgstr "No hay productos en las líneas venta."
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.invoice_header
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_header
+msgid "Nro:"
+msgstr "Nro:"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.preimpreso_header_template
+msgid "N° de COT:"
+msgstr "N° de COT:"
+
+#. module: sky_report_layouts
+#: model:ir.model.fields,field_description:sky_report_layouts.field_res_company__hide_fiscal_data
+msgid "Ocultar datos fiscales"
+msgstr "Ocultar datos fiscales"
+
+#. module: sky_report_layouts
+#: model:ir.model.fields,field_description:sky_report_layouts.field_res_company__hide_company_address
+msgid "Ocultar dirección de la empresa"
+msgstr "Ocultar dirección de la empresa"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.report_purchase_order_landscape
+msgid "Orden de Compra N°:"
+msgstr "Orden de Compra N°:"
+
+#. module: sky_report_layouts
+#: model:ir.actions.report,name:sky_report_layouts.action_report_purchase_order_landscape
+msgid "Orden de Compras Apaisada"
+msgstr "Orden de Compras Apaisada"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.report_purchase_order_landscape
+msgid "Precio Unitario"
+msgstr "Precio Unitario"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_document
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_document_generic
+msgid "Precio unitario"
+msgstr "Precio unitario"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.report_stock_picking_pick
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_picking_report_sky
+msgid "Preparación de pedido:"
+msgstr "Preparación de pedido:"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_document
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_document_generic
+msgid "Presentación"
+msgstr "Presentación"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.reception_report
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.report_purchase_order_landscape
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.report_stock_picking_pick
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_picking_report_sky
+msgid "Producto"
+msgstr "Producto"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.report_stock_picking_pick
+msgid "Página"
+msgstr "Página"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.reception_report
+msgid "Página <span class=\"page\"/> / <span class=\"topage\"/>"
+msgstr "Página <span class=\"page\"/> / <span class=\"topage\"/>"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.reception_report
+msgid ""
+"Recibí conforme ........................................ Aclaración "
+"........................................<br/>Firma de quien recibe"
+msgstr ""
+"Recibí conforme ........................................ Aclaración "
+"........................................<br/>Firma de quien recibe"
+
+#. module: sky_report_layouts
+#: model:ir.actions.report,name:sky_report_layouts.action_remito_preimpreso
+msgid "Remito Preimpreso"
+msgstr "Remito Preimpreso"
+
+#. module: sky_report_layouts
+#: model:ir.actions.report,name:sky_report_layouts.action_reception_report
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.reception_report
+msgid "Remito de recepción"
+msgstr "Remito de recepción"
+
+#. module: sky_report_layouts
+#: model:ir.actions.report,name:sky_report_layouts.action_report_sale_stock_picking_pick
+msgid "Reporte Picking de venta"
+msgstr "Reporte Picking de venta"
+
+#. module: sky_report_layouts
+#: model:ir.actions.report,name:sky_report_layouts.action_report_stock_picking_pick
+msgid "Reporte Picking validado"
+msgstr "Reporte Picking validado"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.report_purchase_order_landscape
+msgid "Subtotal"
+msgstr "Subtotal"
+
+#. module: sky_report_layouts
+#: model:ir.model,name:sky_report_layouts.model_stock_picking
+msgid "Transfer"
+msgstr "Transfer"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.reception_report
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.report_purchase_order_landscape
+msgid "Unidad"
+msgstr "Unidad"
+
+#. module: sky_report_layouts
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.report_stock_picking_pick
+#: model_terms:ir.ui.view,arch_db:sky_report_layouts.sale_picking_report_sky
+msgid "Unidad de medida"
+msgstr "Unidad de medida"

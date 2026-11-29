@@ -61,5 +61,7 @@
   "l10n_ar_sale",
   "l10n_ar_sale_order_type",
   "l10n_ar_stock_ux",
-  "l10n_ar_stock_preprinted"
+  "l10n_ar_stock_preprinted",
+  "l10n_ar_preprinted_template",
+  "sky_report_layouts"
 ]
