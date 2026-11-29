@@ -1,0 +1,64 @@
+<odoo>
+    <record id="res_config_settings_view_form_inherit" model="ir.ui.view">
+        <field name="name">res.config.settings.form.inherit</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//block[@name='quotation_order_setting_container']" position="inside">
+                <setting id="group_allow_any_user_as_salesman"
+                         help="By default, Odoo only allows to choose users who have sales permission in sales orders and only internal users in the sales&apos; teams. This option enables to choose, in both places, users of any type (internal or portal)">
+                    <field name="group_allow_any_user_as_salesman"/>
+                </setting>
+                <setting id="group_sale_reference_on_tree_and_main_form"
+                         help="Show client reference in list view and in main section of form view">
+                    <field name="group_sale_reference_on_tree_and_main_form"/>
+                </setting>
+                <setting id="update_prices_automatically"
+                         string="Update Prices Automatically"
+                         help="Automatically update prices when change pricelist.">
+                    <field name="update_prices_automatically"/>
+                </setting>
+                <setting id="move_internal_notes"
+                         help="Si marca esta opción y hay un valor definido en las &quot;notas internas&quot;, el mismo se va a copiar en las facturas que se generen desde esta venta.">
+                    <field name="move_internal_notes"/>
+                </setting>
+                <setting id="move_note"
+                         help="Si marca esta opción y hay un valor definido en &quot;términos y condiciones&quot;, el mismo se va a copiar en las facturas que se generen desde esta venta.">
+                    <field name="move_note"/>
+                </setting>
+                <setting id="show_product_image_on_report"
+                         help="Show Product Image on quotation report">
+                    <field name="show_product_image_on_report"/>
+                    <div class="content-group" invisible="not show_product_image_on_report">
+                        <div class="row mt16">
+                            <label for="product_image_size" class="col-lg-3 o_light_label"/>
+                            <field name="product_image_size"/>
+                        </div>
+                    </div>
+                </setting>
+                <setting id="analytic_account_without_company"
+                         help="Al confirmar ventas, crear un proyecto sin compañía.">
+                    <field name="analytic_account_without_company"/>
+                </setting>
+                <setting id="auto_select_all_documents"
+                         help="Automatically select all available documents from PDF Quote Builder.">
+                    <field name="auto_select_all_documents"/>
+                </setting>
+            </xpath>
+            <xpath expr="//block[@name='quotation_order_setting_container']" position="inside">
+                <setting id="cancel_old_quotations" string="Cancel Old Quotations">
+                    <div class="text-muted">
+                        <span>Cancel quotations older than</span>
+                        <field name="days_to_keep_quotations" style="width:15%; text-align:center;"/>
+                        <span>days.</span>
+                    </div>
+                    <strong>Sales</strong> <field name="cancel_old_quotations" style="margin-left:5px;"/>
+                </setting>
+                <setting id="group_delivery_date" help="Shows the delivery date field in the budget report and in the online budget." title="Shows the delivery date field in the budget report and in the online budget.">
+                    <field name="group_delivery_date"/>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>
