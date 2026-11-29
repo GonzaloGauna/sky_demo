@@ -1,0 +1,59 @@
+{
+  "integrated": {
+    "log": "test-loc_ar_3-fresh-20261129-233335.log",
+    "tests": [
+      "TestProduct.test_internal_user_can_read_product_with_tax_and_tags",
+      "TestProduct.test_multi_company_product_tax",
+      "TestProduct.test_product_accounts_company_fallback_branch_user",
+      "TestProduct.test_product_category_defaults_after_company_account_change",
+      "TestProduct.test_product_category_parent_account_fallback",
+      "TestProduct.test_product_tax_with_company_and_branch",
+      "TestProduct.test_retrieve_product_by_name",
+      "TestTaxSync.test_create_write_and_recursion",
+      "TestTaxSync.test_disabled_private_and_skip",
+      "TestTaxSync.test_mass_action_and_idempotence",
+      "TestTaxSync.test_matching_and_excluded_companies",
+      "TestTaxSync.test_missing_preserves_destination_and_warns",
+      "TestTaxSync.test_restricted_editor_and_read_only_user",
+      "TestTaxSync.test_settings_button",
+      "TestTaxSync.test_tolerance_sequence_and_other_company_preserved"
+    ],
+    "upstream": [
+      "TestProduct.test_internal_user_can_read_product_with_tax_and_tags",
+      "TestProduct.test_multi_company_product_tax",
+      "TestProduct.test_product_accounts_company_fallback_branch_user",
+      "TestProduct.test_product_category_defaults_after_company_account_change",
+      "TestProduct.test_product_category_parent_account_fallback",
+      "TestProduct.test_product_tax_with_company_and_branch",
+      "TestProduct.test_retrieve_product_by_name"
+    ],
+    "result": [
+      "0 failed, 0 error(s) of 15 tests"
+    ]
+  },
+  "upstream": {
+    "log": "test-loc_ar_3-fresh-20261129-233608.log",
+    "tests": [
+      "TestProduct.test_internal_user_can_read_product_with_tax_and_tags",
+      "TestProduct.test_multi_company_product_tax",
+      "TestProduct.test_product_accounts_company_fallback_branch_user",
+      "TestProduct.test_product_category_defaults_after_company_account_change",
+      "TestProduct.test_product_category_parent_account_fallback",
+      "TestProduct.test_product_tax_with_company_and_branch",
+      "TestProduct.test_retrieve_product_by_name"
+    ],
+    "upstream": [
+      "TestProduct.test_internal_user_can_read_product_with_tax_and_tags",
+      "TestProduct.test_multi_company_product_tax",
+      "TestProduct.test_product_accounts_company_fallback_branch_user",
+      "TestProduct.test_product_category_defaults_after_company_account_change",
+      "TestProduct.test_product_category_parent_account_fallback",
+      "TestProduct.test_product_tax_with_company_and_branch",
+      "TestProduct.test_retrieve_product_by_name"
+    ],
+    "result": [
+      "0 failed, 0 error(s) of 7 tests"
+    ]
+  },
+  "new_integration_failures": 0
+}

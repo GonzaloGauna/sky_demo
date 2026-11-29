@@ -398,3 +398,152 @@ Los hooks finales de evidencias pasan (`/tmp/sky-3b-lint-close.log`), la copia
 opcional sigue exacta y git grep del nombre prohibido no devuelve coincidencias.
 Quedan la revisión formal por Claude y su prueba funcional de navegador.
 La spec general sigue lista; 3c/3d no iniciados. No se hizo push.
+
+## 3c · sky_product_tax_sync
+
+### Alcance y decisiones
+
+Exclusivamente GEN-04: módulo propio 19.0.1.0.0, autor Avanx, parámetros
+`sky_product_tax_sync.enabled` (falso por defecto) y
+`sky_product_tax_sync.reference_company_id` (empresa 2 si existe).
+Automático en create y write de impuestos sobre plantillas compartidas;
+acciones desde listas/formularios de plantillas y variantes, botón en Ajustes
+contables y resumen de productos procesados, enlaces añadidos y avisos.
+El botón guarda solo los parámetros propios y requiere administrador.
+No se inicia 3d; estado global de la spec conservado en lista.
+
+Fuentes contrastadas: account/models/product.py, account/models/account_tax.py,
+l10n_ar/models/account_tax_group.py, product/models/product_product.py,
+account/views/res_config_settings_views.xml, ORM models.py (check_access,
+with_company, _check_company), base/models/res_config.py y mail_thread.py.
+A diferencia de la hipótesis inicial, taxes_id/supplier_taxes_id son Many2many
+globales, sin company_dependent/check_company. No se usa with_company como
+si los valores fueran propiedades: comandos link/unlink modifican exclusivamente
+los enlaces de cada empresa destino. Las variantes delegan a la plantilla.
+
+Emparejamiento por uso, cálculo, importe comparado a cuatro decimales, inclusión
+en precio y códigos argentinos de grupo IVA/tributo; sin códigos, nombre del
+grupo. Desempate por nombre igual, secuencia e ID. Si falta cualquier equivalente,
+se conserva todo el campo de esa empresa/producto y se avisa por cada impuesto
+faltante en chatter y log; no se hace un reemplazo parcial. Un origen vacío
+limpia solo los impuestos de destinos elegibles. Contexto sky_skip_tax_sync evita
+recursión, incluso los writes internos de create nativo. No se toca empresa propia
+ni empresas inactivas/no argentinas. La sincronización desactivada no interviene.
+
+Una búsqueda obtiene empresas destino activas y una sus impuestos activos,
+fuera de todos los bucles de productos; índice en memoria y lotes de 500 IDs.
+La lectura fiscal y los enlaces destino se elevan de forma limitada, siguiendo
+account.create: se comprueba primero acceso de escritura a los productos y solo
+se elevan plantillas compartidas. No hay modelos ni ACL nuevos.
+modules.json suma 66 entradas únicas; verify_install calcula el total dinámico.
+
+### Verificación
+
+Primera instalación: seis tests aprobados (0 fallos/errores), pero dw devuelve
+rc=1 por el ERROR de esquema heredado `product_template.num_person contains null
+values`. No se corrigen datos de cliente fuera de alcance. Las invocaciones con --install sobre el módulo ya instalado devolvieron rc=0
+pero ejecutaron cero tests: se descartan como evidencia de pruebas.
+La actualización posterior devuelve rc=0 pese al mismo ERROR de esquema heredado, además del warning de la restricción ausente.
+Se amplía la suite a ocho tests con tolerancia/desempates, variantes y permisos.
+
+Primera regresión ampliada (`test-loc_ar_3-20261129-232934.log`): 36 tests,
+un fallo y un error propios, además del error de esquema heredado. Causas:
+usuario editor sin product.group_product_manager y copia de impuesto con nombre
+modificado automáticamente por account.tax.copy_data, que alteraba el desempate.
+Se corrigen los fixtures: grupo nativo de edición y nombres distintos explícitos
+para probar secuencia sin activar la prioridad del nombre. No se cambian ACL,
+reglas ni restricciones nativas de impuestos. Se exige active=True explícito en
+empresas/impuestos destino incluso al procesar productos archivados.
+
+Código: `81a7a5d`. Clean/demo integrado:
+**15 tests, 0 fallos, 0 errores**, rc=0,
+`test-loc_ar_3-fresh-20261129-233335.log`.
+Ocho propios (creación/escritura, borrado de origen, desactivación/contexto,
+producto privado, faltantes/chatter, acción sobre tres productos/idempotencia,
+precio incluido/grupo, exclusiones, Ajustes, tolerancia/secuencia, variantes y
+permisos) y siete nativos de account.TestProduct.
+
+```bash
+dw update sky_demo loc_ar_3 -m sky_product_tax_sync
+dw test sky_demo loc_ar_3 -m sky_product_tax_sync --fresh --demo --tags /sky_product_tax_sync,/account:TestProduct -q
+dw test sky_demo loc_ar_3 -m l10n_ar --fresh --demo --tags /account:TestProduct -q
+dw shell sky_demo loc_ar_3 < scripts/loc_ar_rev2/check_loc_ar_3c.py
+```
+
+`dw lint sky_demo loc_ar_3`: rc=1 por las mismas **63 incidencias upstream**
+registradas en 3b. Se revierten los cambios automáticos de whitespace a los cinco
+archivos de terceros para conservar las copias exactas. Hooks del módulo propio,
+modules.json y guion de aceptación: limpios, sin excepciones nuevas. Búsqueda del
+nombre prohibido antes del commit: cero coincidencias; diff --check limpio.
+
+Contraste upstream puro: **7 tests, 0 fallos, 0 errores**, rc=0,
+`test-loc_ar_3-fresh-20261129-233608.log`. Coinciden las siete identidades con
+la integrada; cero incidencias nuevas. Evidencia: `loc_ar_3c_comparison.json`.
+
+Guion de aceptación con rollback: rc=0, `/tmp/sky-3c-acceptance.log`.
+Producto real compartido **353, Cuota social Activo**: impuestos de cliente y
+proveedor IVA 21% del club. La escuela no tiene equivalentes en el dump: se
+comprueban los dos avisos y conservación de sus enlaces antes de crear un grupo
+y dos impuestos sintéticos dentro de la transacción. Tras replicar, las empresas
+24/26 tienen sus equivalentes; los impuestos de empresa 1 se conservan.
+Se comprueba instalación 66/66 y cero peticiones de red (requests bloqueado).
+Rollback verificado sobre los enlaces originales, ausencia de fixtures y réplica
+desactivada. La comprobación posterior debe limpiar la caché `stable` de
+ir.config_parameter: invalidate_all por sí solo no elimina el valor transitorio
+del parámetro después de rollback; dos intentos iniciales detectaron esa caché,
+sin persistir cambios (consulta separada de parámetros: cero filas propias).
+
+```text
+MISSING_EQUIVALENT_OK school; chatter and existing links preserved
+REAL_SHARED_PRODUCT_OK 353 {'products': 1, 'taxes': 2, 'warnings': 0} targets=24,26; company1 preserved
+LOC_AR_REV2_OK 66 / 66
+NETWORK_CALLS 0
+ROLLBACK_VERIFIED: original links, no fixtures, synchronization disabled
+```
+
+### Regresión final y límites heredados
+
+```bash
+dw test sky_demo loc_ar_3 -m sky_account_menu sky_l10n_ar_ux sky_product_ux sky_socios sky_stock_ux sky_report_layouts sky_product_tax_sync -q
+```
+
+Log `test-loc_ar_3-20261129-234035.log`: **36 tests, 0 fallos, 0 errores**.
+El proceso Odoo termina rc=0, pero **dw devuelve rc=1** porque detecta una línea
+ERROR de esquema previa a los tests: `product_template.num_person` contiene NULL
+heredados del dump y no puede aplicar NOT NULL al actualizar la plantilla.
+Es el campo requerido de hotel_management_odoo, sin valor por defecto para esos
+registros existentes; no lo introduce este módulo. No se presenta el comando del
+sandbox como verde ni se silencian logs ni se rellenan datos ajenos a GEN-04.
+La suite del módulo nuevo y los siete tests nativos sí tienen dw rc=0 en fresh,
+donde el defecto preexistente del dump no está presente. La regresión de los 28
+tests anteriores conserva cero fallos/errores, junto a los ocho nuevos.
+
+La actualización sin tests también devuelve rc=0 pese a registrar el ERROR
+de NOT NULL y el warning de restricción ausente. Odoo lo considera no bloqueante;
+dw update propaga rc=0, mientras dw test detecta esa línea y devuelve rc=1.
+Queda como límite heredado visible en ambos comandos, sin presentarlos como limpios.
+
+Auditoría final por dw shell: rc=0, `/tmp/sky-3c-audit.log`.
+Sandbox neutralizado, homologación, COT vacío, solo autovacuum activo; sin correo,
+fetchmail, tickets fiscales, gateways sin neutralizar ni tokens IAP. No quedan
+empresas ni impuestos de prueba ni parámetros propios activados. La BD fresh
+conserva el upstream puro, sin el addon instalado; se persisten únicamente sus
+marcas técnicas database.is_neutralized=true y homologación mediante ORM.
+No se leen claves ni se rellenan credenciales. No hubo conexiones ARCA/ARBA.
+
+**3c implementado para revisión**, con la salvedad explícita de los comandos
+sandbox/lint generales por defectos heredados. Pendientes: revisión de Claude y
+su prueba funcional en navegador. La spec global sigue lista; 3d no iniciado.
+Sin push. El guion permite repetir la prueba del producto real sin persistir datos.
+
+Servidor levantado con `dw up sky_demo loc_ar_3`: rc=0, HTTP 200 en
+http://localhost:8160 sobre sky_demo__loc_ar_3, log `/tmp/sky-3c-up-final.log`.
+La advertencia de huellas de otros módulos se conserva sin actualizar la pila
+fuera de alcance. Se reaplica únicamente sky_product_tax_sync para registrar
+su huella final después de los ajustes Python y tests.
+Actualización de cierre: rc=0, **con el mismo ERROR heredado de num_person**,
+`/tmp/sky-3c-update-close.log`; neutralización reaplicada automáticamente por dw.
+La lectura final del log detectó el ERROR pese al rc=0: no se considera una
+actualización sin errores. Su corrección requiere tratar el defecto de datos
+preexistente de hotel_management_odoo fuera del bloque 3c.
+Hooks finales de archivos propios: rc=0 (`/tmp/sky-3c-lint-close.log`).
