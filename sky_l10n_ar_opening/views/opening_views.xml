@@ -1,0 +1,63 @@
+<odoo>
+    <record id="view_sky_check_opening_form" model="ir.ui.view">
+        <field name="name">sky.check.opening.form</field>
+        <field name="model">sky.check.opening</field>
+        <field name="arch" type="xml">
+            <form string="Importar saldos iniciales de cheques">
+                <p>Descargue la plantilla, complete únicamente los cheques pendientes y valide el archivo antes de importar.</p>
+                <group>
+                    <field name="done" invisible="1"/>
+                    <field name="company_id" readonly="done"/>
+                    <field name="opening_account_id" readonly="done" domain="[('company_ids', 'in', company_id), ('active', '=', True)]"/>
+                    <button name="action_template" type="object" string="Descargar plantilla Excel" invisible="done"/>
+                    <field name="filename" invisible="1"/>
+                    <field name="file" filename="filename" readonly="done"/>
+                    <field name="report" nolabel="1"/>
+                </group>
+                <footer>
+                    <button name="action_validate" type="object" string="Validar archivo" invisible="done"/>
+                    <button name="action_import" type="object" string="Importar todo" class="btn-primary" invisible="done"/>
+                    <button string="Cerrar" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_sky_check_opening" model="ir.actions.act_window">
+        <field name="name">Importar saldos iniciales de cheques</field>
+        <field name="res_model">sky.check.opening</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="group_ids" eval="[(4, ref('account.group_account_manager'))]"/>
+    </record>
+    <menuitem id="menu_sky_check_opening" name="Importar saldos iniciales de cheques"
+              parent="sky_account_menu.menu_accounting_actions" action="action_sky_check_opening"
+              groups="account.group_account_manager" sequence="30"/>
+    <record id="view_check_opening_bank_form" model="ir.ui.view">
+        <field name="name">sky.check.opening.bank.form</field>
+        <field name="model">l10n_latam.check</field>
+        <field name="inherit_id" ref="l10n_latam_check_ux.l10n_latam_check_view_form"/>
+        <field name="arch" type="xml">
+            <field name="original_journal_id" position="after">
+                <field name="sky_debit_journal_id" invisible="payment_method_code != 'own_checks'"/>
+            </field>
+        </field>
+    </record>
+    <record id="view_check_opening_bank_list" model="ir.ui.view">
+        <field name="name">sky.check.opening.bank.list</field>
+        <field name="model">l10n_latam.check</field>
+        <field name="inherit_id" ref="l10n_latam_check.view_account_own_check_tree"/>
+        <field name="arch" type="xml">
+            <field name="original_journal_id" position="after">
+                <field name="sky_debit_journal_id" optional="show"/>
+            </field>
+        </field>
+    </record>
+    <record id="view_debit_opening_bank" model="ir.ui.view">
+        <field name="name">sky.check.debit.bank.form</field>
+        <field name="model">account.check.action.wizard</field>
+        <field name="inherit_id" ref="l10n_latam_check_ux.account_check_action_wizard_form_view"/>
+        <field name="arch" type="xml">
+            <field name="date" position="after"><field name="sky_debit_journal_id"/></field>
+        </field>
+    </record>
+</odoo>
