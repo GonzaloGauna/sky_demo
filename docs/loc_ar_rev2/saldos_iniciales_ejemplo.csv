@@ -1,0 +1,4 @@
+Referencia,Fecha,Diario,Líneas/Cuenta,Líneas/Contacto,Líneas/Etiqueta,Líneas/Débito,Líneas/Crédito
+Apertura ficticia,2026-11-30,APERT,113100,Cliente ficticio,Saldo cliente,1000,0
+,,,211100,Proveedor ficticio,Saldo proveedor,0,600
+,,,399900,,Contrapartida apertura,0,400

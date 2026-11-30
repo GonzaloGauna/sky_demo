@@ -1,0 +1,27 @@
+{
+  "integrated": {
+    "log": "test-loc_ar_3-fresh-20261129-235716.log",
+    "tests": 8,
+    "failures": 0,
+    "errors": 0
+  },
+  "upstream": {
+    "log": "test-loc_ar_3-fresh-20261130-000424.log",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0
+  },
+  "common_test_ids": [
+    "TestOwnCheckDebitWithoutReconcileWizard.test_debit_move_cancels_the_check_line_against_the_manual_account"
+  ],
+  "additional_test_ids": [
+    "TestOpening.test_all_rows_reported_and_duplicates_rejected",
+    "TestOpening.test_explicit_checkbook_in_journal_with_multiple_methods",
+    "TestOpening.test_invalid_row_creates_nothing",
+    "TestOpening.test_native_error_rolls_back_entire_batch",
+    "TestOpening.test_payment_pro_enabled",
+    "TestOpening.test_security_and_foreign_currency",
+    "TestOpening.test_valid_workbook_and_debit"
+  ],
+  "new_incidents": []
+}

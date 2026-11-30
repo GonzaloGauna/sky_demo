@@ -547,3 +547,160 @@ La lectura final del log detectó el ERROR pese al rc=0: no se considera una
 actualización sin errores. Su corrección requiere tratar el defecto de datos
 preexistente de hotel_management_odoo fuera del bloque 3c.
 Hooks finales de archivos propios: rc=0 (`/tmp/sky-3c-lint-close.log`).
+
+## 3d · sky_l10n_ar_opening — TES-03/04
+
+### Diseño y decisiones
+
+Módulo nuevo 19.0.1.0.0, autor Avanx. Solo este bloque: no se modifican 3a–3c.
+Dependencias explícitas l10n_latam_check_ux, account_payment_pro, l10n_ar_bank y
+sky_account_menu; openpyxl disponible en la imagen (la plantilla se genera y se
+reabre en los tests). modules.json contiene 67 módulos únicos.
+
+APIs contrastadas en sources/19.0/odoo/addons/account/models/account_payment.py,
+account_account.py, l10n_latam_check/models/{account_payment,l10n_latam_check,
+account_journal}.py, sus vistas, y base/models/{res_currency,ir_actions}.py.
+En el repo se revisan los modelos, vistas y tests de l10n_latam_check_ux,
+account_payment_pro y l10n_ar_bank. La pila real usa l10n_latam.check y
+account.payment: new_third_party_checks entrantes, own_checks salientes y
+l10n_latam_new_check_ids. La cartera deriva de current_journal_id; el propio
+pendiente tiene issue_state=handed por su outstanding_line_id sin conciliar.
+No se inventan estados ni se cargan saldos sueltos sin apunte del cheque.
+
+El asistente sky.check.opening está en Contabilidad → Acciones, solo para
+account.group_account_manager, con ACL del transitorio y comprobación de grupo
+en sus acciones. Opera en la empresa actual sin sudo. Genera la plantilla XLSX
+con las dos hojas y cabeceras de la spec; no contiene datos reales. Una fila
+crea un pago/cobro nativo publicado, con destination_account_id igual a la cuenta
+transitoria elegida y un cheque ligado a su apunte pendiente.
+
+Se precargan terceros, bancos, diarios, monedas, cotizaciones y cheques existentes
+fuera de los bucles de filas. Los índices se resuelven en memoria. Las búsquedas
+internas de los flujos nativos no se reimplementan. Las claves ambiguas se
+rechazan. Un diario de propios con varias chequeras requiere indicar el nombre
+único del método o CÓDIGO_DIARIO/Nombre de chequera; no se elige el primero.
+La moneda propia proviene del diario o empresa. El librador de terceros usa el
+CUIT del cliente, ya que la plantilla aprobada no tiene otro campo para librador.
+La cuenta de apertura es activa, de la empresa, sin moneda fija ni tipo
+cliente/proveedor/fuera de balance, distinta de la cuenta pendiente.
+Se comprueban importe positivo, fechas, métodos/cuentas, moneda/cotización,
+cartera operable, banco de débito y duplicados (propios por chequera/número;
+terceros por diario/banco/número), dentro del archivo y frente a la empresa.
+Estas decisiones menores están registradas también en §7 de la spec.
+
+Validar muestra filas válidas y errores por hoja/fila sin dar altas de negocio.
+Importar revalida, no crea nada con errores y usa un savepoint para que también
+un fallo nativo tardío revierta cheques, pagos y asientos anteriores del lote.
+El informe identifica la fila del fallo nativo. Finalizado un asistente, se
+impide reejecutarlo; otro asistente detecta los cheques duplicados.
+
+TES-04: sky_debit_journal_id con control de compañía/tipo bancario, visible en
+ficha y lista. El asistente de débito heredado propone el banco si todos los
+seleccionados tienen el mismo; con bancos distintos no propone uno arbitrario.
+El banco se puede confirmar/cambiar. Con banco seleccionado se publica el débito
+en ese diario, contra su cuenta bancaria, y se concilia solo el apunte del cheque;
+se conservan moneda e importe pendiente. Sin banco seleccionado se conserva
+super() y el flujo anterior. No se parchea ni vendoriza otra copia de terceros.
+
+La guía saldos_iniciales.md explica preparación, columnas, validación, importación,
+débito y controles, y el importador estándar para clientes/proveedores/cuentas.
+Incluye saldos_iniciales_ejemplo.csv con contactos/códigos ficticios y explica
+cómo mapearlo, probarlo y controlar moneda, vencimiento y duplicación de cheques.
+
+### Diagnóstico de las primeras corridas
+
+Una instalación inicial coincidió por error con update y agotó el bloqueo de
+ir_module_module_dependency: se descarta esa corrida y se continúa en secuencia.
+Las primeras suites detectaron métodos own_checks duplicados en el fixture:
+Odoo 19 argentino los crea y les asigna cuenta automáticamente al crear un diario.
+El fixture elimina su duplicado automático; el guion de shell reutiliza el método
+existente. El asistente rechaza ambigüedades y permite seleccionar una chequera
+explícita, sin modificar la configuración real del cliente.
+Cinco tests propios pasan en el sandbox en test-loc_ar_3-20261129-235624.log,
+rc=0. Se amplía después la cobertura a moneda extranjera, permisos y selección
+explícita de chequera para el cierre; resultados finales abajo.
+
+El lint general reproduce las mismas 63 incidencias upstream y whitespace en los
+cinco archivos ya conocidos. Se revierten únicamente esos retoques automáticos;
+los hooks de archivos propios pasan, sin excepciones nuevas de alcance general.
+Los noqa de imports de registro Odoo y expresión de manifest siguen la convención
+existente del repo. No se modifican los defectos heredados de hotel_management_odoo.
+
+### Aceptación local con rollback
+
+`dw shell sky_demo loc_ar_3 < scripts/loc_ar_rev2/check_loc_ar_3d.py`:
+rc=0, `/tmp/sky-3d-acceptance.log`. Empresa club, todos los terceros, bancos,
+cuentas y diarios de la prueba nuevos y ficticios. Red HTTP bloqueada.
+
+```text
+INVALID_ROW_OK: zero new checks/payments/moves; Filas válidas: 2. Errores: 1.
+Cheques propios, fila 2: Tercero inexistente o ambiguo: CUIT inexistente 3d
+OPENING_OK: 2 third party on hand, 1 own handed; 3 balanced posted opening moves
+DEBIT_BANK_OK: proposed and used different bank; pending check reconciled
+LOC_AR_REV2_OK 67 / 67
+NETWORK_CALLS 0
+ROLLBACK_VERIFIED: no fixtures, checks, payments, opening/debit moves persisted; neutralized
+```
+
+El guion comprueba que validar tampoco da altas, que cada asiento publicado tiene
+exactamente dos líneas y la cuenta elegida como contrapartida, y que el débito
+concilia el cheque correcto. Tras rollback compara los recuentos de cheques,
+pagos, asientos, diarios y terceros con los originales y la ausencia de la cuenta
+ficticia. Homologación, neutralización y COT vacío antes y después. No consulta
+claves ni rellena credenciales.
+
+### Verificación automática de cierre
+
+Código: `efbd76e`.
+
+```bash
+dw update sky_demo loc_ar_3 -m sky_l10n_ar_opening
+dw test sky_demo loc_ar_3 -m sky_l10n_ar_opening --tags /sky_l10n_ar_opening,/l10n_latam_check_ux:TestOwnCheckDebitWithoutReconcileWizard -q
+dw test sky_demo loc_ar_3 -m sky_l10n_ar_opening --fresh --demo --tags /sky_l10n_ar_opening,/l10n_latam_check_ux:TestOwnCheckDebitWithoutReconcileWizard -q
+dw test sky_demo loc_ar_3 -m l10n_latam_check_ux --fresh --demo --tags /l10n_latam_check_ux:TestOwnCheckDebitWithoutReconcileWizard -q
+dw lint sky_demo loc_ar_3
+```
+
+Actualización final: rc=0, `/tmp/sky-3d-update-final.log`, sin ERROR/CRITICAL.
+Conserva el warning heredado por la restricción NOT NULL ausente de
+product.template.num_person; no se actualiza ni corrige el módulo del hotel.
+
+Sandbox: **7 tests propios, 0 fallos, 0 errores**, dw rc=0,
+`test-loc_ar_3-20261130-000216.log`. El tag del módulo de cheques no hace que sus
+tests se ejecuten en esta actualización exclusiva del addon nuevo: aquí son siete.
+
+Clean/demo integrado: **8 tests, 0 fallos, 0 errores**, dw rc=0,
+`test-loc_ar_3-fresh-20261129-235716.log`: siete propios y uno upstream de débito
+Community, que sí se instala junto con la dependencia en la base limpia.
+Cobertura propia: XLSX válido 2+1 y estados/asientos; CUIT inexistente con cero
+altas; fallo nativo tardío con reversión de todo el lote; payment_pro activado;
+varias filas erróneas y reimportación duplicada; ACL y moneda extranjera con
+débito conciliado; selección explícita de chequera cuando hay varias.
+
+Hooks propios y guion: rc=0, `/tmp/sky-3d-hooks-final.log`; diff --check limpio.
+`dw lint` general: rc=1 por las mismas 63 incidencias upstream, sin incidencias
+propias. No se presenta el lint general como verde y se conservan las copias de
+terceros sin cambios.
+
+Contraste upstream puro: **1 test, 0 fallos, 0 errores**, dw rc=0,
+`test-loc_ar_3-fresh-20261130-000424.log`. Es la misma identidad del test de
+Community de la integrada. Siete identidades adicionales corresponden al addon
+nuevo; cero incidencias nuevas. Comparación en loc_ar_3d_comparison.json.
+
+Auditoría final: rc=0, `/tmp/sky-3d-audit.log`, sobre task y fresh. Homologación,
+neutralización, COT vacío, solo autovacuum activo, correo/fetchmail inactivos,
+sin tickets fiscales ni certificados cargados, sin gateways con token operativo
+ni tokens IAP. No se consulta la columna de clave privada. Sin fixtures de apertura.
+En la base descartable se persisten solo las dos marcas técnicas de neutralización
+y homologación por ORM, tras el contraste puro; no se persisten datos de negocio.
+
+**3d implementado para revisión de Claude**, criterios 17–19 y parte 3d de 22/24.
+La spec global pasa a implementada, con 3a–3c aprobados y 3d pendiente de revisión.
+Sin push, sin llamadas ARCA/ARBA y sin cambios de credenciales ni del resto de bloques.
+
+Servidor final: `dw up sky_demo loc_ar_3` rc=0, HTTP 200 en
+http://localhost:8160, BD sky_demo__loc_ar_3 (`/tmp/sky-3d-up-final.log`).
+Conserva el aviso previo de huellas pendientes de otros 30 módulos; no se usa
+--update ni se actualizan módulos ajenos a 3d. El addon nuevo no está entre ellos.
+Hooks de documentación, comparación y guion: rc=0, `/tmp/sky-3d-docs-lint.log`.
+Búsqueda del nombre prohibido: cero coincidencias antes de cada commit.
